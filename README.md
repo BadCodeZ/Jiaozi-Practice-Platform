@@ -19,7 +19,7 @@
 - [概览](#概览)
 - [相关项目](#相关项目)
 - [版本对比](#版本对比)
-- [版本更新说明（V1.3 → V1.4.1）](#版本更新说明v13--v141)
+- [版本更新说明（V1.3 → V1.5.0）](#版本更新说明v13--v150)
 - [版本命名说明](#版本命名说明)
 - [功能特性](#功能特性)
 - [界面概览](#界面概览)
@@ -40,8 +40,8 @@
 
 | 项目 | 说明 |
 |------|------|
-| 版本 | **V1.4.1**（对外版本号；内部 meta 2.0） |
-| 主文件 | `综合教资备考工作台.html`（单文件，3.35 MB） |
+| 版本 | **V1.5.0**（对外版本号；内部 meta 2.0） |
+| 主文件 | `综合教资备考工作台.html`（单文件，3.37 MB） |
 | 内置题量 | 4,780 道（覆盖科一/科二全章节 + 科三 17 个学科） |
 | 运行环境 | 任意现代浏览器（Chrome / Edge 推荐）；支持「添加到主屏幕」变 PWA |
 | 网络依赖 | 核心功能全部离线可用，仅 AI 讲评、AI 出题与 WebDAV 同步需联网 |
@@ -56,21 +56,24 @@
 
 ### 版本对比
 
-| 项目 | V1.2 | V1.3 | V1.4.1（本版本） |
-|------|------|------|------------------|
-| 主文件 | `综合教资备考工作台.html` | 同左 | 同左 |
-| 大小 | 2.49 MB | 2.49 MB | 3.35 MB |
-| MD5 | `db9f849a2f71248f23763a3ab766d7a2` | `5411997ffe283375a3780381d8c688da` | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` |
-| 主要变化 | 键盘流 / 主动回忆 / AI 自测 / 周报 | 今日可视化仪表盘 / 弱项专项 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 |
+| 项目 | V1.2 | V1.3 | V1.4.1 | V1.5.0（本版本） |
+|------|------|------|--------|------------------|
+| 主文件 | `综合教资备考工作台.html` | 同左 | 同左 | 同左 |
+| 大小 | 2.49 MB | 2.49 MB | 3.35 MB | 3.37 MB |
+| MD5 | `db9f849a2f71248f23763a3ab766d7a2` | `5411997ffe283375a3780381d8c688da` | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` | `6bc77f5349b65233576407f34849aa1a` |
+| 主要变化 | 键盘流 / 主动回忆 / AI 自测 / 周报 | 今日可视化仪表盘 / 弱项专项 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 | 备考诊断 / 7 天路径 / 主观题采分点 |
 
-本版本把练习、错题、知识卡三条线接成同一套复习节奏，零联网、零注册、数据仍留在本地。
+本版本把「练了多少」升级成「到底会了多少」：按考点给出五档掌握度与 7 天路径，主观题按采分点给分。零联网、零注册、数据仍留在本地。
 
 ---
 
-### 版本更新说明（V1.3 → V1.4.1）
+### 版本更新说明（V1.3 → V1.5.0）
 
-本版把练习、错题、知识卡三条线接成同一套复习节奏，并加入沉浸式练习。
+本版在原有复习闭环上补上"诊断"与"主观题评分"两块：首页回答"这周往哪走"，主观题回答"我丢了哪几个点"。
 
+- **备考诊断**：按「科目 × 章节」输出未接触 / 听过 / 会做 / 稳固 / 精通五档。判据是覆盖率 × 正确率 × 复习档位三项证据，单看正确率会被"蒙对"骗过去；统计页首屏由四个数字改为五档分布 + 最短补齐路径。
+- **本周路径**：首页给出 7 天计划，每天 2–3 章，按考纲权重、正确率缺口与复习档位排序；一键按当天配额组题，练过的章不再重复占位，到期复习优先占第 1 天。
+- **主观题采分点**：参考要点逐条给分，满分按题型推断（简答 10 / 材料分析 14 或 18 / 教学设计 40 / 作文 50）并可一键改；对答案显示「采分点得分 X / Y」，丢分点按章节累计并在统计页列出最常丢的几条。
 - **练习与结算**：限时模考倒计时自动交卷、题号导航与断点续练；策略 × 范围 × 题量三层设置、薄弱加权抽样、科目穿插；主观题分点 / 速记 / 成文三模态；结算页回显本次配置，一键「再来一组 / 专攻错题 / 三维专项组卷」，核心操作前置到成绩卡。
 - **作答手感**：选错可撤回重答、答对可声明蒙对并改排到明天、← → 切题 / U 撤回 / G 标蒙对 / M 标待定；交卷前摊开未答与待定数量，超时也一并归档。
 - **错题本**：按遗忘曲线生成复习队列，逾期 / 今天 / 未排期分档、按紧迫度排序、一键开练；页面标签与筛选项分层，科目与错因收进可折叠筛选，复习与导出都跟随当前筛选。
@@ -83,7 +86,7 @@
 
 ### 版本命名说明
 
-**网页端沿用「V1.x」对外版本号（当前 V1.4.1，内部 meta 2.0）。**
+**网页端沿用「V1.x」对外版本号（当前 V1.5.0，内部 meta 2.0）。**
 
 - 网页端与安卓端版本号互不对齐属正常（安卓端内部版本号为 V2.x），二者仅数据互通，不共用版本线。
 - 历史文档中出现的「meta 1.0 / meta 2.0」为内部标记，对外以 V1.x 为主称呼。
@@ -186,10 +189,10 @@ python -m http.server 8080
 
 #### 质量门禁
 
-仓库内置 `gate.js` 二十五项门禁（语法 / 渲染 / 关键函数 / 数据一致性 / 各版本行为回归等）。修改源码后建议本地跑一遍：
+仓库内置 `gate.js` 二十六项门禁（语法 / 渲染 / 关键函数 / 数据一致性 / 各版本行为回归等）。修改源码后建议本地跑一遍：
 
 ```bash
-node gate.js   # 期望输出 25/25 全绿
+node gate.js   # 期望输出 26/26 全绿
 ```
 
 > 说明：题库与知识库内置在 html 内联数据中，不随 WebDAV 同步包导出；AI Key 存于独立键 `ai_key`，不进备份、不同步。
@@ -240,7 +243,7 @@ node gate.js   # 期望输出 25/25 全绿
 | 语言 | HTML5 / CSS3 / 原生 JavaScript（ES2020） |
 | 架构 | 单文件 SPA · 视图状态机 |
 | 数据持久化 | localStorage（`artwb_v2_data`）+ IndexedDB（原文） |
-| 离线 | PWA Service Worker（`artwb-v23`） |
+| 离线 | PWA Service Worker（`artwb-v24`） |
 | 同步 | WebDAV + AES-GCM（`SYNCPKG1`） |
 | AI | Fetch → DeepSeek / OpenAI / Moonshot |
 | 文档解析 | pdf.js / mammoth（按需加载） |
@@ -253,10 +256,10 @@ node gate.js   # 期望输出 25/25 全绿
 | 项目 | 值 |
 |------|------|
 | 主文件 | `综合教资备考工作台.html` |
-| 大小 | 3.35 MB（3346774 字节） |
-| MD5 | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` |
-| 对外版本 | V1.4.1（内部 meta 2.0） |
-| SW 版本 | `artwb-v23` |
+| 大小 | 3.37 MB（3367310 字节） |
+| MD5 | `6bc77f5349b65233576407f34849aa1a` |
+| 对外版本 | V1.5.0（内部 meta 2.0） |
+| SW 版本 | `artwb-v24` |
 | 内置题量 | 4,780 道 |
 | 科三学科 | 17 个 |
 | 数据键名 | `artwb_v2_data`（localStorage） |
@@ -300,6 +303,13 @@ node gate.js   # 期望输出 25/25 全绿
 
 ### 版本历史
 
+#### V1.5.0 — 备考诊断 / 本周路径 / 主观题采分点
+
+- 备考诊断：五档掌握度（未接触 / 听过 / 会做 / 稳固 / 精通），判据为覆盖率 × 正确率 × 复习档位
+- 本周路径：7 天计划按考纲权重与缺口排序，一键按当天配额组题，到期复习优先
+- 主观题采分点：要点逐条给分、满分可改、得分与丢分点按章节累计
+- 门禁扩至 26 项
+
 #### V1.4.1 — 练习结算重构 / 复习闭环 / 沉浸式练习
 
 - 练习：三层设置、加权抽样、科目穿插、主观题三模态、断点续练；结算页配置回显与操作前置（V1.4.1–V1.4.6）
@@ -335,7 +345,7 @@ node gate.js   # 期望输出 25/25 全绿
 
 1. 提交 Issue 前搜索是否已有类似问题
 2. 描述清晰，包含复现步骤（如适用）
-3. 代码提交前通过 `node gate.js` 质量门禁（25/25 全绿）
+3. 代码提交前通过 `node gate.js` 质量门禁（26/26 全绿）
 
 ---
 
@@ -367,9 +377,9 @@ limitations under the License.
 
 | Item | Value |
 |------|-------|
-| Release | V1.4.1 (meta 2.0) |
-| Main File | `综合教资备考工作台.html` (3.35 MB) |
-| File Integrity | MD5: `fc7cbf45b9c0a7130cb2a17c3eaf18a0` |
+| Release | V1.5.0 (meta 2.0) |
+| Main File | `综合教资备考工作台.html` (3.37 MB) |
+| File Integrity | MD5: `6bc77f5349b65233576407f34849aa1a` |
 | Built-in Questions | 4,780 (covering Subject 1/2 all chapters + Subject 3 across 17 subjects) |
 | Platform | Any modern browser (Chrome/Edge recommended); installable as PWA |
 | Network | Core features are fully offline; only AI commentary, AI generation and WebDAV sync require internet |
@@ -418,23 +428,29 @@ cd Jiaozi-Practice-Platform
 python -m http.server 8080
 ```
 
-Quality gate (after edits): `node gate.js` (expect 25/25 green).
+Quality gate (after edits): `node gate.js` (expect 26/26 green).
 
 ### Technical Spec
 
 | Item | Value |
 |------|-------|
 | Main file | `综合教资备考工作台.html` |
-| Size | 3.35 MB (3346774 bytes) |
-| MD5 | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` |
-| Release | V1.4.1 (meta 2.0) |
-| SW | `artwb-v23` |
+| Size | 3.37 MB (3367310 bytes) |
+| MD5 | `6bc77f5349b65233576407f34849aa1a` |
+| Release | V1.5.0 (meta 2.0) |
+| SW | `artwb-v24` |
 | Built-in questions | 4,780 |
 | Subject 3 tracks | 17 |
 | Data store | localStorage (`artwb_v2_data`) + IndexedDB |
 | Sync format | `SYNCPKG1` (AES-GCM) |
 
 ### Version History
+
+#### V1.5.0 — Diagnostic mastery, 7-day path, subjective rubric scoring
+- Diagnostic: five mastery levels per chapter (untouched / heard / can-do / solid / mastered) from coverage x accuracy x review level, not a single accuracy figure
+- 7-day path: a weekly plan of 2-3 chapters per day weighted by syllabus and gaps; one click builds that day's set; due review takes day 1 first
+- Subjective rubric: per-point scoring with editable full marks, "rubric score X / Y" after checking answers, missed points aggregated by chapter
+- Quality gate expanded to 26 checks
 
 #### V1.4.1 — Practice / settlement rebuild, spaced-review loop, immersive practice
 - Practice: 3-layer setup, weighted sampling, interleaved subjects, three subjective modes, resumable sessions; settlement config recall and front-loaded actions (V1.4.1–V1.4.6)
