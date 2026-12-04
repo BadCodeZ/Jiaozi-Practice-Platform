@@ -19,7 +19,7 @@
 - [概览](#概览)
 - [相关项目](#相关项目)
 - [版本对比](#版本对比)
-- [版本更新说明（V1.3 → V1.5.0）](#版本更新说明v13--v150)
+- [版本更新说明（V1.3 → V1.5.1）](#版本更新说明v13--v151)
 - [版本命名说明](#版本命名说明)
 - [功能特性](#功能特性)
 - [界面概览](#界面概览)
@@ -40,7 +40,7 @@
 
 | 项目 | 说明 |
 |------|------|
-| 版本 | **V1.5.0**（对外版本号；内部 meta 2.0） |
+| 版本 | **V1.5.1**（对外版本号；内部 meta 2.0） |
 | 主文件 | `综合教资备考工作台.html`（单文件，3.37 MB） |
 | 内置题量 | 4,780 道（覆盖科一/科二全章节 + 科三 17 个学科） |
 | 运行环境 | 任意现代浏览器（Chrome / Edge 推荐）；支持「添加到主屏幕」变 PWA |
@@ -56,18 +56,18 @@
 
 ### 版本对比
 
-| 项目 | V1.2 | V1.3 | V1.4.1 | V1.5.0（本版本） |
+| 项目 | V1.2 | V1.3 | V1.4.1 | V1.5.1（本版本） |
 |------|------|------|--------|------------------|
 | 主文件 | `综合教资备考工作台.html` | 同左 | 同左 | 同左 |
 | 大小 | 2.49 MB | 2.49 MB | 3.35 MB | 3.37 MB |
-| MD5 | `db9f849a2f71248f23763a3ab766d7a2` | `5411997ffe283375a3780381d8c688da` | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` | `6bc77f5349b65233576407f34849aa1a` |
-| 主要变化 | 键盘流 / 主动回忆 / AI 自测 / 周报 | 今日可视化仪表盘 / 弱项专项 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 | 备考诊断 / 7 天路径 / 主观题采分点 |
+| MD5 | `db9f849a2f71248f23763a3ab766d7a2` | `5411997ffe283375a3780381d8c688da` | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` | `1e50bdc57d205e1f4035b62ca3c445a3` |
+| 主要变化 | 键盘流 / 主动回忆 / AI 自测 / 周报 | 今日可视化仪表盘 / 弱项专项 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 | 备考诊断 / 7 天路径 / 主观题采分点 / 五档条形配色修正 |
 
 本版本把「练了多少」升级成「到底会了多少」：按考点给出五档掌握度与 7 天路径，主观题按采分点给分。零联网、零注册、数据仍留在本地。
 
 ---
 
-### 版本更新说明（V1.3 → V1.5.0）
+### 版本更新说明（V1.3 → V1.5.1）
 
 本版在原有复习闭环上补上"诊断"与"主观题评分"两块：首页回答"这周往哪走"，主观题回答"我丢了哪几个点"。
 
@@ -86,7 +86,7 @@
 
 ### 版本命名说明
 
-**网页端沿用「V1.x」对外版本号（当前 V1.5.0，内部 meta 2.0）。**
+**网页端沿用「V1.x」对外版本号（当前 V1.5.1，内部 meta 2.0）。**
 
 - 网页端与安卓端版本号互不对齐属正常（安卓端内部版本号为 V2.x），二者仅数据互通，不共用版本线。
 - 历史文档中出现的「meta 1.0 / meta 2.0」为内部标记，对外以 V1.x 为主称呼。
@@ -243,7 +243,7 @@ node gate.js   # 期望输出 26/26 全绿
 | 语言 | HTML5 / CSS3 / 原生 JavaScript（ES2020） |
 | 架构 | 单文件 SPA · 视图状态机 |
 | 数据持久化 | localStorage（`artwb_v2_data`）+ IndexedDB（原文） |
-| 离线 | PWA Service Worker（`artwb-v24`） |
+| 离线 | PWA Service Worker（`artwb-v25`） |
 | 同步 | WebDAV + AES-GCM（`SYNCPKG1`） |
 | AI | Fetch → DeepSeek / OpenAI / Moonshot |
 | 文档解析 | pdf.js / mammoth（按需加载） |
@@ -256,10 +256,10 @@ node gate.js   # 期望输出 26/26 全绿
 | 项目 | 值 |
 |------|------|
 | 主文件 | `综合教资备考工作台.html` |
-| 大小 | 3.37 MB（3367310 字节） |
-| MD5 | `6bc77f5349b65233576407f34849aa1a` |
-| 对外版本 | V1.5.0（内部 meta 2.0） |
-| SW 版本 | `artwb-v24` |
+| 大小 | 3.37 MB（3368503 字节） |
+| MD5 | `1e50bdc57d205e1f4035b62ca3c445a3` |
+| 对外版本 | V1.5.1（内部 meta 2.0） |
+| SW 版本 | `artwb-v25` |
 | 内置题量 | 4,780 道 |
 | 科三学科 | 17 个 |
 | 数据键名 | `artwb_v2_data`（localStorage） |
@@ -302,6 +302,13 @@ node gate.js   # 期望输出 26/26 全绿
 ---
 
 ### 版本历史
+
+#### V1.5.1 — 五档条形配色与题量对齐
+
+- 五档条形重做配色（灰 / 琥珀 / 蓝 / 亮绿 / 深绿）：原「未接触」档与空轨道几乎同色，18 个考点填满整条却看着像空的
+- 首页「今日建议」题量改为与 7 天路径同一份配额，消除 20 / 21 并排
+- 统计页只列 8 个考点时写明还有几个未列出
+- 门禁仍为 26 项
 
 #### V1.5.0 — 备考诊断 / 本周路径 / 主观题采分点
 
@@ -377,9 +384,9 @@ limitations under the License.
 
 | Item | Value |
 |------|-------|
-| Release | V1.5.0 (meta 2.0) |
+| Release | V1.5.1 (meta 2.0) |
 | Main File | `综合教资备考工作台.html` (3.37 MB) |
-| File Integrity | MD5: `6bc77f5349b65233576407f34849aa1a` |
+| File Integrity | MD5: `1e50bdc57d205e1f4035b62ca3c445a3` |
 | Built-in Questions | 4,780 (covering Subject 1/2 all chapters + Subject 3 across 17 subjects) |
 | Platform | Any modern browser (Chrome/Edge recommended); installable as PWA |
 | Network | Core features are fully offline; only AI commentary, AI generation and WebDAV sync require internet |
@@ -435,16 +442,23 @@ Quality gate (after edits): `node gate.js` (expect 26/26 green).
 | Item | Value |
 |------|-------|
 | Main file | `综合教资备考工作台.html` |
-| Size | 3.37 MB (3367310 bytes) |
-| MD5 | `6bc77f5349b65233576407f34849aa1a` |
-| Release | V1.5.0 (meta 2.0) |
-| SW | `artwb-v24` |
+| Size | 3.37 MB (3368503 bytes) |
+| MD5 | `1e50bdc57d205e1f4035b62ca3c445a3` |
+| Release | V1.5.1 (meta 2.0) |
+| SW | `artwb-v25` |
 | Built-in questions | 4,780 |
 | Subject 3 tracks | 17 |
 | Data store | localStorage (`artwb_v2_data`) + IndexedDB |
 | Sync format | `SYNCPKG1` (AES-GCM) |
 
 ### Version History
+
+#### V1.5.1 — Bar palette and quota alignment
+
+- Mastery bars recolored (grey / amber / blue / light green / deep green): the "not started" fill was nearly identical to the empty track, so a full bar looked empty
+- Daily goal now derives from the same quota as the 7-day path (previously 20 vs 21 shown side by side)
+- Stats page states how many chapters are left out of the short list
+- Quality gate stays at 26 checks
 
 #### V1.5.0 — Diagnostic mastery, 7-day path, subjective rubric scoring
 - Diagnostic: five mastery levels per chapter (untouched / heard / can-do / solid / mastered) from coverage x accuracy x review level, not a single accuracy figure

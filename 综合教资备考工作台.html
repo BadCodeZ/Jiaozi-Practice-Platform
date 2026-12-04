@@ -1,4 +1,4 @@
-<!-- 综合教资备考工作台 · 正式版 V1.5.0  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
+<!-- 综合教资备考工作台 · 正式版 V1.5.1  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1226,6 +1226,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
 .dg-tag.lv2{color:var(--text);border-color:var(--border-strong);background:var(--surface-2);}
 .dg-tag.lv3{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
 .dg-tag.lv4{color:var(--state-ok);border-color:var(--state-ok);background:var(--state-ok-bg);}
+.dg-more{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:calc(12px*var(--fs));color:var(--text3);}
 @media (max-width:560px){.plan-days{grid-template-columns:repeat(4,1fr);}}
 /* 主观题采分点（P2）：每点右侧显示"得/满分"，命中用绿色数值，不额外加色块 */
 .hit-list .hp-t{flex:1;min-width:0;}
@@ -1258,7 +1259,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
       <div class="txt"><div class="t1">综合教资</div><div class="t2">备考工作台</div></div>
     </div>
     <div id="navBody"></div>
-    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.5.0<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
+    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.5.1<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
   </aside>
   <div class="scrim" id="scrim" data-act="closeSidebar"></div>
   <main>
@@ -1904,7 +1905,7 @@ function defaultState(){
     meta:{version:'2.0',seeded:false,builtinBankV3:false,knowHash:null,targetDay:null,subj3:'美术',subj3Stage:'初中',proofTab:null,
       milestones:[],font:{size:'md',family:'system'},theme:'system',accent:'jade',
       createdAt:todayStr(),updatedAt:todayStr(),history:[],days:{},log:[
-        {date:todayStr(),text:'综合教资备考工作台 正式版V1.5.0 初始化',need:false}
+        {date:todayStr(),text:'综合教资备考工作台 正式版V1.5.1 初始化',need:false}
       ]}
   };
 }
@@ -2204,7 +2205,9 @@ function planWeek(){
     var each=d.length?Math.max(5,Math.round(per/d.length)):0;
     for(j=0;j<d.length;j++)d[j].n=each;
   }
-  return {perDay:per,due:due,days:days,total:rows.length,empty:rows.length===0};
+  var totalQ=0;
+  for(i=0;i<7;i++)for(j=0;j<days[i].length;j++)totalQ+=days[i][j].n;
+  return {perDay:per,due:due,days:days,total:rows.length,totalQ:totalQ,empty:rows.length===0};
 }
 function planDayLabel(i){
   if(i===0)return '今天';
@@ -2234,7 +2237,7 @@ function weekPathHTML(){
   var act=totalToday?('<button class="btn primary sm" data-act="planStart" data-p1="'+PLAN_DAY+'">练今天的 '+totalToday+' 题<span class="icon" data-i="play"></span></button>'):'<button class="btn sm" data-act="psStart">随机练一组</button>';
   return '<div class="card plan-card"><div class="card-h"><span class="icon" data-i="grid"></span>'+
     '<h2>本周路径</h2><div class="spacer"></div>'+
-    '<span class="muted small">每天约 '+pw.perDay+' 题 · 还差 '+pw.total+' 个考点</span></div>'+
+    '<span class="muted small">还差 '+pw.total+' 个考点 · 本周 '+pw.totalQ+' 题</span></div>'+
     '<div class="tip">按考纲权重、正确率缺口、复习档位排的；不是随机推题。练完一章就把它往后排，不会重复占位。</div>'+
     '<div class="plan-days">'+chips+'</div>'+dueLine+
     '<div class="plan-list">'+rows+'</div>'+
@@ -2243,14 +2246,17 @@ function weekPathHTML(){
 function diagCardHTML(){
   var ds=diagStat();
   if(!ds.total)return '';
-  var colors=['var(--border-strong)','var(--state-warn)','var(--text3)','var(--accent)','var(--state-ok)'];
+  /* 五档递进配色：灰 → 琥珀 → 蓝 → 亮绿 → 深绿。
+     原来 lv0 用 --border-strong(#CFC3A6)，与轨道 --surface-2(#EFE8D8) 几乎同色，18/18 满格的条看起来是空的。 */
+  var colors=['var(--text3)','var(--state-warn)','var(--state-info)','var(--accent-2)','var(--accent)'];
   var bars=ds.cnt.map(function(n,i){
     var pct=ds.total?Math.round(n/ds.total*100):0;
     return '<div class="dg-row"><span class="dg-l">'+MASTERY_NAME[i]+'</span>'+
       '<span class="dg-bar"><i style="width:'+pct+'%;background:'+colors[i]+'"></i></span>'+
       '<span class="dg-v">'+n+'</span></div>';
   }).join('');
-  var list=ds.rows.filter(function(r){return r.lv<4;}).slice(0,8).map(function(r){
+  var pending=ds.rows.filter(function(r){return r.lv<4;});
+  var list=pending.slice(0,8).map(function(r){
     return '<div class="row dg-item"><div class="body">'+
       '<div class="ti">'+esc(r.su+' · '+r.ch)+'</div>'+
       '<div class="me"><span class="dg-tag lv'+r.lv+'">'+MASTERY_NAME[r.lv]+'</span>'+
@@ -2264,6 +2270,7 @@ function diagCardHTML(){
     '<div class="tip">掌握度看三项证据：练过多少（覆盖）、错多少（正确率）、复习到第几档（熟悉度）。单看正确率会被"蒙对"骗过去。</div>'+
     '<div class="dg-bars">'+bars+'</div>'+
     (list||'<div class="empty"><div class="big">全部考点都已稳固</div><div class="muted small">接下来只要按时复习，别让间隔断掉</div></div>')+
+    (pending.length>8?'<div class="dg-more">另有 '+(pending.length-8)+' 个考点未列出，按上面同样口径排在「本周路径」里</div>':'')+
     '</div>';
 }
 function examByChapter(subj, ch){
@@ -2509,6 +2516,10 @@ function todayDue(){
 function nextStepHTML(){
   var dd=todayDue(), th=todayHistory(), wk=weakChapters(1);
   var goal=S.meta.dailyGoal||20;
+  /* 与「本周路径」今日配额对齐：路径按 round(per/章数) 取整，会出现 21 而这里写 20，
+     两处数字挨着出现却对不上，用户会以为算错了。 */
+  var _pq=(planWeek().days[0]||[]).reduce(function(s,x){return s+x.n;},0);
+  if(_pq)goal=_pq;
   var k='今天建议', t='', d='', btn='开始练习', act='psStart', alt='';
   if(dd.total){
     if(dd.qn&&dd.kn){
@@ -5808,6 +5819,7 @@ function alertModal(title,body,okText){
 }
 function showChangelog(){
   var items=[
+    '本轮修正：五档条形配色重做——「未接触」原来和空轨道几乎同色，18 个考点填满整条却看着像空的；首页「今日建议」题量与本周路径改成同一份配额，不再 20 / 21 并排；统计页只列 8 个考点时写明还有几个没列出',
     '备考诊断：统计页第一屏不再是四个数字，而是把每个考点按「未接触 / 听过 / 会做 / 稳固 / 精通」五档摊开。掌握度看三项证据：练过多少、错多少、复习推到第几档。单看正确率会被「蒙对」骗过去，这套口径不会',
     '本周路径：首页多一条 7 天计划，按考纲权重和缺口排好每天 2–3 章，点一下按当天配额组题；练过的章不再重复占位，某天排满就留作缓冲。不再需要自己决定今天刷什么',
     '主观题采分点：对答案时每条参考要点都标出分值，命中得分、没写记 0，底部直接给「采分点得分 X / Y」。满分按题型推断（简答 10、材料分析 14/18、教学设计 40、作文 50），不对可一键改；丢分点按章节累计，统计页列出最常丢的那几条',
@@ -5819,8 +5831,8 @@ function showChangelog(){
     '沉浸式练习：开始答题后顶栏、侧栏、底部导航与搜索全部锁定，误点只提示不跳页；唯一出口是练习页右上角「退出」，可选保存或放弃，交卷后自动解锁',
     '界面与提示：系统提示改底部非阻塞 toast，补齐四档语义状态色，导航收敛为顶栏胶囊 + 更多抽屉，首页先给动作再给数据'
   ];
-  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.5.0</h3>'+
-    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.5.0 的主要变化：</p>'+
+  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.5.1</h3>'+
+    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.5.1 的主要变化：</p>'+
     '<ul class="cl-list">'+items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<div class="cl-repo"><div class="lbl">开源仓库</div>'+
       '<a href="https://github.com/BadCodeZ/jiaozi-android" target="_blank" rel="noopener">手机端 · 查看源码</a>'+
@@ -6051,7 +6063,7 @@ function handleClick(e){
     }
     case 'openMore': openMoreSheet();return;
     case 'closeMore': closeMoreSheet();return;
-    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v150','1');}catch(e){} closeModal(); return; }
+    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v151','1');}catch(e){} closeModal(); return; }
     case 'clKnow': closeModal(); return;
     case 'psJump': psGoto(+p1);return;
     /* 主观题三模态（V1.4.2）：切换作答方式 / 增删采分点 */
@@ -7061,7 +7073,7 @@ function init(){
       e.preventDefault();e.returnValue='';
     });
   }
-  if(!localStorage.getItem('artwb_changelog_v150')){ setTimeout(showChangelog,500); }
+  if(!localStorage.getItem('artwb_changelog_v151')){ setTimeout(showChangelog,500); }
   document.addEventListener('input',function(e){
     var el=e.target.closest('[data-act]');if(!el)return;
     var act=el.getAttribute('data-act');
