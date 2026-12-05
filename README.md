@@ -19,7 +19,7 @@
 - [概览](#概览)
 - [相关项目](#相关项目)
 - [版本对比](#版本对比)
-- [版本更新说明（V1.3 → V1.5.1）](#版本更新说明v13--v151)
+- [版本更新说明（V1.3 → V1.5.2）](#版本更新说明v13--v152)
 - [版本命名说明](#版本命名说明)
 - [功能特性](#功能特性)
 - [界面概览](#界面概览)
@@ -40,7 +40,7 @@
 
 | 项目 | 说明 |
 |------|------|
-| 版本 | **V1.5.1**（对外版本号；内部 meta 2.0） |
+| 版本 | **V1.5.2**（对外版本号；内部 meta 2.0） |
 | 主文件 | `综合教资备考工作台.html`（单文件，3.37 MB） |
 | 内置题量 | 4,780 道（覆盖科一/科二全章节 + 科三 17 个学科） |
 | 运行环境 | 任意现代浏览器（Chrome / Edge 推荐）；支持「添加到主屏幕」变 PWA |
@@ -56,18 +56,18 @@
 
 ### 版本对比
 
-| 项目 | V1.2 | V1.3 | V1.4.1 | V1.5.1（本版本） |
-|------|------|------|--------|------------------|
-| 主文件 | `综合教资备考工作台.html` | 同左 | 同左 | 同左 |
-| 大小 | 2.49 MB | 2.49 MB | 3.35 MB | 3.37 MB |
-| MD5 | `db9f849a2f71248f23763a3ab766d7a2` | `5411997ffe283375a3780381d8c688da` | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` | `1e50bdc57d205e1f4035b62ca3c445a3` |
-| 主要变化 | 键盘流 / 主动回忆 / AI 自测 / 周报 | 今日可视化仪表盘 / 弱项专项 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 | 备考诊断 / 7 天路径 / 主观题采分点 / 五档条形配色修正 |
+| 项目 | V1.2 | V1.3 | V1.4.1 | V1.5.1 | V1.5.2（本版本） |
+|------|------|------|--------|--------|------------------|
+| 主文件 | `综合教资备考工作台.html` | 同左 | 同左 | 同左 | 同左 |
+| 大小 | 2.49 MB | 2.49 MB | 3.35 MB | 3.37 MB | 3.39 MB |
+| MD5 | `db9f849a2f71248f23763a3ab766d7a2` | `5411997ffe283375a3780381d8c688da` | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` | `1e50bdc57d205e1f4035b62ca3c445a3` | `07cf5e433cebb71ffbb20e377c79ac66` |
+| 主要变化 | 键盘流 / 主动回忆 / AI 自测 / 周报 | 今日可视化仪表盘 / 弱项专项 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 | 备考诊断 / 7 天路径 / 主观题采分点 / 五档条形配色修正 | 错题三跳 / 原题做对不算会 / 变式题复测 |
 
-本版本把「练了多少」升级成「到底会了多少」：按考点给出五档掌握度与 7 天路径，主观题按采分点给分。零联网、零注册、数据仍留在本地。
+本版本把「做对了」再往下追一层：错题只重做原题不再算掌握，要走完三跳（归因 → 补知识 → 换一道同章的题做对）才解除。零联网、零注册、数据仍留在本地。
 
 ---
 
-### 版本更新说明（V1.3 → V1.5.1）
+### 版本更新说明（V1.3 → V1.5.2）
 
 本版在原有复习闭环上补上"诊断"与"主观题评分"两块：首页回答"这周往哪走"，主观题回答"我丢了哪几个点"。
 
@@ -86,7 +86,7 @@
 
 ### 版本命名说明
 
-**网页端沿用「V1.x」对外版本号（当前 V1.5.1，内部 meta 2.0）。**
+**网页端沿用「V1.x」对外版本号（当前 V1.5.2，内部 meta 2.0）。**
 
 - 网页端与安卓端版本号互不对齐属正常（安卓端内部版本号为 V2.x），二者仅数据互通，不共用版本线。
 - 历史文档中出现的「meta 1.0 / meta 2.0」为内部标记，对外以 V1.x 为主称呼。
@@ -192,7 +192,7 @@ python -m http.server 8080
 仓库内置 `gate.js` 二十六项门禁（语法 / 渲染 / 关键函数 / 数据一致性 / 各版本行为回归等）。修改源码后建议本地跑一遍：
 
 ```bash
-node gate.js   # 期望输出 26/26 全绿
+node gate.js   # 期望输出 27/27 全绿
 ```
 
 > 说明：题库与知识库内置在 html 内联数据中，不随 WebDAV 同步包导出；AI Key 存于独立键 `ai_key`，不进备份、不同步。
@@ -243,7 +243,7 @@ node gate.js   # 期望输出 26/26 全绿
 | 语言 | HTML5 / CSS3 / 原生 JavaScript（ES2020） |
 | 架构 | 单文件 SPA · 视图状态机 |
 | 数据持久化 | localStorage（`artwb_v2_data`）+ IndexedDB（原文） |
-| 离线 | PWA Service Worker（`artwb-v25`） |
+| 离线 | PWA Service Worker（`artwb-v26`） |
 | 同步 | WebDAV + AES-GCM（`SYNCPKG1`） |
 | AI | Fetch → DeepSeek / OpenAI / Moonshot |
 | 文档解析 | pdf.js / mammoth（按需加载） |
@@ -256,10 +256,10 @@ node gate.js   # 期望输出 26/26 全绿
 | 项目 | 值 |
 |------|------|
 | 主文件 | `综合教资备考工作台.html` |
-| 大小 | 3.37 MB（3368503 字节） |
-| MD5 | `1e50bdc57d205e1f4035b62ca3c445a3` |
-| 对外版本 | V1.5.1（内部 meta 2.0） |
-| SW 版本 | `artwb-v25` |
+| 大小 | 3.39 MB（3393530 字节） |
+| MD5 | `07cf5e433cebb71ffbb20e377c79ac66` |
+| 对外版本 | V1.5.2（内部 meta 2.0） |
+| SW 版本 | `artwb-v26` |
 | 内置题量 | 4,780 道 |
 | 科三学科 | 17 个 |
 | 数据键名 | `artwb_v2_data`（localStorage） |
@@ -302,6 +302,14 @@ node gate.js   # 期望输出 26/26 全绿
 ---
 
 ### 版本历史
+
+#### V1.5.2 — 错题三跳（原题做对不算会）
+
+- 错题本里的题重做原题不再解除：原题刚做过、认得题面就能选对，那不算掌握
+- 三跳闭环：标注错因 → 看同章知识卡 → 换一道同章的题当场做对；通过才移出错题本并按间隔排下次，做错退回补知识、明天再来
+- 三跳进度跨会话保留（列表标「三跳 x/3」），结算页单列「答对了，但还没算过」并提供入口
+- 变式题优先同考点、同小节，已试过的题不重复抽；同章没有新题就不硬凑
+- 门禁扩至 27 项
 
 #### V1.5.1 — 五档条形配色与题量对齐
 
@@ -352,7 +360,7 @@ node gate.js   # 期望输出 26/26 全绿
 
 1. 提交 Issue 前搜索是否已有类似问题
 2. 描述清晰，包含复现步骤（如适用）
-3. 代码提交前通过 `node gate.js` 质量门禁（26/26 全绿）
+3. 代码提交前通过 `node gate.js` 质量门禁（27/27 全绿）
 
 ---
 
@@ -384,9 +392,9 @@ limitations under the License.
 
 | Item | Value |
 |------|-------|
-| Release | V1.5.1 (meta 2.0) |
-| Main File | `综合教资备考工作台.html` (3.37 MB) |
-| File Integrity | MD5: `1e50bdc57d205e1f4035b62ca3c445a3` |
+| Release | V1.5.2 (meta 2.0) |
+| Main File | `综合教资备考工作台.html` (3.39 MB) |
+| File Integrity | MD5: `07cf5e433cebb71ffbb20e377c79ac66` |
 | Built-in Questions | 4,780 (covering Subject 1/2 all chapters + Subject 3 across 17 subjects) |
 | Platform | Any modern browser (Chrome/Edge recommended); installable as PWA |
 | Network | Core features are fully offline; only AI commentary, AI generation and WebDAV sync require internet |
@@ -435,23 +443,31 @@ cd Jiaozi-Practice-Platform
 python -m http.server 8080
 ```
 
-Quality gate (after edits): `node gate.js` (expect 26/26 green).
+Quality gate (after edits): `node gate.js` (expect 27/27 green).
 
 ### Technical Spec
 
 | Item | Value |
 |------|-------|
 | Main file | `综合教资备考工作台.html` |
-| Size | 3.37 MB (3368503 bytes) |
-| MD5 | `1e50bdc57d205e1f4035b62ca3c445a3` |
-| Release | V1.5.1 (meta 2.0) |
-| SW | `artwb-v25` |
+| Size | 3.39 MB (3393530 bytes) |
+| MD5 | `07cf5e433cebb71ffbb20e377c79ac66` |
+| Release | V1.5.2 (meta 2.0) |
+| SW | `artwb-v26` |
 | Built-in questions | 4,780 |
 | Subject 3 tracks | 17 |
 | Data store | localStorage (`artwb_v2_data`) + IndexedDB |
 | Sync format | `SYNCPKG1` (AES-GCM) |
 
 ### Version History
+
+#### V1.5.2 — Three-hop wrong-answer loop (redo is not mastery)
+
+- Reworking the original question no longer clears a wrong answer: it was just seen, so recognizing the wording is not mastery
+- Three hops: label the error cause -> read the same-chapter knowledge card -> solve a *different* question from that chapter; pass to clear it and schedule the next interval, fail to fall back and retry tomorrow
+- Progress persists across sessions (shown as "hop x/3" per row); the summary page lists "answered right, not yet proven" with a one-tap entry
+- Variants prefer the same exam point and section, never repeat a tried question, and are skipped rather than faked when a chapter runs out
+- Quality gate expanded to 27 checks
 
 #### V1.5.1 — Bar palette and quota alignment
 

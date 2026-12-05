@@ -1,4 +1,4 @@
-<!-- 综合教资备考工作台 · 正式版 V1.5.1  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
+<!-- 综合教资备考工作台 · 正式版 V1.5.2  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1249,6 +1249,85 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
   .chip{min-height:38px;}
   .nav-btn{padding:12px 12px;}
 }
+/* ===== 错题三跳（V1.5.2）=====
+   三段一屏，不做渐变进度条也不做庆祝动效：这里要的是「看完 → 做对」的证据，
+   不是把流程包装得像游戏。颜色只用主色的深浅表示当前段，已完成段用灰，不复用警示红。 */
+.wb-tag.tp{background:transparent;box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--text2);}
+.wb-strip-note{display:flex;align-items:flex-start;gap:7px;margin-top:10px;padding:9px 11px;
+  border-radius:var(--radius-sm);background:var(--accent-soft);color:var(--text2);
+  font-size:calc(12.5px*var(--fs));line-height:1.6;}
+.wb-strip-note .icon{width:15px;height:15px;flex:none;color:var(--accent);margin-top:2px;}
+.wb-strip-note b{color:var(--accent);}
+.pos-fb.hold{color:var(--accent);}
+.pos-fb.hold .icon{color:var(--accent);}
+.ps-hold-tip{margin-top:6px;padding:10px 12px;border-radius:var(--radius-sm);
+  background:var(--accent-soft);color:var(--text2);font-size:calc(12.5px*var(--fs));line-height:1.65;}
+
+.tp{max-width:640px;}
+.tp-steps{display:flex;align-items:center;gap:6px;margin:2px 0 14px;flex-wrap:wrap;}
+.tp-step{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  font-size:calc(12px*var(--fs));color:var(--text3);background:var(--surface-2);}
+.tp-step .n{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;
+  border-radius:999px;background:var(--surface);font-size:calc(10.5px*var(--fs));color:var(--text3);}
+.tp-step.on{background:var(--accent);color:#fff;}
+.tp-step.on .n{background:rgba(255,255,255,.22);color:#fff;}
+.tp-step.done{background:var(--state-ok-bg);color:var(--state-ok);}
+.tp-step.done .n{background:transparent;color:var(--state-ok);}
+.tp-arw{color:var(--border-strong);display:inline-flex;}
+.tp-arw .icon{width:13px;height:13px;}
+.tp-head{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);}
+.tp-title{font-size:calc(14px*var(--fs));font-weight:600;line-height:1.6;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.tp-meta{margin-top:5px;font-size:calc(11.5px*var(--fs));color:var(--text3);}
+.tp-lead{font-size:calc(13px*var(--fs));color:var(--text2);line-height:1.7;margin:0 0 12px;}
+.tp-chips{gap:8px;}
+.tp-hint{margin-top:8px;font-size:calc(11.5px*var(--fs));color:var(--warn);}
+.tp-acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;}
+.tp-kw{border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;overflow:hidden;}
+.tp-kw.open{border-color:var(--accent);}
+.tp-kw-h{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;background:transparent;
+  border:0;text-align:left;font:inherit;color:var(--text);cursor:pointer;}
+.tp-kw-h .icon{width:15px;height:15px;color:var(--accent);flex:none;}
+.tp-kw-h .chev{margin-left:auto;color:var(--text3);transition:transform .16s ease;}
+.tp-kw.open .tp-kw-h .chev{transform:rotate(180deg);}
+.tp-kw-t{font-size:calc(13px*var(--fs));font-weight:600;line-height:1.5;}
+.tp-kw-b{padding:0 12px 12px 35px;font-size:calc(12.5px*var(--fs));color:var(--text2);line-height:1.75;}
+.tp-kw-tag{margin-top:6px;color:var(--text3);font-size:calc(11px*var(--fs));}
+.tp-ana{margin-top:12px;padding:12px;border-radius:var(--radius-sm);background:var(--surface-2);
+  font-size:calc(12.5px*var(--fs));color:var(--text2);line-height:1.75;}
+.tp-ana .h{font-size:calc(11.5px*var(--fs));color:var(--text3);margin-bottom:6px;letter-spacing:.04em;}
+.tp-ls{margin-top:10px;font-size:calc(11.5px*var(--fs));color:var(--text3);}
+.tp-q{font-size:calc(14px*var(--fs));line-height:1.8;color:var(--text);margin:0 0 12px;
+  padding:12px 14px;border-radius:var(--radius-sm);background:var(--surface-2);}
+.tp-opts{display:flex;flex-direction:column;gap:8px;}
+.tp-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 13px;
+  border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);
+  font:inherit;font-size:calc(13px*var(--fs));line-height:1.65;color:var(--text);cursor:pointer;
+  transition:border-color .15s ease,background .15s ease;}
+.tp-opt .k{flex:none;font-weight:700;color:var(--text3);min-width:14px;}
+.tp-opt:hover{border-color:var(--border-strong);}
+.tp-opt.on{border-color:var(--accent);background:var(--accent-soft);}
+.tp-opt.correct{border-color:var(--state-ok);background:var(--state-ok-bg);}
+.tp-opt.correct .k{color:var(--state-ok);}
+.tp-opt.wrong{border-color:var(--state-err);background:var(--state-err-bg);}
+.tp-opt.wrong .k{color:var(--state-err);}
+.tp-opt[disabled]{cursor:default;opacity:.92;}
+.tp-done{text-align:center;padding:18px 0 6px;}
+.tp-done .n{font-family:var(--font-serif);font-size:calc(24px*var(--fs));font-weight:700;color:var(--state-ok);}
+.tp-done.no .n{color:var(--state-err);}
+.tp-done .s{margin-top:4px;font-size:calc(12px*var(--fs));color:var(--text3);}
+.tp-sum{margin:16px 0 12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.tp-row2{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;
+  font-size:calc(12.5px*var(--fs));color:var(--text2);border-bottom:1px dashed var(--border);}
+.tp-row2:last-child{border-bottom:0;}
+.tp-row2 b{color:var(--text);font-weight:600;text-align:right;}
+.tp-empty{padding:16px;border-radius:var(--radius-sm);background:var(--surface-2);
+  font-size:calc(12.5px*var(--fs));color:var(--text2);line-height:1.75;}
+@media (max-width:560px){
+  .tp-acts{flex-direction:column-reverse;}
+  .tp-acts .btn{width:100%;justify-content:center;}
+  .tp-step{padding:3px 8px;font-size:calc(11px*var(--fs));}
+}
 </style>
 </head>
 <body class="side-mini">
@@ -1259,7 +1338,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
       <div class="txt"><div class="t1">综合教资</div><div class="t2">备考工作台</div></div>
     </div>
     <div id="navBody"></div>
-    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.5.1<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
+    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.5.2<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
   </aside>
   <div class="scrim" id="scrim" data-act="closeSidebar"></div>
   <main>
@@ -1905,7 +1984,7 @@ function defaultState(){
     meta:{version:'2.0',seeded:false,builtinBankV3:false,knowHash:null,targetDay:null,subj3:'美术',subj3Stage:'初中',proofTab:null,
       milestones:[],font:{size:'md',family:'system'},theme:'system',accent:'jade',
       createdAt:todayStr(),updatedAt:todayStr(),history:[],days:{},log:[
-        {date:todayStr(),text:'综合教资备考工作台 正式版V1.5.1 初始化',need:false}
+        {date:todayStr(),text:'综合教资备考工作台 正式版V1.5.2 初始化',need:false}
       ]}
   };
 }
@@ -1937,8 +2016,8 @@ function BUILTIN(){ if(_BUILTIN)return _BUILTIN; var B=(typeof window!=='undefin
    ① 不进存档：内置题靠 leanExam 裁剪，自建题同样不能把作答痕迹写进题库；
    ② 不能跨会话残留：旧实现只清了 _answered，_right/_rated/_ts 留着，
       同一道题第二次练时「选项点了没反应」「主观题自评按钮消失」「首题计时从上次算起」。 */
-var PS_TMP=['_answered','_right','_pick','_rated','_elapsed','_ts','_hitPts','_draft','_points','_em','_sv','_guess','_undoUsed','_pending','_mark'];
-var PS_ATTEMPT=['_answered','_right','_pick','_rated','_elapsed','_ts','_hitPts','_guess','_undoUsed','_pending','_mark'];   /* 清判定，但保留草稿 _draft/_points/_em */
+var PS_TMP=['_answered','_right','_pick','_rated','_elapsed','_ts','_hitPts','_draft','_points','_em','_sv','_guess','_undoUsed','_pending','_mark','_tripHold'];
+var PS_ATTEMPT=['_answered','_right','_pick','_rated','_elapsed','_ts','_hitPts','_guess','_undoUsed','_pending','_mark','_tripHold'];   /* 清判定，但保留草稿 _draft/_points/_em */
 function psFresh(list){
   (list||[]).forEach(function(e){
     if(!e)return;
@@ -1956,6 +2035,9 @@ function leanExam(){
     if(e.wrongBook!==o.wrongBook) return true;           // 错题标记变更：保留（否则错题本静默丢失）
     if((e.wrongReason||'')!==(o.wrongReason||'')) return true; // 错因文字变更：保留
     if(JSON.stringify(e.cause||[]) !== JSON.stringify(o.cause||[])) return true; // 改过错因：保留
+    /* 三跳进度未完成：必须落盘。否则「今天走两跳、明天重开」会从头归因，
+       跨会话断点续走才是三跳的设计前提。走完（done）的题已因 wrongBook 变化被上面拦下。 */
+    if(e.trip&&e.trip.st&&e.trip.st!=='done') return true;
     return false;                                        // 未改的内置题：不入盘（加载时由常量重建）
   }).map(function(e){
     var c={}; for(var k in e){ if(PS_TMP.indexOf(k)>=0)continue; c[k]=e[k]; } return c;
@@ -3590,6 +3672,14 @@ function psUndoBar(){
 }
 function posFbRight(){
   var e=psPendingQ();
+  /* 原题做对但三跳没走完：必须当场说清「这不算过」，否则用户以为已经掌握，
+     错题本一遍清空、间隔也不推进，下次再错时才发现从来没会过。 */
+  if(e&&e._tripHold){
+    return '<div class="pos-fb hold"><span class="icon" data-i="target"></span> 答对了，但这道题还没算过</div>'+
+      '<div class="ps-hold-tip">原题刚做过，认得题面就能选对。走完三跳（归因 → 补知识 → 换一道同章的题做对）才解除错题、推进复习间隔。</div>'+
+      '<div class="ps-acts"><button class="btn ghost sm" data-act="psNext">先往下做</button>'+
+      '<button class="btn primary" data-act="tripOpen" data-p1="'+esc(e.id)+'" data-p2="practice"><span class="icon" data-i="target"></span>现在走三跳</button></div>';
+  }
   /* 蒙对只对客观题开放：主观题本来就是自评，没有「蒙」这回事 */
   var canGuess=!!(e&&e._right===true&&!e._rated&&!e._guess);
   return '<div class="pos-fb"><span class="icon" data-i="check"></span> 答对了 · 保持间隔复习，记忆更牢</div>'+
@@ -3750,8 +3840,26 @@ function psShowAns(){
   scheduleSessionDraft();
 }
 function psReveal(){var e=PS.items[PS.idx];if(!e)return;PS.revealed=PS.revealed||{};if(PS.revealed[PS.idx])return;PS.revealed[PS.idx]=true;var w=document.getElementById('psOptWrap');if(w)w.classList.remove('blurred');var c=document.getElementById('psBlurCover');if(c)c.remove();}
+/* 「这一轮是不是在重做原错题」：错题本一键复习、结算页专攻错题都算。
+   这两条路径的共同点是「题目刚错过、题面还热着」，也正因为热，做对不代表会。
+   普通练习（随机/章节/模考）里再遇到同一道错题不在此列——那是自然的二次相遇，按正常答对算。 */
+function psIsWrongReview(){
+  if(!PS)return false;
+  if(PS.mode==='错题复习'||PS.mode==='错题重练')return true;
+  return !!(PS.drill&&PS.drill.kind==='wrong');
+}
 function applyRate(e,kind,causes){
   if(e.fam==null)e.fam=0;
+  /* 🔴 原题做对不算掌握（V1.5.2）：三跳没走完就不解除错题、不推进间隔。
+     拦截放在这里而不是 UI，是因为 psNext 与 psSettlePending 两个落库口都走这个函数，
+     UI 层拦一处漏一处；撤回与「声明蒙对」也不会绕过它（撤回发生在归档之前）。 */
+  if(kind==='right'&&psIsWrongReview()&&e.wrongBook&&!tripIsDone(e)){
+    var _t=tripOf(e);
+    e._tripHold=true;                       /* 瞬态：只用于本题反馈区提示，不进存档 */
+    if(_t.st==='done')_t.st='cause';
+    touch(e);save();
+    return;
+  }
   if(kind==='right'){e.fam=Math.min(4,e.fam+1);e.next=shiftDay(INTERVALS[e.fam]||30);e.wrongBook=false;e.cause=[];}
   else{
     e.fam=0;e.next=shiftDay(1);e.wrongBook=true;e.cause=(causes||[]).slice(); // 客观答错 → 入错题本
@@ -4064,6 +4172,16 @@ function renderPracticeSummary(){
   var bulkBtn=pendingWrong.length?('<div class="dflex" style="justify-content:flex-end;margin-bottom:8px"><button class="btn ghost sm" data-act="psBulkWrong">全部归入错题本（'+pendingWrong.length+'）</button></div>'):'';
   /* 全对时不再摆一张空的「本次错题（0）」卡片，三维分析已经说清楚了 */
   var wrongCard = missed.length ? ('<div class="card collapsible" id="secWrong"><div class="card-h tog" data-act="toggleSec" data-p1="secWrong"><span class="icon" data-i="proof"></span><h2>本次错题（'+missed.length+'）</h2><span class="chev" data-i="chev"></span></div><div class="col-b">'+bulkBtn+wrongBody+'</div></div>') : '';
+  /* 原题答对但三跳没走完：错题复习里最常见、也最容易被误读成「已经会了」的一批。
+     不单列出来，用户看到「答对」就走了，下次再错才发现从来没会过。 */
+  var holdList=items.filter(function(it){return it._tripHold;});
+  var holdCard=holdList.length?('<div class="card" id="secHold"><div class="card-h"><span class="icon" data-i="target"></span><h2>答对了，但还没算过（'+holdList.length+'）</h2></div>'+
+    '<div class="tip">这几道是错题本里的原题，刚做过、认得题面就能选对。走完三跳（归因 → 补知识 → 换一道同章的题做对）才会移出错题本、推进复习间隔。</div>'+
+    holdList.map(function(it){
+      return '<div class="row"><div class="body"><div class="ti">'+esc(it.q)+'</div>'+
+        '<div class="me">'+tripBadge(it)+'<span>'+esc(subjLabel(it.subject,it.disc))+' · '+(it.chapter||'未归类')+'</span></div></div>'+
+        '<button class="mini tp-mini" data-act="tripOpen" data-p1="'+esc(it.id)+'" data-p2="practice" aria-label="走完三跳"><span class="icon" data-i="target"></span></button></div>';
+    }).join('')+'</div>'):'';
   var nudgeNote=PS._kwNudged?('<div class="tip">本次答错已把 <b>'+PS._kwNudged+'</b> 张相关知识卡自动提前到今天复习，可在上方成绩卡「顺手翻」里直接过一遍；这是按真实错题章节挑的，比一次铺开全部更准。</div>'):'';
   var recCard = (recBlocks||nudgeNote) ? '<div class="card collapsible collapsed" id="secRec"><div class="card-h tog" data-act="toggleSec" data-p1="secRec"><span class="icon" data-i="book"></span><h2>针对性补强推荐'+(PS._kwNudged?' · '+PS._kwNudged+' 张已提前':'')+'</h2><span class="chev" data-i="chev"></span></div><div class="col-b"><div class="tip">根据本次 '+missed.length+' 道错题所属章节，推荐优先复习以下知识与教案：</div>'+nudgeNote+recBlocks+'</div></div>' : '';
   /* 本次配置回显：练完能对上「我刚才是怎么抽的」，再来一组才有意义。
@@ -4093,11 +4211,12 @@ function renderPracticeSummary(){
     '<div class="muted">共 '+n+' 题 · 答对 '+r+(guessN?(' · 蒙对 '+guessN):'')+(skipped?(' · 未作答 '+skipped):'')+' · 正确率 '+acc+'%</div>'+
     (guessN?'<div class="muted" style="margin-top:4px">其中 '+guessN+' 题是你自己标为「蒙对」的，已按未掌握处理并放入明日复习。</div>':'')+
     (timeStr?'<div class="muted" style="margin-top:4px">'+timeStr+'</div>':'')+
+    (holdList.length?'<div class="muted" style="margin-top:4px;color:var(--accent);font-weight:600">其中 '+holdList.length+' 题是错题本里的原题——答对只算认得题面，走完三跳才算掌握</div>':'')+
     (PS._timedOut?'<div class="muted" style="margin-top:4px;color:var(--state-warn);font-weight:600">限时已到，系统自动交卷 · 未作答按未得分计</div>':'')+
     (PS._manualSubmit?'<div class="muted" style="margin-top:4px;color:var(--state-warn);font-weight:600">提前交卷 · 剩余 '+Math.floor((PS._submitLeft||0)/60)+' 分 '+((PS._submitLeft||0)%60)+' 秒未使用，空着的题按未得分计</div>':'')+
     (markN?'<div class="muted" style="margin-top:4px">标记待定 '+markN+' 题'+(markLeft?('，其中 <b>'+markLeft+'</b> 题交卷时仍未作答'):'，均已作答')+'</div>':'')+
     cfgHTML+actsMain+nudgeHTML+'</div>'+
-    dimCard+wrongCard+answerCardHTML+recCard+actsFoot;
+    dimCard+wrongCard+holdCard+answerCardHTML+recCard+actsFoot;
 }
 /* 再来一组：保留本次的抽题配置直接开练（旧实现和「返回」同一行代码，点了等于回设置页） */
 function psAgainRun(){
@@ -4293,6 +4412,14 @@ function wbDueBadge(e){
   if(d===0)return '<span class="wb-tag due">今天该复习</span>';
   return '<span class="wb-tag fut">'+d+' 天后</span>';
 }
+/* 三跳进度徽标：只读，不在渲染路径上创建 trip 对象（否则每渲染一次就多一批待落盘的题） */
+function tripBadge(e){
+  if(!e||!e.wrongBook)return '';
+  var t=e.trip;
+  if(!t||!t.st||t.st==='done')return '<span class="wb-tag tp">三跳 0/3</span>';
+  var n=t.st==='cause'?0:(t.st==='card'?1:2);
+  return '<span class="wb-tag tp">三跳 '+n+'/3</span>';
+}
 /* 主视图：决定列表看「今天到期」还是「全部」。
    用分段控件而不是两个 chip——它和科目/错因不是一个层级，视觉上必须一眼分开。 */
 function wbViewSeg(st,total){
@@ -4320,9 +4447,12 @@ function wbQueueStrip(st){
   if(st.overdue.length)parts.push('<span class="wb-tag over">逾期 '+st.overdue.length+'</span>');
   if(st.today.length)parts.push('<span class="wb-tag due">今天 '+st.today.length+'</span>');
   if(st.none.length)parts.push('<span class="wb-tag sched">未排期 '+st.none.length+'</span>');
+  var tpN=tripBacklog(wbMatch);
   return '<div class="wb-strip"><div class="wb-strip-main">'+
     '<div class="wb-strip-t">今天该复习 '+dueN+' 题</div>'+
-    '<div class="wb-strip-d">'+parts.join('')+'</div></div>'+
+    '<div class="wb-strip-d">'+parts.join('')+'</div>'+
+    (tpN?('<div class="wb-strip-note"><span class="icon" data-i="target"></span><span>本子里另有 <b>'+tpN+'</b> 题没走完三跳——做对原题不算过，换一道同章的题做对才解除。点题目右侧的准星开始。</span></div>'):'')+
+    '</div>'+
     '<button class="btn primary" data-act="wbStartDue"><span class="icon" data-i="play"></span>开始复习（'+Math.min(20,dueN)+' 题）</button></div>'+extra;
 }
 /* 筛选条：一个入口 + 已选条件。收起时不占位，已选条件仍以可移除小标签回显，
@@ -4432,9 +4562,10 @@ VIEW.proof=function(){
       wbFilterBar(wbSt)+
       (wbList.length?wbList.map(function(e,i){return '<div class="row wb-row"><div class="body">'+
         '<div class="ti">'+esc(e.q)+'</div>'+
-        '<div class="me">'+wbDueBadge(e)+'<span>'+esc(subjLabel(e.subject,e.disc))+' · '+(e.chapter||'未归类')+
+        '<div class="me">'+wbDueBadge(e)+tripBadge(e)+'<span>'+esc(subjLabel(e.subject,e.disc))+' · '+(e.chapter||'未归类')+
         (e.cause&&e.cause.length?(' · '+e.cause.join('、')):'')+'</span></div></div>'+
         '<div class="acts">'+
+        '<button class="mini tp-mini" data-act="tripOpen" data-p1="'+esc(e.id)+'" data-p2="proof" aria-label="错题三跳：归因、补知识、换题复测"><span class="icon" data-i="target"></span></button>'+
         '<button class="mini" data-act="aiExplain" data-p1="'+i+'" aria-label="AI 讲评"><span class="icon" data-i="ai"></span></button>'+
         '<button class="mini" data-act="gotoQ" data-p1="'+esc(e.id)+'" aria-label="查看原题"><span class="icon" data-i="search"></span></button>'+
         '</div></div>';}).join(''):emptyTxt)+'</div>';
@@ -4622,6 +4753,284 @@ function kwSpread(){
   /* 首页冷态也给「铺开」入口：排完留在原页，别把人从首页踹到知识库 */
   go(CUR||'today');
 }
+/* ===== P1 错题三跳（V1.5.2）=====
+   病根：错题本原来只有「再做一遍」这一条路。原题刚做过、认得题面就能选对，
+   于是「一键复习」一遍就能把本子清空——清掉的是记录，不是不会。
+   大厂也一样：错题本 → 看解析 → 推课，这三步里没有一步验证「换个问法还会不会」。
+
+   三跳把它补上：① 归因（错在概念、审题还是记忆）② 同章知识卡（补知识，不推进间隔）
+   ③ 换一道同章的题当场做（变式复测）。只有第 ③ 跳做对，才认这一次掌握：
+   原题 fam+1、按间隔排下次，同时把本章关联知识卡的间隔也推进一档。
+   第 ③ 跳做错 → 退回第 ② 跳重看，间隔清零排明天，borrowed knowledge 不算数。
+
+   🔴 判据：原题正确 ≠ 掌握。错题复习模式下答对原题只证明「认得题面」，
+   applyRate 里专门拦了这一条，不解除错题、不推进 fam。这是本产品与
+   「错题本重做一遍就消失」那套做法的分界线，改动前先想清楚。 */
+var TRIP_STEPS=[['cause','归因'],['card','补知识'],['retest','换题复测']];
+/* 进度挂在题对象上（e.trip），跨会话保留：用户今天走两跳、明天接着走，不该从头再来。
+   旧数据没有 trip 字段，一律按「归因未做」处理，不做批量迁移。 */
+function tripOf(e){
+  if(!e)return null;
+  if(!e.trip||typeof e.trip!=='object')e.trip={st:'cause',tried:[]};
+  var t=e.trip;
+  if(!t.tried||!t.tried.length)t.tried=[];
+  var ok=false;TRIP_STEPS.forEach(function(s){if(s[0]===t.st)ok=true;});
+  if(!ok)t.st='cause';
+  return t;
+}
+function tripIsDone(e){return !!(e&&e.trip&&e.trip.st==='done');}
+/* 三跳待办数：错题本里还没走完三跳的题。行动条用它给一个「今天先补哪几道」的入口 */
+function tripBacklog(keep){
+  var n=0;
+  S.exam.forEach(function(e){
+    if(!e.wrongBook)return;
+    if(keep&&!keep(e))return;
+    if(e.fam!=null&&e.fam>=4)return;
+    if(tripIsDone(e))return;
+    n++;
+  });
+  return n;
+}
+/* 变式题：同科目同章（科三还要同学科），排除原题、错题、已精通、主观题。
+   已试过的记在 trip.tried 里，避免两次复测抽到同一道 —— 同一道题第二次一定对，
+   那就变成了「记住答案」而不是「会了」。 */
+function tripVariant(e){
+  if(!e||!e.chapter)return null;
+  var t=tripOf(e), su=e.subject||'', ch=e.chapter, disc=e.disc||'';
+  var pool=S.exam.filter(function(x){
+    if(!x||!x.id||x.id===e.id)return false;
+    if((x.subject||'')!==su)return false;
+    if(!x.chapter||x.chapter!==ch)return false;
+    if(su==='科三'&&(x.disc||'')!==disc)return false;
+    if(isEssayQ(x))return false;                    /* 变式题必须能当场判对错 */
+    if(t.tried.indexOf(x.id)>=0)return false;
+    if(x.wrongBook)return false;                    /* 不拿另一道错题当变式：会串成一团 */
+    if(x.fam!=null&&x.fam>=4)return false;
+    return true;
+  });
+  if(!pool.length)return null;
+  /* 同考点 > 同小节 > 同章任意：换题要换在同一个考法上，才有迁移意义 */
+  var rank=function(x){
+    var r=2;
+    if(e.section&&x.section===e.section)r=1;
+    if(e.point&&x.point===e.point)r=0;
+    return r;
+  };
+  pool.sort(function(a,b){var d=rank(a)-rank(b);return d||(a.id<b.id?-1:1);});
+  return pool[0];
+}
+/* 复测通过：这一次才算掌握。原题 fam+1，本章知识卡同步推进一档。
+   为什么卡也推进？因为变式题做对是「知识真的迁移过去了」的客观证据，
+   比翻卡时的自评硬得多。翻卡本身不推进（见 tripToCard），否则「点开就算记住」。 */
+function tripPass(e,vid){
+  var t=tripOf(e);
+  t.st='done';t.ts=todayStr();t.by=vid||'';t.miss=t.miss||0;
+  e.fam=Math.min(4,(e.fam||0)+1);
+  e.next=shiftDay(INTERVALS[e.fam]||30);
+  e.wrongBook=false;e.cause=[];
+  e._tripHold=false;                    /* 结算页「答对了但还没算过」的卡片要跟着消失 */
+  touch(e);
+  var adv=0;
+  var b=buildAssoc()[assocKey(e.subject||'',e.chapter,e.disc)];
+  (b&&b.knowledge?b.knowledge:[]).slice(0,3).forEach(function(id){
+    var k=byKid(id);
+    if(k&&kwScope(k)){kwAdvance(k,true);adv++;}
+  });
+  save();
+  return {fam:e.fam,next:e.next,adv:adv,done:true};
+}
+/* 复测没过：退回补知识那一跳。归因不必重做（错因通常没变），
+   但间隔清零、明天再来 —— 「今天错了明天就该再见到」。 */
+function tripFail(e,vid){
+  var t=tripOf(e);
+  t.st='card';t.miss=(t.miss||0)+1;t.ts=todayStr();
+  if(vid&&t.tried.indexOf(vid)<0)t.tried.push(vid);
+  e.fam=0;e.next=shiftDay(1);e.wrongBook=true;
+  touch(e);save();
+  return {miss:t.miss,next:e.next};
+}
+
+/* ---- 三跳面板 ----
+   一个模态走完三段，每段只做一件事：改错因 / 看知识 / 做新题。
+   不做「进度条式游戏化」，也不给积分——这里要的是证据，不是鼓励。 */
+var TRIP=null;
+function tripOpen(id,from){
+  var e=byId(id);
+  if(!e||!e.wrongBook){toast('这道题不在错题本里，不需要三跳','info');return;}
+  var t=tripOf(e);
+  TRIP={id:id,step:(t.st==='done'?'cause':t.st),open:{},pick:'',judged:false,vid:'',from:from||CUR||'proof',read:false};
+  if(TRIP.step!=='cause'&&TRIP.step!=='card'&&TRIP.step!=='retest')TRIP.step='cause';
+  tripRender();
+}
+function tripClose(back){
+  var to=back||(TRIP&&TRIP.from)||'proof';
+  TRIP=null;closeModal();
+  go(to==='practice'?'practice':'proof');
+}
+function tripRender(){
+  if(!TRIP)return;
+  var e=byId(TRIP.id);
+  if(!e){TRIP=null;closeModal();return;}
+  var t=tripOf(e),step=TRIP.step;
+  var idx=step==='card'?1:(step==='retest'||step==='result')?2:0;
+  var steps=TRIP_STEPS.map(function(s,i){
+    var c=i<idx?'done':(i===idx?'on':'');
+    return '<div class="tp-step '+c+'"><span class="n">'+(i+1)+'</span>'+s[1]+'</div>';
+  }).join('<span class="tp-arw"><span class="icon" data-i="chev"></span></span>');
+  var head='<div class="tp-head"><div class="tp-title">'+esc(e.q)+'</div>'+
+    '<div class="tp-meta">'+esc(subjLabel(e.subject,e.disc))+' · '+esc(e.chapter||'未归类')+
+    (t.miss?(' · 复测没过 '+t.miss+' 次'):'')+'</div></div>';
+  var body=(step==='cause')?tripCauseHTML(e,t)
+    :(step==='card')?tripCardHTML(e,t)
+    :(step==='retest')?tripRetestHTML(e,t)
+    :tripResultHTML(e,t);
+  var html='<h3 id="tripH"><span class="icon" data-i="target"></span>错题三跳</h3>'+
+    '<div class="tp" id="tripBody"><div class="tp-steps">'+steps+'</div>'+head+body+'</div>';
+  var box=document.getElementById('tripBody');
+  if(box&&box.parentNode){
+    /* 弹层已开：整块替换内容。只换 #tripBody 会留下旧标题，标题和内容就错位了 */
+    box.parentNode.innerHTML=html;paintIcons(box.parentNode);
+  }else{
+    openModal(html);
+  }
+}
+function tripCauseHTML(e,t){
+  var sel=(e.cause||[]).slice();
+  var chips=CAUSES.map(function(c){
+    return '<button class="chip'+(sel.indexOf(c)>=0?' on':'')+'" data-act="tripCause" data-p1="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join('');
+  return '<div class="tp-lead">这道题当时错在哪？选一条最贴近的。错因决定错题本怎么筛，也决定这次补哪块知识。</div>'+
+    '<div class="dflex wrap tp-chips">'+chips+'</div>'+
+    '<div class="tp-acts"><button class="btn ghost" data-act="tripClose">退出</button>'+
+    '<button class="btn primary" data-act="tripStep" data-p1="card"'+(sel.length?'':' disabled')+'>下一步：补知识</button></div>'+
+    (sel.length?'':'<div class="tp-hint">至少选一项才能往下走</div>');
+}
+function tripCardHTML(e,t){
+  var b=buildAssoc()[assocKey(e.subject||'',e.chapter,e.disc)];
+  var ks=((b&&b.knowledge)||[]).map(byKid).filter(function(k){return k&&kwScope(k);}).slice(0,3);
+  var ls=((b&&b.lessons)||[]).map(byLid).filter(Boolean).slice(0,2);
+  var opened=Object.keys(TRIP.open||{}).filter(function(k){return TRIP.open[k];}).length;
+  var html='<div class="tp-lead">'+(ks.length
+      ?('同一章有 '+ks.length+' 张知识卡。先补知识再换题——不补直接做，多半还是错。')
+      :'这一章还没有知识卡，先读一遍原题解析。')+'</div>';
+  if(ks.length){
+    html+=ks.map(function(k){
+      var op=!!TRIP.open[k.id];
+      return '<div class="tp-kw'+(op?' open':'')+'"><button class="tp-kw-h" data-act="tripKw" data-p1="'+esc(k.id)+'">'+
+        '<span class="icon" data-i="book"></span><span class="tp-kw-t">'+esc(k.title)+'</span>'+
+        '<span class="icon chev" data-i="chev"></span></button>'+
+        (op?('<div class="tp-kw-b">'+esc(k.content||'')+(k.tags?'<div class="tp-kw-tag"># '+esc(k.tags)+'</div>':'')+'</div>'):'')+'</div>';
+    }).join('');
+  }else{
+    html+='<div class="tp-ana"><div class="h">原题解析</div>'+esc(e.analysis||'（这道题还没有解析）')+'</div>';
+  }
+  if(ls.length){
+    html+='<div class="tp-ls">教案参考：'+ls.map(function(l){return '《'+esc(l.title)+'》';}).join('、')+'</div>';
+  }
+  var canNext=!ks.length||opened>0;
+  return html+'<div class="tp-acts"><button class="btn ghost" data-act="tripStep" data-p1="cause">上一步</button>'+
+    '<button class="btn primary" data-act="tripStep" data-p1="retest"'+(canNext?'':' disabled')+'>第三步：换题复测</button></div>'+
+    (canNext?'':'<div class="tp-hint">至少展开一张知识卡（看完再往下）</div>');
+}
+function tripRetestHTML(e,t){
+  var v=TRIP.vid?byId(TRIP.vid):null;
+  if(!v){
+    v=tripVariant(e);
+    if(!v){
+      return '<div class="tp-lead">这一章能用的客观题都已经试过了（或者都还没到复习期）。</div>'+
+        '<div class="tp-empty">换题的规矩是「同一章、不同的题」——没有新题就不硬凑，'+
+        '这道题先留到明天，间隔复习会再给你一次。</div>'+
+        '<div class="tp-acts"><button class="btn primary" data-act="tripClose">退出</button></div>';
+    }
+    TRIP.vid=v.id;
+  }
+  var opts=parseOptions(v.opt);
+  var html='<div class="tp-lead">换一道同章的题，做对才算会。原题刚做过，认得题面就能选对——那不算。</div>'+
+    '<div class="tp-q">'+esc(v.q)+'</div>'+
+    '<div class="tp-opts">'+opts.map(function(o){
+      var cls='tp-opt';
+      if(TRIP.judged){
+        if(o.k===v.answer)cls+=' correct';
+        else if(o.k===TRIP.pick)cls+=' wrong';
+      }else if(o.k===TRIP.pick){cls+=' on';}
+      return '<button class="'+cls+'" data-act="tripPick" data-p1="'+esc(o.k)+'"'+(TRIP.judged?' disabled':'')+'>'+
+        '<span class="k">'+esc(o.k)+'</span><span class="t">'+esc(o.t)+'</span></button>';
+    }).join('')+'</div>';
+  if(!TRIP.judged){
+    html+='<div class="tp-acts"><button class="btn ghost" data-act="tripStep" data-p1="card">回去再看卡</button></div>';
+  }else{
+    html+='<div class="tp-ana"><div class="h">解析</div>'+esc(v.analysis||'（暂无解析）')+'</div>';
+  }
+  return html;
+}
+function tripResultHTML(e,t){
+  var r=TRIP.result||{};
+  if(r.ok){
+    var days=daysBetween(todayStr(),r.next);
+    return '<div class="tp-done"><div class="n">三跳走完</div><div class="s">这一次才算掌握</div></div>'+
+      '<div class="tp-sum">'+
+      '<div class="tp-row2"><span>复习间隔</span><b>'+r.next+'（'+days+' 天后）</b></div>'+
+      '<div class="tp-row2"><span>本章知识卡</span><b>'+(r.adv?('同步推进 '+r.adv+' 张'):'暂无关联卡')+'</b></div>'+
+      '<div class="tp-row2"><span>错题本</span><b>已移出（下次按间隔复查）</b></div></div>'+
+      '<div class="tp-lead">间隔会随着每次「换题也做对」往后拉，到 30 天仍做得对，这道题就不用再见了。</div>'+
+      '<div class="tp-acts"><button class="btn primary" data-act="tripClose">回错题本</button></div>';
+  }
+  return '<div class="tp-done no"><div class="n">这次没过</div><div class="s">退回补知识，明天再来</div></div>'+
+    '<div class="tp-sum"><div class="tp-row2"><span>下一步</span><b>'+esc(e.next||shiftDay(1))+' 再复习</b></div>'+
+    '<div class="tp-row2"><span>复测记录</span><b>已记 '+((t.miss||1))+' 次</b></div></div>'+
+    '<div class="tp-lead">换一道题就错，说明刚才看懂的是解析、不是知识。回去把卡再看一遍，明天这道题会重新出现。</div>'+
+    '<div class="tp-acts"><button class="btn ghost" data-act="tripAgain">再试一道</button>'+
+    '<button class="btn primary" data-act="tripClose">先退出</button></div>';
+}
+
+function tripCause(c){
+  if(!TRIP)return;
+  var e=byId(TRIP.id);if(!e)return;
+  var arr=(e.cause||[]).slice(),i=arr.indexOf(c);
+  if(i>=0)arr.splice(i,1);else arr.push(c);
+  e.cause=arr;touch(e);save();tripRender();
+}
+function tripStep(to){
+  if(!TRIP)return;
+  var e=byId(TRIP.id);if(!e)return;
+  var t=tripOf(e);
+  if(to==='card'){
+    if(!(e.cause||[]).length){toast('先选一条错因','warn');return;}
+    if(t.st==='cause'||t.st==='done')t.st='card';
+  }else if(to==='retest'){
+    t.st='retest';TRIP.judged=false;TRIP.pick='';TRIP.result=null;TRIP.vid='';
+  }
+  TRIP.step=to;touch(e);save();tripRender();
+}
+function tripKw(id){
+  if(!TRIP)return;
+  TRIP.open[id]=!TRIP.open[id];tripRender();
+}
+function tripPick(k){
+  if(!TRIP||TRIP.judged)return;
+  var e=byId(TRIP.id),v=TRIP.vid?byId(TRIP.vid):null;
+  if(!e||!v)return;
+  TRIP.pick=k;TRIP.judged=true;
+  if(k===v.answer){
+    var r=tripPass(e,v.id);
+    TRIP.result={ok:true,fam:r.fam,next:r.next,adv:r.adv};
+    TRIP.step='result';
+  }else{
+    tripFail(e,v.id);
+    TRIP.result={ok:false};
+    TRIP.step='result';
+  }
+  tripRender();
+}
+function tripAgain(){
+  if(!TRIP)return;
+  var e=byId(TRIP.id);if(!e)return;
+  var t=tripOf(e);
+  if(TRIP.vid&&t.tried.indexOf(TRIP.vid)<0)t.tried.push(TRIP.vid);
+  t.st='retest';TRIP.vid='';TRIP.pick='';TRIP.judged=false;TRIP.result=null;TRIP.step='retest';
+  touch(e);save();tripRender();
+}
+
 /* 推进一张卡：ok=记住了。卡片上的「已复习」与翻卡的两个判定共用这一处，口径不会分叉 */
 function kwAdvance(k,ok){
   if(!k)return;
@@ -5810,7 +6219,7 @@ function cmdKey(e){
 function openModal(html){$('#modal').innerHTML=html;paintIcons($('#modal'));$('#mask').classList.add('show');}
 /* 关弹层时顺手清掉复习会话：否则遮罩关了、会话还在，
    下次在别的弹窗里按空格或 1/2 会把上一轮的卡判掉 */
-function closeModal(){KW_REP=null;$('#mask').classList.remove('show');}
+function closeModal(){KW_REP=null;TRIP=null;$('#mask').classList.remove('show');}
 /* 阻断型提示（V1.4.1）：保留「必须打断」的语义，但改自绘弹层——WebView 沙箱常禁用 alert */
 function alertModal(title,body,okText){
   openModal('<h3><span class="icon" data-i="flag"></span>'+esc(title)+'</h3>'+
@@ -5819,6 +6228,7 @@ function alertModal(title,body,okText){
 }
 function showChangelog(){
   var items=[
+    '错题三跳：错题本里「再做一遍就消失」这套做法改了——原题刚做过、认得题面就能选对，那不算会。现在每道错题要走完三跳：标错因 → 看同章知识卡 → 换一道同章的题当场做对，才移出错题本并按间隔排下次；换题做错就退回补知识、明天再来。错题本列表每题标「三跳 x/3」，错题复习结算页单独列出「答对了，但还没算过」的题，点一下就接着走完',
     '本轮修正：五档条形配色重做——「未接触」原来和空轨道几乎同色，18 个考点填满整条却看着像空的；首页「今日建议」题量与本周路径改成同一份配额，不再 20 / 21 并排；统计页只列 8 个考点时写明还有几个没列出',
     '备考诊断：统计页第一屏不再是四个数字，而是把每个考点按「未接触 / 听过 / 会做 / 稳固 / 精通」五档摊开。掌握度看三项证据：练过多少、错多少、复习推到第几档。单看正确率会被「蒙对」骗过去，这套口径不会',
     '本周路径：首页多一条 7 天计划，按考纲权重和缺口排好每天 2–3 章，点一下按当天配额组题；练过的章不再重复占位，某天排满就留作缓冲。不再需要自己决定今天刷什么',
@@ -5831,8 +6241,8 @@ function showChangelog(){
     '沉浸式练习：开始答题后顶栏、侧栏、底部导航与搜索全部锁定，误点只提示不跳页；唯一出口是练习页右上角「退出」，可选保存或放弃，交卷后自动解锁',
     '界面与提示：系统提示改底部非阻塞 toast，补齐四档语义状态色，导航收敛为顶栏胶囊 + 更多抽屉，首页先给动作再给数据'
   ];
-  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.5.1</h3>'+
-    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.5.1 的主要变化：</p>'+
+  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.5.2</h3>'+
+    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.5.2 的主要变化：</p>'+
     '<ul class="cl-list">'+items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<div class="cl-repo"><div class="lbl">开源仓库</div>'+
       '<a href="https://github.com/BadCodeZ/jiaozi-android" target="_blank" rel="noopener">手机端 · 查看源码</a>'+
@@ -5907,6 +6317,14 @@ function handleClick(e){
       S.meta.essayFull[_fe.id]=+p2||10; essayFullApply(_fe); } return; }
     case 'startCause': { var _c=CAUSES.filter(function(c){return S.exam.some(function(e){return e.wrongBook&&(e.cause||[]).indexOf(c)>=0;});}); if(_c.length){startSmartPaper(_c[0]);} else {toast('错题本还是空的——先做几题积累错题','warn');} return; }
     case 'openWrongBook': PROOF_TAB='wb';go('proof');return;
+    /* P1 错题三跳：归因 → 补知识 → 换题复测，同一模态内推进 */
+    case 'tripOpen': tripOpen(p1,p2||'');return;
+    case 'tripClose': tripClose(p1||'');return;
+    case 'tripCause': tripCause(p1);return;
+    case 'tripStep': tripStep(p1);return;
+    case 'tripKw': tripKw(p1);return;
+    case 'tripPick': tripPick(p1);return;
+    case 'tripAgain': tripAgain();return;
     /* 练习设置（V1.4.2）：三层各自改状态后局部重绘，勾选/高亮/预览都从同一份状态来 */
     case 'psStrategy': psNorm();PS.strategy=p1;PS.mode=psModeOf(p1,PS.subj);refreshPsSetup();return;
     case 'psScope': psNorm();PS.subj=(p1?p1:null);PS.mode=psModeOf(PS.strategy,PS.subj);refreshPsSetup();return;
@@ -6063,7 +6481,7 @@ function handleClick(e){
     }
     case 'openMore': openMoreSheet();return;
     case 'closeMore': closeMoreSheet();return;
-    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v151','1');}catch(e){} closeModal(); return; }
+    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v152','1');}catch(e){} closeModal(); return; }
     case 'clKnow': closeModal(); return;
     case 'psJump': psGoto(+p1);return;
     /* 主观题三模态（V1.4.2）：切换作答方式 / 增删采分点 */
@@ -7073,7 +7491,7 @@ function init(){
       e.preventDefault();e.returnValue='';
     });
   }
-  if(!localStorage.getItem('artwb_changelog_v151')){ setTimeout(showChangelog,500); }
+  if(!localStorage.getItem('artwb_changelog_v152')){ setTimeout(showChangelog,500); }
   document.addEventListener('input',function(e){
     var el=e.target.closest('[data-act]');if(!el)return;
     var act=el.getAttribute('data-act');
