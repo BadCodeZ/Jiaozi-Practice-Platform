@@ -19,7 +19,7 @@
 - [概览](#概览)
 - [相关项目](#相关项目)
 - [版本对比](#版本对比)
-- [版本更新说明（V1.3 → V1.5.2）](#版本更新说明v13--v152)
+- [版本更新说明（V1.3 → V1.6.0）](#版本更新说明v13--v160)
 - [版本命名说明](#版本命名说明)
 - [功能特性](#功能特性)
 - [界面概览](#界面概览)
@@ -40,8 +40,8 @@
 
 | 项目 | 说明 |
 |------|------|
-| 版本 | **V1.5.2**（对外版本号；内部 meta 2.0） |
-| 主文件 | `综合教资备考工作台.html`（单文件，3.37 MB） |
+| 版本 | **V1.6.0**（对外版本号；内部 meta 2.0） |
+| 主文件 | `综合教资备考工作台.html`（单文件，3.41 MB） |
 | 内置题量 | 4,780 道（覆盖科一/科二全章节 + 科三 17 个学科） |
 | 运行环境 | 任意现代浏览器（Chrome / Edge 推荐）；支持「添加到主屏幕」变 PWA |
 | 网络依赖 | 核心功能全部离线可用，仅 AI 讲评、AI 出题与 WebDAV 同步需联网 |
@@ -56,21 +56,25 @@
 
 ### 版本对比
 
-| 项目 | V1.2 | V1.3 | V1.4.1 | V1.5.1 | V1.5.2（本版本） |
-|------|------|------|--------|--------|------------------|
-| 主文件 | `综合教资备考工作台.html` | 同左 | 同左 | 同左 | 同左 |
-| 大小 | 2.49 MB | 2.49 MB | 3.35 MB | 3.37 MB | 3.39 MB |
-| MD5 | `db9f849a2f71248f23763a3ab766d7a2` | `5411997ffe283375a3780381d8c688da` | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` | `1e50bdc57d205e1f4035b62ca3c445a3` | `07cf5e433cebb71ffbb20e377c79ac66` |
-| 主要变化 | 键盘流 / 主动回忆 / AI 自测 / 周报 | 今日可视化仪表盘 / 弱项专项 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 | 备考诊断 / 7 天路径 / 主观题采分点 / 五档条形配色修正 | 错题三跳 / 原题做对不算会 / 变式题复测 |
+| 项目 | V1.2 | V1.3 | V1.4.1 | V1.5.1 | V1.5.2 | V1.6.0（本版本） |
+|------|------|------|--------|--------|--------|------------------|
+| 主文件 | `综合教资备考工作台.html` | 同左 | 同左 | 同左 | 同左 | 同左 |
+| 大小 | 2.49 MB | 2.49 MB | 3.35 MB | 3.37 MB | 3.39 MB | 3.41 MB |
+| MD5 | `db9f849a2f71248f23763a3ab766d7a2` | `5411997ffe283375a3780381d8c688da` | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` | `1e50bdc57d205e1f4035b62ca3c445a3` | `07cf5e433cebb71ffbb20e377c79ac66` | `869130855a42f0022fa6fd8fd3e85cbd` |
+| 主要变化 | 键盘流 / 主动回忆 / AI 自测 / 周报 | 今日可视化仪表盘 / 弱项专项 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 | 备考诊断 / 7 天路径 / 主观题采分点 / 五档条形配色修正 | 错题三跳 / 原题做对不算会 / 变式题复测 | 掌握证据链 / 考前风险清单 / 可打印掌握报告 |
 
-本版本把「做对了」再往下追一层：错题只重做原题不再算掌握，要走完三跳（归因 → 补知识 → 换一道同章的题做对）才解除。零联网、零注册、数据仍留在本地。
+本版本回答一个更硬的问题：**「你凭什么说我会了」。** 统计页把每次作答按独立性记账——只有没提示、没看答案、不是蒙的，自己第一次就做对，才算一条硬证据；错题复习里重做原题、主观题自评都单独归类。三档数字任点一个，都能落到具体题目与具体某次作答；再配一张考前风险 Top 10 和可打印报告。零联网、零注册、数据仍留在本地。
 
 ---
 
-### 版本更新说明（V1.3 → V1.5.2）
+### 版本更新说明（V1.3 → V1.6.0）
 
-本版在原有复习闭环上补上"诊断"与"主观题评分"两块：首页回答"这周往哪走"，主观题回答"我丢了哪几个点"。
+本版把「掌握」从一句正确率，改成一份可审计的证据链。
 
+- **掌握证据链**：统计页新增「独立做对 / 提示后做对 / 从未独立做对」三档。只认「没提示、没看答案、不是蒙的」这一种硬证据；错题复习里重做原题、揭晓选项后做对、主观题自评都归到第二档。点任一数字，能看到支撑它的每一道题、每一次作答（日期 + 独立 / 提示 / 蒙对 / 答错）。
+- **考前风险清单**：按考纲权重 × 缺独立证据 × 距上次独立做对多久 × 错题堆积排出 Top 10；只列练过的考点，没练过的留给诊断，不重复制造焦虑。点一行直接看这一章凭什么排在这。
+- **可打印掌握报告**：结论后面跟着支撑记录，不是一句「正确率 82%」；含证据总览、考点分布、风险 Top 10 与口径说明。
+- **旧数据不诬陷**：升级前的作答只有对错、没有独立性，单列「旧记录」，既不并入三档，也不会被算成「从未独立做对」。
 - **备考诊断**：按「科目 × 章节」输出未接触 / 听过 / 会做 / 稳固 / 精通五档。判据是覆盖率 × 正确率 × 复习档位三项证据，单看正确率会被"蒙对"骗过去；统计页首屏由四个数字改为五档分布 + 最短补齐路径。
 - **本周路径**：首页给出 7 天计划，每天 2–3 章，按考纲权重、正确率缺口与复习档位排序；一键按当天配额组题，练过的章不再重复占位，到期复习优先占第 1 天。
 - **主观题采分点**：参考要点逐条给分，满分按题型推断（简答 10 / 材料分析 14 或 18 / 教学设计 40 / 作文 50）并可一键改；对答案显示「采分点得分 X / Y」，丢分点按章节累计并在统计页列出最常丢的几条。
@@ -86,7 +90,7 @@
 
 ### 版本命名说明
 
-**网页端沿用「V1.x」对外版本号（当前 V1.5.2，内部 meta 2.0）。**
+**网页端沿用「V1.x」对外版本号（当前 V1.6.0，内部 meta 2.0）。**
 
 - 网页端与安卓端版本号互不对齐属正常（安卓端内部版本号为 V2.x），二者仅数据互通，不共用版本线。
 - 历史文档中出现的「meta 1.0 / meta 2.0」为内部标记，对外以 V1.x 为主称呼。
@@ -115,6 +119,14 @@
 - **薄弱度排序**：按错误频次降序排列，seed 种子确保可复现
 - **章节归类**：手动指派章节归属，辅助题库维护
 - **AI 复核**：自动检测解析过短或缺失答案的题目，供人工复核
+
+#### 掌握证据（V1.6.0）
+
+- **证据链**：每次作答按独立性归类——独立做对 / 提示后做对 / 从未独立做对；错题复习重做原题与主观题自评不计独立
+- **可追溯**：点任一档数字，列出支撑它的题目与最近 8 次作答轨迹（日期 + 独立 / 提示 / 蒙对 / 答错）
+- **考前风险清单**：按权重、缺证据、间隔、错题堆积排 Top 10，点一行看这一章凭什么排在这
+- **可打印报告**：证据总览 + 考点分布 + 风险 Top 10 + 口径说明，可打印或存 PDF
+- **旧数据兼容**：升级前的作答单列「旧记录」，不并入三档、不误判为从未独立做对
 
 #### 知识管理
 
@@ -153,7 +165,7 @@
 
 #### 下载
 
-- **单文件**：从 [Releases 页面](https://github.com/BadCodeZ/Jiaozi-Practice-Platform/releases) 下载 `综合教资备考工作台.html` 一个文件即可（约 3.35 MB）。
+- **单文件**：从 [Releases 页面](https://github.com/BadCodeZ/Jiaozi-Practice-Platform/releases) 下载 `综合教资备考工作台.html` 一个文件即可（约 3.41 MB）。
 - **在线使用**：直接访问 https://badcodez.github.io/Jiaozi-Practice-Platform/ （GitHub Pages 托管，无需下载）。
 
 #### 三种运行方式
@@ -189,10 +201,10 @@ python -m http.server 8080
 
 #### 质量门禁
 
-仓库内置 `gate.js` 二十六项门禁（语法 / 渲染 / 关键函数 / 数据一致性 / 各版本行为回归等）。修改源码后建议本地跑一遍：
+仓库内置 `gate.js` 二十八项门禁（语法 / 渲染 / 关键函数 / 数据一致性 / 各版本行为回归等）。修改源码后建议本地跑一遍：
 
 ```bash
-node gate.js   # 期望输出 27/27 全绿
+node gate.js   # 期望输出 28/28 全绿
 ```
 
 > 说明：题库与知识库内置在 html 内联数据中，不随 WebDAV 同步包导出；AI Key 存于独立键 `ai_key`，不进备份、不同步。
@@ -243,7 +255,7 @@ node gate.js   # 期望输出 27/27 全绿
 | 语言 | HTML5 / CSS3 / 原生 JavaScript（ES2020） |
 | 架构 | 单文件 SPA · 视图状态机 |
 | 数据持久化 | localStorage（`artwb_v2_data`）+ IndexedDB（原文） |
-| 离线 | PWA Service Worker（`artwb-v26`） |
+| 离线 | PWA Service Worker（`artwb-v27`） |
 | 同步 | WebDAV + AES-GCM（`SYNCPKG1`） |
 | AI | Fetch → DeepSeek / OpenAI / Moonshot |
 | 文档解析 | pdf.js / mammoth（按需加载） |
@@ -256,10 +268,10 @@ node gate.js   # 期望输出 27/27 全绿
 | 项目 | 值 |
 |------|------|
 | 主文件 | `综合教资备考工作台.html` |
-| 大小 | 3.39 MB（3393530 字节） |
-| MD5 | `07cf5e433cebb71ffbb20e377c79ac66` |
-| 对外版本 | V1.5.2（内部 meta 2.0） |
-| SW 版本 | `artwb-v26` |
+| 大小 | 3.41 MB（3413678 字节） |
+| MD5 | `869130855a42f0022fa6fd8fd3e85cbd` |
+| 对外版本 | V1.6.0（内部 meta 2.0） |
+| SW 版本 | `artwb-v27` |
 | 内置题量 | 4,780 道 |
 | 科三学科 | 17 个 |
 | 数据键名 | `artwb_v2_data`（localStorage） |
@@ -302,6 +314,15 @@ node gate.js   # 期望输出 27/27 全绿
 ---
 
 ### 版本历史
+
+#### V1.6.0 — 掌握证据链（「你凭什么说我会了」）
+
+- 每次作答按独立性记账：独立做对 / 提示后做对 / 从未独立做对；错题复习重做原题、主观题自评不计独立
+- 三档数字可点开，落到具体题目与最近 8 次作答轨迹（日期 + 独立 / 提示 / 蒙对 / 答错）
+- 考前风险清单 Top 10：考纲权重 × 缺独立证据 × 距上次独立做对多久 × 错题堆积；只列练过的考点
+- 可打印掌握报告：证据总览 + 考点分布 + 风险 Top 10 + 口径说明
+- 升级前的作答单列「旧记录」，不并入三档、不误判为从未独立做对
+- 门禁扩至 28 项
 
 #### V1.5.2 — 错题三跳（原题做对不算会）
 
@@ -360,7 +381,7 @@ node gate.js   # 期望输出 27/27 全绿
 
 1. 提交 Issue 前搜索是否已有类似问题
 2. 描述清晰，包含复现步骤（如适用）
-3. 代码提交前通过 `node gate.js` 质量门禁（27/27 全绿）
+3. 代码提交前通过 `node gate.js` 质量门禁（28/28 全绿）
 
 ---
 
@@ -392,9 +413,9 @@ limitations under the License.
 
 | Item | Value |
 |------|-------|
-| Release | V1.5.2 (meta 2.0) |
-| Main File | `综合教资备考工作台.html` (3.39 MB) |
-| File Integrity | MD5: `07cf5e433cebb71ffbb20e377c79ac66` |
+| Release | V1.6.0 (meta 2.0) |
+| Main File | `综合教资备考工作台.html` (3.41 MB) |
+| File Integrity | MD5: `869130855a42f0022fa6fd8fd3e85cbd` |
 | Built-in Questions | 4,780 (covering Subject 1/2 all chapters + Subject 3 across 17 subjects) |
 | Platform | Any modern browser (Chrome/Edge recommended); installable as PWA |
 | Network | Core features are fully offline; only AI commentary, AI generation and WebDAV sync require internet |
@@ -417,6 +438,7 @@ limitations under the License.
 - **Answer-card review**: Post-practice summary shows each answer, correct key, explanation and time spent; wrong in red, right in green
 - **Keyboard flow**: `1–4` / `A–D` to answer, `Space` / `Enter` for next; "active recall" mode hides options until revealed
 - **Smart error tracking**: Auto-categorize mistakes with 5 error types, weighted review sessions
+- **Evidence chain (V1.6.0)**: Every attempt is booked by independence — independent correct / correct after a hint / never independent. Only unaided first-try hits count as hard evidence; redoing the original wrong question and self-rated subjective answers do not. Click any tier to see the backing questions and their last 8 attempts, plus a top-10 pre-exam risk list and a printable mastery report.
 - **Knowledge cards**: Chapter-based review cards with bookmarking and spaced-repetition reminders
 - **Knowledge graph**: Zoomable, pannable knowledge graph navigation
 - **AI self-quiz on cards**: Generate 3 quiz questions per card, auto-graded and logged
@@ -443,23 +465,32 @@ cd Jiaozi-Practice-Platform
 python -m http.server 8080
 ```
 
-Quality gate (after edits): `node gate.js` (expect 27/27 green).
+Quality gate (after edits): `node gate.js` (expect 28/28 green).
 
 ### Technical Spec
 
 | Item | Value |
 |------|-------|
 | Main file | `综合教资备考工作台.html` |
-| Size | 3.39 MB (3393530 bytes) |
-| MD5 | `07cf5e433cebb71ffbb20e377c79ac66` |
-| Release | V1.5.2 (meta 2.0) |
-| SW | `artwb-v26` |
+| Size | 3.41 MB (3413678 bytes) |
+| MD5 | `869130855a42f0022fa6fd8fd3e85cbd` |
+| Release | V1.6.0 (meta 2.0) |
+| SW | `artwb-v27` |
 | Built-in questions | 4,780 |
 | Subject 3 tracks | 17 |
 | Data store | localStorage (`artwb_v2_data`) + IndexedDB |
 | Sync format | `SYNCPKG1` (AES-GCM) |
 
 ### Version History
+
+#### V1.6.0 — Mastery evidence chain ("prove that I really know it")
+
+- Each attempt is booked by independence: independent correct / correct after a hint / never independent. Redoing the original wrong question and self-rated subjective answers are not independent
+- Click any tier to see the backing questions and their last 8 attempts (date + independent / hinted / guessed / wrong)
+- Pre-exam risk top 10: syllabus weight x missing evidence x staleness x wrong-book load; practised chapters only
+- Printable mastery report: evidence overview + chapter distribution + risk top 10 + methodology notes
+- Legacy attempts (pre-upgrade, accuracy only) are listed as "old records" and never counted as "never independent"
+- Quality gate expanded to 28 checks
 
 #### V1.5.2 — Three-hop wrong-answer loop (redo is not mastery)
 

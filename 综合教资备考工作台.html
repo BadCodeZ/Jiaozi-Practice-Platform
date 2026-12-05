@@ -1,4 +1,4 @@
-<!-- 综合教资备考工作台 · 正式版 V1.5.2  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
+<!-- 综合教资备考工作台 · 正式版 V1.6.0  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1328,6 +1328,60 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
   .tp-acts .btn{width:100%;justify-content:center;}
   .tp-step{padding:3px 8px;font-size:calc(11px*var(--fs));}
 }
+/* ===== P3 掌握证据链（V1.6.0）=====
+   三档计数用主色 / 蓝 / 灰，不用红色：这里说的是「证据够不够」，不是「你完蛋了」。
+   风险分只用琥珀色数字，行本身保持纸面底色，避免把统计页做成红色警报墙。 */
+.ev-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px;}
+.ev-num{display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+  padding:12px 13px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:var(--surface-2);font:inherit;text-align:left;cursor:pointer;
+  transition:border-color .15s ease,background .15s ease;}
+.ev-num:hover{border-color:var(--border-strong);background:var(--surface);}
+.ev-num .n{font-family:var(--font-serif);font-size:calc(24px*var(--fs));font-weight:700;line-height:1.2;color:var(--text);}
+.ev-num .l{font-size:calc(12.5px*var(--fs));color:var(--text2);font-weight:600;}
+.ev-num .s{font-size:calc(11px*var(--fs));color:var(--text3);}
+.ev-num.a{border-color:rgba(47,107,87,.32);}
+.ev-num.a .n{color:var(--accent);}
+.ev-num.b .n{color:var(--state-info);}
+.ev-num.c .n{color:var(--text3);}
+.ev-foot{font-size:calc(11.5px*var(--fs));color:var(--text3);line-height:1.7;}
+.ev-legacy{display:block;margin-top:4px;}
+.ev-lead{font-size:calc(12.5px*var(--fs));color:var(--text3);margin:0 0 10px;}
+.ev-q{padding:10px 0;border-top:1px dashed var(--border);}
+.ev-q:first-of-type{border-top:0;}
+.ev-qt{font-size:calc(12.5px*var(--fs));color:var(--text);line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ev-qm{margin-top:4px;font-size:calc(11px*var(--fs));color:var(--text3);}
+.ev-chips{margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;}
+.ev-chip{font-size:calc(10.5px*var(--fs));padding:1px 6px;border-radius:5px;
+  background:var(--surface-2);color:var(--text3);border:1px solid transparent;}
+.ev-chip.i{color:var(--accent);background:var(--accent-soft);}
+.ev-chip.h{color:var(--state-info);background:var(--state-info-bg);}
+.ev-chip.g{color:var(--state-warn);background:var(--state-warn-bg);}
+.ev-chip.w,.ev-chip.k{color:var(--text2);background:var(--surface-2);}
+.ev-chip.x{color:var(--text3);background:transparent;border-color:var(--border);}
+
+.risk-row{display:flex;align-items:center;gap:10px;width:100%;padding:9px 2px;
+  border:0;border-top:1px dashed var(--border);background:transparent;font:inherit;
+  text-align:left;cursor:pointer;color:var(--text);}
+.risk-row:first-of-type{border-top:0;}
+.risk-row:hover{background:var(--surface-2);border-radius:var(--radius-sm);}
+.risk-rank{flex:none;width:20px;font-family:var(--font-serif);font-size:calc(13px*var(--fs));color:var(--text3);}
+.risk-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.risk-t{font-size:calc(12.5px*var(--fs));font-weight:600;color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.risk-m{font-size:calc(11px*var(--fs));color:var(--text3);}
+.risk-score{flex:none;font-size:calc(15px*var(--fs));font-weight:700;color:var(--state-warn);
+  font-variant-numeric:tabular-nums;min-width:26px;text-align:right;}
+@media (max-width:560px){
+  .ev-nums{gap:6px;}
+  .ev-num{padding:9px 9px;}
+  .ev-num .n{font-size:calc(19px*var(--fs));}
+  .ev-num .l{font-size:calc(11px*var(--fs));}
+  .ev-num .s{display:none;}
+  .risk-m{white-space:normal;}
+  .risk-score{font-size:calc(13px*var(--fs));}
+}
 </style>
 </head>
 <body class="side-mini">
@@ -1338,7 +1392,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
       <div class="txt"><div class="t1">综合教资</div><div class="t2">备考工作台</div></div>
     </div>
     <div id="navBody"></div>
-    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.5.2<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
+    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.6.0<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
   </aside>
   <div class="scrim" id="scrim" data-act="closeSidebar"></div>
   <main>
@@ -1984,7 +2038,7 @@ function defaultState(){
     meta:{version:'2.0',seeded:false,builtinBankV3:false,knowHash:null,targetDay:null,subj3:'美术',subj3Stage:'初中',proofTab:null,
       milestones:[],font:{size:'md',family:'system'},theme:'system',accent:'jade',
       createdAt:todayStr(),updatedAt:todayStr(),history:[],days:{},log:[
-        {date:todayStr(),text:'综合教资备考工作台 正式版V1.5.2 初始化',need:false}
+        {date:todayStr(),text:'综合教资备考工作台 正式版V1.6.0 初始化',need:false}
       ]}
   };
 }
@@ -2354,6 +2408,303 @@ function diagCardHTML(){
     (list||'<div class="empty"><div class="big">全部考点都已稳固</div><div class="muted small">接下来只要按时复习，别让间隔断掉</div></div>')+
     (pending.length>8?'<div class="dg-more">另有 '+(pending.length-8)+' 个考点未列出，按上面同样口径排在「本周路径」里</div>':'')+
     '</div>';
+}
+/* ===== P3 掌握证据链（V1.6.0）=====
+   原来只有「正确率」与「熟悉度」两个数字，它们回答不了「你凭什么说我会了」。
+   证据链把每一次作答按「独立性」记账：没人提示、没看答案、不是蒙的，才算一次独立做对。
+   一份账，三个出口：① 统计页三档计数（可点开看支撑记录）② 考前风险清单 ③ 可打印报告。
+
+   🔴 口径一：错题复习里重做原题，记「提示后做对」。这与三跳同一条判据——认得题面不算会。
+   🔴 口径二：主观题自评永远不算独立，因为自评必然发生在看过参考答案之后。
+   🔴 口径三：升级前的 qstat 只有 n/c，无法回溯独立性。这批单列「旧记录」，
+   既不并入三档，也不许当成「从未独立做对」——那等于凭空诬陷用户。 */
+var EV_CODE={i:'独立✓',h:'提示✓',w:'答错',k:'提示✗',g:'蒙对'};
+function evEnsure(e){
+  if(!S.qstat)S.qstat={};
+  var q=S.qstat[e.id];
+  if(!q)q=S.qstat[e.id]={n:0,c:0};
+  if(q.ia==null){q.ia=0;q.hc=0;q.hp=0;q.gs=0;q.fd='';q.ld='';q.li='';q.ev=[];}
+  if(!(q.ev instanceof Array))q.ev=[];
+  return q;
+}
+/* 轨迹只留最近 8 次：够回答「凭什么说你会」，又不至于把 localStorage 撑爆 */
+function evPush(q,m,t){
+  q.ev.push({d:String(t||'').slice(5),m:m});
+  if(q.ev.length>8)q.ev=q.ev.slice(q.ev.length-8);
+}
+function evRecord(e,right,helped){
+  if(!e||!e.id)return '';
+  var q=evEnsure(e),t=todayStr();
+  if(!q.fd)q.fd=t;
+  q.ld=t;
+  var m=right?(helped?'h':'i'):(helped?'k':'w');
+  if(m==='i'){q.ia++;q.li=t;}
+  else if(m==='h'){q.hc++;}
+  evPush(q,m,t);
+  return m;
+}
+function evHint(e){
+  if(!e||!e.id)return;
+  var q=evEnsure(e);q.hp++;
+}
+/* 声明蒙对：把这一次从「独立做对」里撤回。qstat.c 的扣减在 psGuess 里，两处同步改。 */
+function evGuess(e){
+  if(!e||!e.id)return;
+  var q=evEnsure(e),last=q.ev[q.ev.length-1];
+  if(!last)return;
+  if(last.m==='i'){last.m='g';q.ia=Math.max(0,q.ia-1);q.gs++;}
+  else if(last.m==='h'){last.m='g';q.hc=Math.max(0,q.hc-1);q.gs++;}
+}
+/* 按章节汇总，键与 diagRows 完全一致（科三带学科·学段），保证两张卡说的是同一批考点 */
+function evChapterRows(){
+  var map={};
+  S.exam.forEach(function(e){
+    if(!e.chapter)return;
+    if(e.subject==='科三'&&!k3match(e))return;
+    var isK3=e.subject==='科三';
+    var su=isK3?((e.disc||'美术')+'·'+(e.stage||dftStageFor(e))):e.subject;
+    var key=su+'||'+e.chapter;
+    if(!map[key])map[key]={key:key,su:su,ch:e.chapter,subject:e.subject,
+      disc:isK3?(e.disc||'美术'):'',stage:isK3?(e.stage||dftStageFor(e)):'',
+      total:0,touched:0,a:0,b:0,c:0,legacy:0,wrongN:0,lastIndep:'',firstTried:'',
+      qn:0,qc:0,famSum:0,w:chapterWeight(e.subject,e.chapter)||10};
+    var m=map[key];m.total++;
+    if(e.wrongBook)m.wrongN++;
+    var q=S.qstat&&S.qstat[e.id];
+    if(!q||!q.n)return;
+    m.touched++;m.qn+=q.n;m.qc+=q.c;m.famSum+=(e.fam==null?0:e.fam);
+    if(q.fd&&(!m.firstTried||q.fd<m.firstTried))m.firstTried=q.fd;
+    if(q.ia==null){m.legacy++;return;}
+    if(q.ia>0){m.a++;if(q.li&&q.li>m.lastIndep)m.lastIndep=q.li;}
+    else if(q.hc>0)m.b++;
+    else m.c++;
+  });
+  var out=[];
+  Object.keys(map).forEach(function(k){
+    var m=map[k];
+    m.known=m.touched-m.legacy;
+    m.ratio=m.known?m.a/m.known:0;
+    m.acc=m.qn?Math.round(m.qc/m.qn*100):-1;
+    m.avgFam=m.touched?(m.famSum/m.touched):0;
+    m.lv=masteryLevel({done:m.touched,avgFam:m.avgFam,acc:m.acc});
+    out.push(m);
+  });
+  return out;
+}
+function evSum(chs){
+  var s={practiced:0,a:0,b:0,c:0,legacy:0,hints:0,guesses:0,
+    chN:chs.length,chA:0,chB:0,chC:0,chL:0,chNone:0};
+  chs.forEach(function(r){
+    s.practiced+=r.touched;s.a+=r.a;s.b+=r.b;s.c+=r.c;s.legacy+=r.legacy;
+    if(!r.touched)s.chNone++;
+    else if(r.a>0)s.chA++;
+    else if(r.b>0)s.chB++;
+    else if(r.c>0)s.chC++;
+    else s.chL++;
+  });
+  for(var id in S.qstat){
+    var q=S.qstat[id];if(!q)continue;
+    if(q.hp)s.hints+=q.hp;
+    if(q.gs)s.guesses+=q.gs;
+  }
+  return s;
+}
+/* 风险分：考纲权重 ×（缺独立证据 50% + 距上次独立做对太久 30% + 错题堆积 20%）。
+   只算「练过且能判断独立性」的考点：没练过的在诊断里，旧记录判断不了，都不在这里制造假结论。 */
+function evRiskRows(chs,top){
+  var t=todayStr(),rows=(chs||evChapterRows()).filter(function(r){
+    return r.known>0;
+  });
+  rows.forEach(function(r){
+    var stale=r.lastIndep?Math.max(0,daysBetween(r.lastIndep,t)):999;
+    r.stale=stale;
+    /* 归一到 0–100：考纲权重 50 封顶，避免同一列里出现 136 / 23 这种量纲不一致的数字 */
+    r.score=Math.round(100*Math.min(1,r.w/50)*(0.5*(1-r.ratio)+0.3*Math.min(1,stale/30)+0.2*Math.min(1,r.wrongN/4)));
+  });
+  rows.sort(function(a,b){return b.score-a.score;});
+  return rows.slice(0,top||10);
+}
+function evReportData(){
+  var chs=evChapterRows();
+  return {chs:chs,risk:evRiskRows(chs,10),sum:evSum(chs)};
+}
+function evExamLeft(){
+  if(!S.meta||!S.meta.targetDay)return null;
+  return daysBetween(todayStr(),S.meta.targetDay);
+}
+function evidenceCardHTML(d){
+  d=d||evReportData();
+  var s=d.sum;
+  var legacy=s.legacy?('<span class="ev-legacy">另有 '+s.legacy+' 题是升级前记录，判断不了独立性，不计入三档</span>'):'';
+  if(!s.practiced){
+    return '<div class="card"><div class="card-h"><span class="icon" data-i="proof"></span><h2>掌握证据链</h2></div>'+
+      '<div class="empty"><div class="big">还没有可审计的作答</div><div class="muted small">练几题，这里会把每一次「独立做对」记下来；提示后做对的会单独归类，不混在一起</div></div></div>';
+  }
+  var num=function(cls,n,label,sub){
+    return '<button class="ev-num '+cls+'" data-act="evList" data-p1="'+cls+'">'+
+      '<span class="n">'+n+'</span><span class="l">'+label+'</span><span class="s">'+sub+'</span></button>';
+  };
+  /* 只列非零档位：0 个的分项写出来只会让人以为漏了数据 */
+  var parts=[];
+  if(s.chA)parts.push(s.chA+' 个有独立证据');
+  if(s.chB)parts.push(s.chB+' 个只在提示后做对');
+  if(s.chC)parts.push(s.chC+' 个从未独立做对');
+  if(s.chNone)parts.push(s.chNone+' 个还没开始');
+  if(s.chL)parts.push(s.chL+' 个只有旧记录');
+  return '<div class="card ev-card"><div class="card-h"><span class="icon" data-i="proof"></span>'+
+    '<h2>掌握证据链</h2><div class="spacer"></div><span class="muted small">已练 '+s.practiced+' 题</span>'+
+    '<button class="btn ghost sm" data-act="evPrint"><span class="icon" data-i="download"></span>打印报告</button></div>'+
+    '<div class="tip">掌握不是正确率。这里只认一种证据：<b>没人提示、没看答案、不是蒙的，自己第一次就做对</b>。点任一数字，能看到支撑它的每一次作答。</div>'+
+    '<div class="ev-nums">'+
+      num('a',s.a,'独立做对','硬证据')+
+      num('b',s.b,'提示后做对','含重做原题')+
+      num('c',s.c,'从未独立做对','只有答错或蒙对')+
+    '</div>'+
+    '<div class="ev-foot">'+s.chN+' 个考点'+(parts.length?('：'+parts.join(' · ')):'：还没练过')+
+      (s.hints?(' · 提示 '+s.hints+' 次'):'')+(s.guesses?(' · 声明蒙对 '+s.guesses+' 次'):'')+legacy+'</div></div>';
+}
+function riskCardHTML(d){
+  d=d||evReportData();
+  var s=d.sum,rows=d.risk;
+  if(!rows.length)return '';
+  var left=evExamLeft();
+  var leftTxt=left==null?'':(left<0?'考试日已过':(left<=7?('考前 '+left+' 天'):('距考试 '+left+' 天')));
+  var head=(leftTxt?leftTxt+' · ':'')+'Top '+rows.length;
+  var list=rows.map(function(r,i){
+    return '<button class="risk-row" data-act="evOpen" data-p1="'+esc(r.key)+'">'+
+      '<span class="risk-rank">'+(i+1)+'</span>'+
+      '<span class="risk-body"><span class="risk-t">'+esc(r.su+' · '+r.ch)+'</span>'+
+      '<span class="risk-m">独立 '+r.a+' / 练过 '+r.known+' · 最后独立 '+(r.lastIndep?esc(r.lastIndep.slice(5)):'从未')+
+      ' · 错题 '+r.wrongN+'</span></span>'+
+      '<span class="dg-tag lv'+r.lv+'">'+MASTERY_NAME[r.lv]+'</span>'+
+      '<span class="risk-score">'+r.score+'</span></button>';
+  }).join('');
+  return '<div class="card risk-card"><div class="card-h"><span class="icon" data-i="clock"></span>'+
+    '<h2>考前风险清单</h2><div class="spacer"></div><span class="muted small">'+head+'</span></div>'+
+    '<div class="tip">只列练过的考点——没练过的在「备考诊断」里，不在这里重复。排序看三件事：独立证据够不够、'+
+    '距上次独立做对多久、错题堆了几道。点一行看它凭什么排在这。</div>'+list+'</div>';
+}
+/* ---- 可追溯弹层：每个数字都能落到具体题目与具体某次作答 ---- */
+var EV_REP=null;
+function evOpen(key,filter){
+  EV_REP={key:key||'__all__',filter:filter||'all'};
+  evRender();
+}
+function evClose(){EV_REP=null;closeModal();}
+function evFilter(f){if(!EV_REP)return;EV_REP.filter=f;evRender();}
+function evClassOf(q){
+  if(!q||!q.n)return '';
+  if(q.ia==null)return 'x';
+  if(q.ia>0)return 'a';
+  if(q.hc>0)return 'b';
+  return 'c';
+}
+function evRowsFor(key){
+  var out=[];
+  S.exam.forEach(function(e){
+    if(key&&key!=='__all__'){
+      if(!e.chapter)return;
+      var isK3=e.subject==='科三';
+      var su=isK3?((e.disc||'美术')+'·'+(e.stage||dftStageFor(e))):e.subject;
+      if(su+'||'+e.chapter!==key)return;
+    }
+    var q=S.qstat&&S.qstat[e.id];
+    if(!q||!q.n)return;
+    out.push({e:e,q:q,cls:evClassOf(q)});
+  });
+  out.sort(function(a,b){
+    var da=(b.q.ld||''),db=(a.q.ld||'');
+    if(da!==db)return da<db?-1:1;
+    return a.e.id<b.e.id?-1:1;
+  });
+  return out;
+}
+function evRender(){
+  if(!EV_REP)return;
+  var isAll=EV_REP.key==='__all__';
+  var chRow=null;
+  if(!isAll){
+    var chs=evChapterRows();
+    for(var i=0;i<chs.length;i++)if(chs[i].key===EV_REP.key){chRow=chs[i];break;}
+  }
+  var rows=evRowsFor(isAll?'__all__':EV_REP.key);
+  var cnt={a:0,b:0,c:0,x:0};
+  rows.forEach(function(r){cnt[r.cls]=(cnt[r.cls]||0)+1;});
+  var list=EV_REP.filter==='all'?rows:rows.filter(function(r){return r.cls===EV_REP.filter;});
+  var chips=[['all','全部',rows.length],['a','独立做对',cnt.a],['b','提示后做对',cnt.b],['c','从未独立',cnt.c],['x','旧记录',cnt.x]]
+    .filter(function(c){return c[0]==='all'||c[2]>0;})
+    .map(function(c){
+      return '<button class="chip'+(EV_REP.filter===c[0]?' on':'')+'" data-act="evFilter" data-p1="'+c[0]+'">'+
+        c[1]+' '+c[2]+'</button>';
+    }).join('');
+  var qhtml=list.slice(0,40).map(function(r){
+    var q=r.q,evs=(q.ev||[]).slice(-6).map(function(x){
+      return '<span class="ev-chip '+(x.m||'')+'">'+esc(x.d)+' '+esc(EV_CODE[x.m]||x.m)+'</span>';
+    }).join('');
+    return '<div class="ev-q"><div class="ev-qt">'+esc(r.e.q)+'</div>'+
+      '<div class="ev-qm">独立 '+(q.ia||0)+' · 提示后 '+(q.hc||0)+' · 蒙对 '+(q.gs||0)+
+      (q.hp?(' · 提示 '+(q.hp)+' 次'):'')+' · 首答 '+esc(q.fd||'—')+
+      ' · 最后独立 '+esc(q.li||'—')+'</div>'+
+      (evs?('<div class="ev-chips">'+evs+'</div>'):'')+'</div>';
+  }).join('');
+  if(list.length>40)qhtml+='<div class="tp-hint">另有 '+(list.length-40)+' 题未列出，可按上面的类别筛选后查看最近的记录</div>';
+  if(!qhtml)qhtml='<div class="tp-empty">这一类还没有记录。</div>';
+  var title=isAll?'全部考点':(chRow?esc(chRow.su+' · '+chRow.ch):'掌握证据');
+  var sub=isAll?('已练 '+rows.length+' 题'):(
+    chRow?('独立 '+chRow.a+' / 练过 '+chRow.known+' · 最后独立 '+(chRow.lastIndep?esc(chRow.lastIndep):'从未')+(chRow.legacy?(' · 旧记录 '+chRow.legacy+' 题'):'')):'');
+  var html='<h3 id="evH"><span class="icon" data-i="proof"></span>掌握证据 · '+title+'</h3>'+
+    '<div id="evBody"><div class="ev-lead">'+sub+'</div>'+
+    '<div class="dflex wrap" style="gap:6px;margin-bottom:10px">'+chips+'</div>'+
+    qhtml+
+    '<div class="tp-acts">'+
+      (!isAll&&chRow?'<button class="btn ghost" data-act="evGo" data-p1="'+esc(chRow.key)+'">去练这一章</button>':'')+
+      '<button class="btn" data-act="evPrint">打印这份证据</button>'+
+      '<button class="btn primary" data-act="evClose">关闭</button>'+
+    '</div></div>';
+  var box=document.getElementById('evBody');
+  if(box&&box.parentNode){
+    box.parentNode.innerHTML=html;paintIcons(box.parentNode);
+  }else{
+    openModal(html);
+  }
+}
+function evGo(key){
+  if(!key||key==='__all__')return;
+  EV_REP=null;closeModal();
+  startDiagChapter(key);
+}
+/* ---- 可打印报告：结论后面跟支撑记录，不是一句「正确率 82%」 ---- */
+function evPrintHTML(){
+  var d=evReportData(),s=d.sum,left=evExamLeft();
+  var html='<div class="wp"><div class="wp-h">掌握证据报告</div><div class="wp-m">生成于 '+todayStr()+
+    ' · 题库 '+S.exam.length+' 题 · 已练 '+s.practiced+' 题'+(left==null?'':(' · 距考试 '+left+' 天'))+'</div>';
+  html+='<div class="wq"><div class="wq-q">一、证据总览</div><div class="wq-an">'+
+    '独立做对 '+s.a+' 题；只在提示 / 看解析 / 重做原题后做对 '+s.b+' 题；从未独立做对 '+s.c+' 题。'+
+    (s.legacy?('另有 '+s.legacy+' 题为升级前记录，无法回溯独立性，未计入前三项。'):'')+
+    '提示共 '+s.hints+' 次，声明蒙对 '+s.guesses+' 次。</div></div>';
+  var chRows=d.chs.filter(function(r){return r.touched>0;}).sort(function(a,b){return b.known-a.known;});
+  html+='<div class="wq"><div class="wq-q">二、考点证据分布（练过的 '+chRows.length+' 个考点）</div>'+
+    chRows.map(function(r){
+      return '<div class="wq-an">'+esc(r.su+' · '+r.ch)+'：独立 '+r.a+' / 练过 '+r.known+
+        '（'+(r.known?Math.round(r.ratio*100):0)+'%），最后独立 '+(r.lastIndep||'从未')+
+        (r.wrongN?('，错题 '+r.wrongN+' 道'):'')+'。</div>';
+    }).join('')+'</div>';
+  html+='<div class="wq"><div class="wq-q">三、考前风险 Top '+d.risk.length+'</div>'+
+    d.risk.map(function(r,i){
+      return '<div class="wq-a">'+(i+1)+'. '+esc(r.su+' · '+r.ch)+' — 独立 '+r.a+'/'+r.known+
+        '，最后独立 '+(r.lastIndep||'从未')+'，错题 '+r.wrongN+'，风险分 '+r.score+'。</div>';
+    }).join('')+'</div>';
+  html+='<div class="wq"><div class="wq-q">口径说明</div><div class="wq-an">'+
+    '独立做对 = 作答时未揭晓选项、未看答案、未声明蒙对，且不是「错题复习里重做原题」。'+
+    '主观题自评一律不计入独立证据，因为自评发生在看过参考答案之后。'+
+    '每一题的原始记录可在统计页对应数字上点开查看。</div></div></div>';
+  return html;
+}
+function evPrint(){
+  var pa=document.getElementById('printArea');
+  if(!pa){toast('当前环境不支持打印','warn');return;}
+  pa.innerHTML=evPrintHTML();
+  setTimeout(function(){try{window.print();}catch(e){}},80);
 }
 function examByChapter(subj, ch){
   return S.exam.filter(function(e){
@@ -2814,7 +3165,10 @@ VIEW.stats=function(){
   }
   /* 诊断放最前：统计页原来的第一屏是四个数字，看完只知道"我做了多少"，
      不知道"我到底会了多少、下一步补哪"。 */
-  return diagCardHTML()+essayStatCard()+head+ringCard+chapCard+dueCard+weekCards+trendCard+causeCard;
+  /* P3：证据链紧跟诊断（同一批考点、同一套键），风险清单在其后；
+     两份数据算一次，避免 4780 题扫两遍。 */
+  var evD=evReportData();
+  return diagCardHTML()+evidenceCardHTML(evD)+riskCardHTML(evD)+essayStatCard()+head+ringCard+chapCard+dueCard+weekCards+trendCard+causeCard;
 }
 
 /* ============================ 视图：关联图谱 ============================ */
@@ -3767,6 +4121,7 @@ function psGuess(){
   e._guess=true;e._right=false;
   var qs=S.qstat&&S.qstat[e.id];
   if(qs)qs.c=Math.max(0,(qs.c||0)-1);
+  evGuess(e);                              /* 独立做对 → 蒙对：证据链同步降级，不是两套账 */
   if(PS.right>0)PS.right--;
   var lg=psLogEntry(PS.idx,e.id);
   if(lg){lg.right=false;lg.guess=true;}
@@ -3796,6 +4151,10 @@ function psPick(k){
   if(!S.qstat[e.id])S.qstat[e.id]={n:0,c:0};
   S.qstat[e.id].n++;if(right)S.qstat[e.id].c++;
   if(right)PS.right++;
+  /* 证据链（V1.6.0）：揭晓过选项、或正在重做原题，都按「非独立」记。
+     原题刚做过、认得题面就能选对，这种正确不能算硬证据——与三跳同一条判据。 */
+  var _evSoft=!!(PS.revealed&&PS.revealed[PS.idx])||(psIsWrongReview()&&!!e.wrongBook&&!tripIsDone(e));
+  evRecord(e,right,_evSoft);
   PS.log.push({i:PS.idx,id:e.id,right:right,k:k,cause:[]});
   PS.kind=right?'right':'wrong';
   // 答错才需要错因标注；答错自动进错题本
@@ -3839,7 +4198,7 @@ function psShowAns(){
   setTimeout(function(){var rb=fb.querySelector('.r');if(rb)rb.focus();},0);
   scheduleSessionDraft();
 }
-function psReveal(){var e=PS.items[PS.idx];if(!e)return;PS.revealed=PS.revealed||{};if(PS.revealed[PS.idx])return;PS.revealed[PS.idx]=true;var w=document.getElementById('psOptWrap');if(w)w.classList.remove('blurred');var c=document.getElementById('psBlurCover');if(c)c.remove();}
+function psReveal(){var e=PS.items[PS.idx];if(!e)return;PS.revealed=PS.revealed||{};if(PS.revealed[PS.idx])return;PS.revealed[PS.idx]=true;evHint(e);var w=document.getElementById('psOptWrap');if(w)w.classList.remove('blurred');var c=document.getElementById('psBlurCover');if(c)c.remove();}
 /* 「这一轮是不是在重做原错题」：错题本一键复习、结算页专攻错题都算。
    这两条路径的共同点是「题目刚错过、题面还热着」，也正因为热，做对不代表会。
    普通练习（随机/章节/模考）里再遇到同一道错题不在此列——那是自然的二次相遇，按正常答对算。 */
@@ -3887,6 +4246,7 @@ function psCorrect(isRight){
   if(!S.qstat[e.id])S.qstat[e.id]={n:0,c:0};
   S.qstat[e.id].n++;if(right)S.qstat[e.id].c++;
   if(right)PS.right++;
+  evRecord(e,right,true);   /* 主观题自评必然发生在看过参考答案之后，永远不算独立证据 */
   /* 主观题额外记一条采分点账：得分率与丢分点靠它统计，客观对错仍走 qstat */
   if(isEssayQ(e)){ var _sc3=essayScoreOf(e); if(_sc3)essayStatCommit(e,_sc3); }
   PS.log.push({i:PS.idx,id:e.id,right:right,k:null,cause:[]});
@@ -5011,6 +5371,11 @@ function tripPick(k){
   var e=byId(TRIP.id),v=TRIP.vid?byId(TRIP.vid):null;
   if(!e||!v)return;
   TRIP.pick=k;TRIP.judged=true;
+  /* 变式题是另一道题，当场做对就是独立证据：同时计入 qstat 与证据链，
+     不因为它诞生于三跳就降级——降级的是「重做原题」，不是「换题做对」。 */
+  var _vok=(k===v.answer),_vq=evEnsure(v);
+  _vq.n++;if(_vok)_vq.c++;
+  evRecord(v,_vok,false);
   if(k===v.answer){
     var r=tripPass(e,v.id);
     TRIP.result={ok:true,fam:r.fam,next:r.next,adv:r.adv};
@@ -6219,7 +6584,7 @@ function cmdKey(e){
 function openModal(html){$('#modal').innerHTML=html;paintIcons($('#modal'));$('#mask').classList.add('show');}
 /* 关弹层时顺手清掉复习会话：否则遮罩关了、会话还在，
    下次在别的弹窗里按空格或 1/2 会把上一轮的卡判掉 */
-function closeModal(){KW_REP=null;TRIP=null;$('#mask').classList.remove('show');}
+function closeModal(){KW_REP=null;TRIP=null;EV_REP=null;$('#mask').classList.remove('show');}
 /* 阻断型提示（V1.4.1）：保留「必须打断」的语义，但改自绘弹层——WebView 沙箱常禁用 alert */
 function alertModal(title,body,okText){
   openModal('<h3><span class="icon" data-i="flag"></span>'+esc(title)+'</h3>'+
@@ -6228,6 +6593,7 @@ function alertModal(title,body,okText){
 }
 function showChangelog(){
   var items=[
+    '掌握证据链：统计页新增「独立做对 / 提示后做对 / 从未独立做对」三档。只认一种硬证据——没提示、没看答案、不是蒙的，自己第一次就做对；错题复习里重做原题、主观题自评都归到第二档。点任一数字能看到每道题的每一次作答记录，另附考前风险 Top 10 与可打印的掌握报告',
     '错题三跳：错题本里「再做一遍就消失」这套做法改了——原题刚做过、认得题面就能选对，那不算会。现在每道错题要走完三跳：标错因 → 看同章知识卡 → 换一道同章的题当场做对，才移出错题本并按间隔排下次；换题做错就退回补知识、明天再来。错题本列表每题标「三跳 x/3」，错题复习结算页单独列出「答对了，但还没算过」的题，点一下就接着走完',
     '本轮修正：五档条形配色重做——「未接触」原来和空轨道几乎同色，18 个考点填满整条却看着像空的；首页「今日建议」题量与本周路径改成同一份配额，不再 20 / 21 并排；统计页只列 8 个考点时写明还有几个没列出',
     '备考诊断：统计页第一屏不再是四个数字，而是把每个考点按「未接触 / 听过 / 会做 / 稳固 / 精通」五档摊开。掌握度看三项证据：练过多少、错多少、复习推到第几档。单看正确率会被「蒙对」骗过去，这套口径不会',
@@ -6241,8 +6607,8 @@ function showChangelog(){
     '沉浸式练习：开始答题后顶栏、侧栏、底部导航与搜索全部锁定，误点只提示不跳页；唯一出口是练习页右上角「退出」，可选保存或放弃，交卷后自动解锁',
     '界面与提示：系统提示改底部非阻塞 toast，补齐四档语义状态色，导航收敛为顶栏胶囊 + 更多抽屉，首页先给动作再给数据'
   ];
-  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.5.2</h3>'+
-    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.5.2 的主要变化：</p>'+
+  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.6.0</h3>'+
+    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.6.0 的主要变化：</p>'+
     '<ul class="cl-list">'+items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<div class="cl-repo"><div class="lbl">开源仓库</div>'+
       '<a href="https://github.com/BadCodeZ/jiaozi-android" target="_blank" rel="noopener">手机端 · 查看源码</a>'+
@@ -6324,6 +6690,12 @@ function handleClick(e){
     case 'tripStep': tripStep(p1);return;
     case 'tripKw': tripKw(p1);return;
     case 'tripPick': tripPick(p1);return;
+    case 'evOpen': evOpen(p1,p2||'all');return;
+    case 'evList': evOpen('__all__',p1||'all');return;
+    case 'evFilter': evFilter(p1);return;
+    case 'evGo': evGo(p1);return;
+    case 'evPrint': evPrint();return;
+    case 'evClose': evClose();return;
     case 'tripAgain': tripAgain();return;
     /* 练习设置（V1.4.2）：三层各自改状态后局部重绘，勾选/高亮/预览都从同一份状态来 */
     case 'psStrategy': psNorm();PS.strategy=p1;PS.mode=psModeOf(p1,PS.subj);refreshPsSetup();return;
@@ -6481,7 +6853,7 @@ function handleClick(e){
     }
     case 'openMore': openMoreSheet();return;
     case 'closeMore': closeMoreSheet();return;
-    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v152','1');}catch(e){} closeModal(); return; }
+    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v160','1');}catch(e){} closeModal(); return; }
     case 'clKnow': closeModal(); return;
     case 'psJump': psGoto(+p1);return;
     /* 主观题三模态（V1.4.2）：切换作答方式 / 增删采分点 */
@@ -7491,7 +7863,7 @@ function init(){
       e.preventDefault();e.returnValue='';
     });
   }
-  if(!localStorage.getItem('artwb_changelog_v152')){ setTimeout(showChangelog,500); }
+  if(!localStorage.getItem('artwb_changelog_v160')){ setTimeout(showChangelog,500); }
   document.addEventListener('input',function(e){
     var el=e.target.closest('[data-act]');if(!el)return;
     var act=el.getAttribute('data-act');
