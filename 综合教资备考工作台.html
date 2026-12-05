@@ -1,4 +1,4 @@
-<!-- 综合教资备考工作台 · 正式版 V1.7.0  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
+<!-- 综合教资备考工作台 · 正式版 V1.8.0  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1420,6 +1420,97 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
   .dm-cf-b{grid-template-columns:1fr;}
   .dm-fp-row{grid-template-columns:60px 44px 1fr;gap:6px;}
 }
+
+/* ===== 默写 · 提取训练（V1.8.0）===== */
+.mem-strip{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;
+  padding:11px 14px;margin:0 0 14px;border:1px solid var(--border-strong);border-radius:var(--radius);
+  background:var(--surface);cursor:pointer;font:inherit;text-align:left;
+  box-shadow:var(--shadow-sm);transition:border-color .18s var(--ease);}
+.mem-strip:hover{border-color:var(--accent);}
+.mem-strip .ms-ico{flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);
+  color:var(--accent);display:flex;align-items:center;justify-content:center;}
+.mem-strip .ms-ico .icon{width:17px;height:17px;}
+.mem-strip .ms-b{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.mem-strip .ms-b b{font-size:calc(14px*var(--fs));color:var(--ink);font-weight:700;}
+.mem-strip .ms-b span{font-size:calc(12.5px*var(--fs));color:var(--text2);}
+.mem-strip .ms-go{flex:none;display:flex;align-items:center;gap:4px;
+  font-size:calc(12.5px*var(--fs));color:var(--accent);font-weight:600;}
+.mem-strip .ms-go .icon{width:14px;height:14px;}
+.mem-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 14px;}
+.mem-num{border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);
+  padding:10px 8px;text-align:center;}
+.mem-num b{display:block;font-size:calc(21px*var(--fs));line-height:1.15;color:var(--ink);font-weight:700;}
+.mem-num span{display:block;font-size:calc(11px*var(--fs));color:var(--text3);margin-top:3px;}
+.mem-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.mem-stages{display:flex;align-items:center;gap:6px;margin:10px 0 12px;}
+.mem-st{font-size:calc(11.5px*var(--fs));padding:3px 10px;border-radius:999px;
+  border:1px solid var(--border-strong);color:var(--text3);background:var(--surface);}
+.mem-st.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:700;}
+.mem-st.past{border-color:var(--accent-2);color:var(--accent-2);}
+.mem-st-ar{flex:1;height:1px;background:var(--border);min-width:8px;}
+.mem-q{font-family:var(--font-serif);font-size:calc(17px*var(--fs));line-height:1.6;
+  color:var(--ink);font-weight:700;margin:4px 0 6px;}
+.mem-pts{margin-top:10px;}
+.mem-pt{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);margin-bottom:6px;line-height:1.55;}
+.mem-pt .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--surface-2);
+  color:var(--text3);font-size:calc(11px*var(--fs));display:flex;align-items:center;justify-content:center;
+  font-weight:700;margin-top:1px;}
+.mem-pt .t{flex:1;min-width:0;font-size:calc(13.5px*var(--fs));color:var(--text);word-break:break-word;}
+.mem-pt .mk{flex:none;display:flex;gap:6px;}
+/* 两个标记按钮语义不同，不能共用 .mini.on 的朱砂色：
+   「想起」选中是青绿，「没想起」选中才是朱砂，反过来读起来像判错了 */
+.mem-pt .mk .mini{width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border-strong);background:var(--surface);color:var(--text3);border-radius:8px;cursor:pointer;}
+.mem-pt .mk .mini:hover{border-color:var(--accent);}
+.mem-pt .mk .mini .icon{width:15px;height:15px;}
+.mem-pt .mk .mini.yes.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.mem-pt .mk .mini.no.on{background:var(--seal);border-color:var(--seal);color:#fff;}
+.mem-pt.ok{border-color:var(--state-ok);}
+.mem-pt.ok .n{background:var(--state-ok);color:#fff;}
+.mem-pt.miss{border-color:var(--seal);}
+.mem-pt.miss .n{background:var(--seal);color:#fff;}
+.mem-cmp{display:block;font-size:calc(11.5px*var(--fs));color:var(--text3);margin-top:3px;}
+.mem-in{border:1px solid var(--border-strong);border-radius:7px;padding:2px 6px;margin:0 2px;
+  background:var(--surface-2);color:var(--text);font:inherit;
+  font-size:calc(13px*var(--fs));text-align:center;outline:none;}
+.mem-in:focus{border-color:var(--accent);background:var(--surface);}
+.mem-ta{width:100%;box-sizing:border-box;margin-top:10px;padding:11px 12px;
+  border:1px solid var(--border-strong);border-radius:var(--radius-sm);
+  background:var(--surface);color:var(--text);font:inherit;font-size:calc(14px*var(--fs));
+  line-height:1.8;resize:vertical;outline:none;}
+.mem-ta:focus{border-color:var(--accent);}
+.mem-lv{display:grid;gap:8px;}
+.mem-lv-i{display:grid;grid-template-columns:34px 1fr;gap:9px;align-items:start;
+  padding:9px 11px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);}
+.mem-lv-i b{font-size:calc(15px*var(--fs));color:var(--accent);text-align:center;
+  font-family:var(--font-serif);line-height:1.4;}
+.mem-lv-i span{font-size:calc(12.5px*var(--fs));color:var(--text2);line-height:1.55;}
+.mem-lv-i.last b{color:var(--seal);}
+.mem-row{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px dashed var(--border);}
+.mem-row:last-child{border-bottom:0;}
+.mem-row .t{flex:1;min-width:0;font-size:calc(13px*var(--fs));color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pill.hot{background:var(--seal-soft);color:var(--seal);border-color:transparent;}
+.mem-res.ok .card-h h2{color:var(--accent);}
+.mem-head .mem-q{font-size:calc(16px*var(--fs));}
+@media (max-width:560px){
+  .mem-nums{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .mem-num{padding:8px 6px;}
+  .mem-num b{font-size:calc(18px*var(--fs));}
+  /* 三个按钮换成两列网格：flex 换行时第三个会单独缩成一小块，看着像次要按钮 */
+  .mem-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .mem-acts .btn{width:100%;justify-content:center;}
+  /* ghost 默认无边框，并列时看不出自己占哪一格，补一层描边让点击区可见 */
+  .mem-acts .btn.ghost{border:1px solid var(--border-strong);}
+  .mem-acts .btn:last-child:nth-child(odd){grid-column:1 / -1;}
+  .mem-q{font-size:calc(15.5px*var(--fs));}
+  .mem-pt{padding:8px;}
+  .mem-pt .t{font-size:calc(13px*var(--fs));}
+  .mem-pt .mk .mini{width:34px;height:34px;}
+  .mem-st{font-size:calc(11px*var(--fs));padding:3px 8px;}
+  .mem-strip{padding:10px 12px;}
+}
 </style>
 </head>
 <body class="side-mini">
@@ -1430,7 +1521,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
       <div class="txt"><div class="t1">综合教资</div><div class="t2">备考工作台</div></div>
     </div>
     <div id="navBody"></div>
-    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.7.0<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
+    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.8.0<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
   </aside>
   <div class="scrim" id="scrim" data-act="closeSidebar"></div>
   <main>
@@ -1514,8 +1605,8 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
   </main>
   <nav class="bottom-nav" id="bottomNav" aria-label="快捷导航">
     <button class="bn" data-go="today"><span class="icon" data-i="today"></span><span>今日</span></button>
+    <button class="bn" data-go="memo"><span class="icon" data-i="target"></span><span>默写</span></button>
     <button class="bn" data-go="practice"><span class="icon" data-i="play"></span><span>练习</span></button>
-    <button class="bn" data-go="exam"><span class="icon" data-i="exam"></span><span>题库</span></button>
     <button class="bn" data-go="proof"><span class="icon" data-i="proof"></span><span>校订</span></button>
     <button class="bn" data-go="knowledge"><span class="icon" data-i="book"></span><span>知识库</span></button>
     <button class="bn" data-act="openMore"><span class="icon" data-i="grid"></span><span>更多</span></button>
@@ -2072,11 +2163,11 @@ var S=null;
 function defaultState(){
   return {
     exam:[], papers:[], knowledge:[], lesson:[], inbox:[], drafts:{}, curric:[], books:[],
-    aiHistory:[], corrections:{}, qstat:{}, prefs:{}, syllabus:cloneSyllabus(DEFAULT_SYLLABUS),
+    aiHistory:[], corrections:{}, qstat:{}, memo:{}, prefs:{}, syllabus:cloneSyllabus(DEFAULT_SYLLABUS),
     meta:{version:'2.0',seeded:false,builtinBankV3:false,knowHash:null,targetDay:null,subj3:'美术',subj3Stage:'初中',proofTab:null,
       milestones:[],font:{size:'md',family:'system'},theme:'system',accent:'jade',
       createdAt:todayStr(),updatedAt:todayStr(),history:[],days:{},log:[
-        {date:todayStr(),text:'综合教资备考工作台 正式版V1.7.0 初始化',need:false}
+        {date:todayStr(),text:'综合教资备考工作台 正式版V1.8.0 初始化',need:false}
       ]}
   };
 }
@@ -2794,6 +2885,7 @@ function pushHistory(n,c){
 var NAV_MODEL=[
   {grp:'学习',items:[
     {k:'today',t:'今日',s:'今日',i:'today'},
+    {k:'memo',t:'默写',s:'默写',i:'target'},
     {k:'practice',t:'练习',s:'练习',i:'play'},
     {k:'exam',t:'教资题库',s:'题库',i:'exam',badge:'navExam'},
     {k:'proof',t:'校订',s:'校订',i:'proof'},
@@ -2878,6 +2970,7 @@ function setSideState(mini){
 /* ============================ 导航 / 渲染调度 ============================ */
 var CUR='today';
 var TITLES={today:['今日','今日概览与学习计划'],practice:['练习','刷题与间隔复习'],exam:['教资题库','按大纲浏览、筛选与导入'],
+  memo:['默写','要点提取训练 · 认 / 填 / 默三关'],
   proof:['校订','纠错 / 章节归类 / AI 复核'],knowledge:['知识库','知识卡片沉淀与到期复习'],lesson:['备课','教案与课时计划'],
   inbox:['收集箱','灵感与素材收集'],search:['搜索','跨模块全局检索'],ai:['AI 帮手','可选接入自家 Key'],settings:['设置与数据','主题 / 字号 / 备份 / 日志'],chapters:['章节健康','章节编辑与数据自检'],stats:['统计','正确率 / 遗忘曲线 / 趋势'],
   lessonEdit:['写教案','结构化十二要素编辑器'],lessonTpl:['模板库','内置示例与空模板'],lessonK3:['科三训练','教学设计真题限时训练'],lessonCurric:['课标库','导入与结构化索引'],lessonBooks:['教材库','导入与结构化索引']};
@@ -3120,10 +3213,24 @@ VIEW.today=function(){
       wk.map(function(w){var col=w.acc<60?'seal':(w.acc<80?'':'acc');return '<div class="bar-row"><span class="bl">'+esc(w.su)+' · '+esc(w.ch)+'</span><span class="bar"><i class="'+col+'" style="width:'+w.acc+'%"></i></span><span class="bv">'+w.acc+'%</span></div>';}).join('')+'</div>';
   }
   // 每日回顾已移除：与「今日仪表盘」四项指标（今日刷题/正确率/新增错题/连续打卡）完全重复
-  /* 今日处方 → 倒计时 → 本周路径 → 仪表盘 → 节奏 → 到期 → 薄弱
-     路径紧跟处方：看完"今天做什么"，下一步就是"这周往哪走"，不用滚到统计页才看见。 */
-  return nextStepHTML()+hero+weekPathHTML()+overview+rhythmCard+dueHtml+wkHtml;
+  /* 今日处方 → 倒计时 → 默写 → 本周路径 → 仪表盘 → 节奏 → 到期 → 薄弱
+     路径紧跟处方：看完"今天做什么"，下一步就是"这周往哪走"，不用滚到统计页才看见。
+     默写条排在倒计时之后：它每天都要做一次，比"这周往哪走"更即时。 */
+  return nextStepHTML()+hero+memStripHTML()+weekPathHTML()+overview+rhythmCard+dueHtml+wkHtml;
 };
+/* 首页默写条：一行，只报「今天练几条」+ 一键开练。
+   默写是每日动作，不做成卡片堆在首页——卡片一多就会被当成装饰跳过去。 */
+function memStripHTML(){
+  var st=memStat(),txt,act='today',p2=3;
+  if(st.leak){ txt='漏点 '+st.leak+' 个 · 考前只刷缺口'; act='leak'; p2=5; }
+  else if(st.due){ txt='今天该练 '+st.due+' 条，约 3 分钟'; }
+  else if(st.solid){ txt=st.solid+' 条已练稳，到期会自动回来'; }
+  else { txt='还没开始 · 先练 3 条要点'; }
+  return '<button class="mem-strip" data-act="memGo" data-p1="'+act+'" data-p2="'+p2+'">'+
+    '<span class="ms-ico"><span class="icon" data-i="target"></span></span>'+
+    '<span class="ms-b"><b>默写</b><span>'+esc(txt)+'</span></span>'+
+    '<span class="ms-go">开始<span class="icon" data-i="play"></span></span></button>';
+}
 function metric(n,v,unit,sub){
   return '<div class="metric"><div class="m-top"><span class="m-n">'+esc(v)+'</span>'+(unit?'<span class="m-u">'+esc(unit)+'</span>':'')+(sub?'<span class="m-sub">'+esc(sub)+'</span>':'')+'</div><div class="m-l">'+esc(n)+'</div></div>';
 }
@@ -3993,6 +4100,231 @@ function essayStatCard(){
     '<div class="tip">按参考要点的分值算，不是只看总分。丢分点反复出现，说明那一类表述还没形成手感。</div>'+
     (list||'')+missHtml+'</div>';
 }
+/* ============================ 提取训练内核（V1.8.0） ============================
+   教资主观题与知识卡共享同一个结构：答案就是「几条要点」并列。
+   考场上丢分不是句子写不好，是那几条要点提不出来；看范文只练「识别」，练不到「提取」。
+   这套内核把要点拆成可训练、可记账、可回访的最小单元，两块数据源共用一套机制：
+     主观题 597 道（answer 以分号分句，占卷面 72% 分值）/ 知识卡（content 以顿号列举）。
+   三关：认（遮住回想）→ 填（挖空补词）→ 默（空白纸限时默写）。
+   逐点记账，漏两次进「漏点清单」，考前只刷缺口。 */
+
+var MEM_INT=[1,3,7,15,30];
+var MEM_STOP='的了和与是就都而及或在对为以等这那有其也还把被让从到地得着过并且但很更最可要会能';
+var MEM_JOIN=/[\s，。、；：""''（）()《》·\-—,.!?？\/→]/;
+
+function memClean(s){
+  return String(s||'').replace(/^\s*[（(]?\d+[）).、]\s*/,'').replace(/[。；;]\s*$/,'').trim();
+}
+/* 一条要点里的顿号列举才是要背的东西；括号里是解释，不参与拆分。
+   🔴 只有「每项都不少于 4 字」才拆：『倡导自主、探究、合作学习』拆开就散成
+   「探究」「合作学习」两个脱离语境的碎片，默写时补上也没意义。 */
+function memItems(one){
+  var s=memClean(one);
+  if(!s)return [];
+  var bare=s.replace(/[（(][^）)]*[）)]/g,'');
+  var parts=bare.split(/、/).map(function(x){return x.trim();}).filter(function(x){return x.length>=4;});
+  if(parts.length>=3&&bare.split(/、/).length===parts.length)return parts;
+  return [s];
+}
+/* 知识卡：先前置分号/句号切句，再把列举摊平 */
+function memSplitK(src){
+  var s=String(src||'').trim().replace(/[。；;]\s*$/,'');
+  if(!s)return [];
+  var out=[];
+  var semi=s.split(/[；;]/).map(memClean).filter(function(x){return x.length>=4;});
+  var seg=(semi.length>=2)?semi:s.split(/[。]/).map(memClean).filter(function(x){return x.length>=6;});
+  if(!seg.length)seg=[s];
+  seg.forEach(function(x){ memItems(x).forEach(function(y){ if(y.length>=2)out.push(y); }); });
+  if(out.length<2)out=memItems(s);
+  return out.slice(0,10);
+}
+function memPtsOf(kind,id){
+  if(kind==='q'){
+    var e=byId(id);
+    return e?psRefPoints(e).map(memClean).filter(function(x){return x.length>=4;}):[];
+  }
+  var k=(S.knowledge||[]).filter(function(x){return x.id===id;})[0];
+  return k?memSplitK(k.content):[];
+}
+function memKey(kind,id){ return kind+':'+id; }
+
+/* 池子：两个数据源的可练条目一次性攒出来。597 题拆要点不便宜，缓存到题库/知识库变动为止 */
+var _MEMP=null;
+function memPool(){
+  if(_MEMP)return _MEMP;
+  var out=[];
+  (S.exam||[]).forEach(function(e){
+    if(!isEssayQ(e))return;
+    var p=psRefPoints(e).map(memClean).filter(function(x){return x.length>=4;});
+    if(p.length>=2)out.push({kind:'q',id:e.id,key:memKey('q',e.id),pts:p,e:e,subj:e.subject,ch:e.chapter||''});
+  });
+  (S.knowledge||[]).forEach(function(k){
+    var p=memSplitK(k.content);
+    if(p.length>=2)out.push({kind:'k',id:k.id,key:memKey('k',k.id),pts:p,e:k,subj:k.subject||'',ch:k.chapter||k.cat||''});
+  });
+  _MEMP=out;
+  return out;
+}
+function memPoolClear(){ _MEMP=null; }
+
+/* 挖空：从尾部往回取一段连续实词（2–4 字），遇停用字/标点即止。
+   这样遮住的是「组织者」「面向全体」「教育」这类真正的记忆点，
+   而不是「变为组织者」这种带虚词、补上也说明不了会不会的尾巴。 */
+function memCloze(pt){
+  var raw=String(pt||''),s=raw,tfix='';
+  /* 尾部括号是解释，先剥掉再找挖空点，否则「）」会让扫描第一步就停 */
+  var m=s.match(/^(.*)（[^（）]*）$/);
+  if(m&&m[1].length>=4){ tfix=s.slice(m[1].length); s=m[1]; }
+  var i,c,end=-1,start=-1;
+  for(i=s.length-1;i>=0;i--){
+    c=s[i];
+    if(MEM_JOIN.test(c)||MEM_STOP.indexOf(c)>=0)break;
+    if(end<0)end=i+1;
+    start=i;
+  }
+  if(end<0||start<0)return null;
+  var hole=s.slice(start,end);
+  if(hole.length>4){ start=end-4; hole=s.slice(start,end); }
+  /* 整条都是实词（「全面发展」「爱国守法」这类列举项）：留一个字作线索，挖最后一个字。
+     不能直接返回 null——知识卡的列举项基本都是纯词，返回 null 等于半个知识库练不了。 */
+  if(start<=0){
+    if(s.length<2)return null;
+    start=s.length-1; end=s.length; hole=s.slice(start,end);
+  }
+  return {head:s.slice(0,start),hole:hole,tail:s.slice(end)+tfix,ans:hole,pt:raw};
+}
+/* 默写判对：字符覆盖率，阈值 0.6（比客观题的 0.5 严，因为默写要求能复述） */
+function memRate(user,ref){
+  var u=String(user||''),r=String(ref||''),i,c;
+  if(!u.replace(/\s/g,'')||!r)return 0;
+  var set={};
+  for(i=0;i<u.length;i++){ c=u[i]; if(!MEM_JOIN.test(c)&&MEM_STOP.indexOf(c)<0)set[c]=1; }
+  var hit=0,tot=0;
+  for(i=0;i<r.length;i++){ c=r[i]; if(MEM_JOIN.test(c)||MEM_STOP.indexOf(c)>=0)continue; tot++; if(set[c])hit++; }
+  return tot?hit/tot:0;
+}
+function memHit(user,ref){ return memRate(user,ref)>=0.6; }
+
+function memRec(key){
+  if(!S.memo)S.memo={};
+  var r=S.memo[key];
+  if(!r){ r=S.memo[key]={lv:1,ok:0,n:0,rep:0,last:'',due:'',pts:[]}; }
+  if(!Array.isArray(r.pts))r.pts=[];
+  if(!r.lv)r.lv=1;
+  return r;
+}
+/* 要点数会随答案订正变化，按原文对齐，不按下标 —— 下标对齐会在改题后把 A 点的战绩记到 B 点头上 */
+function memSync(rec,pts){
+  var old={};
+  (rec.pts||[]).forEach(function(x){ if(x&&x.t)old[x.t]=x; });
+  rec.pts=pts.map(function(t){ var o=old[t]; return o||{t:t,ok:0,miss:0}; });
+  return rec;
+}
+function memCommit(it,stage,results){
+  var rec=memSync(memRec(it.key),it.pts);
+  rec.n=(rec.n||0)+1; rec.last=todayStr();
+  if(stage>rec.lv)rec.lv=stage;
+  var all=results.length>0;
+  results.forEach(function(x){
+    var p=rec.pts.filter(function(y){return y.t===x.t;})[0];
+    if(!p){ p={t:x.t,ok:0,miss:0}; rec.pts.push(p); }
+    if(x.hit){ p.ok=(p.ok||0)+1; p.miss=0; }
+    else { p.miss=(p.miss||0)+1; all=false; }
+  });
+  if(all){
+    rec.ok=(rec.ok||0)+1;
+    if(stage===1&&rec.ok>=2){ rec.lv=2; rec.ok=0; }
+    else if(stage===2&&rec.ok>=2){ rec.lv=3; rec.ok=0; }
+    else if(stage===3&&rec.ok>=2){
+      rec.rep=(rec.rep||0)+1;
+      rec.due=shiftDay(MEM_INT[Math.min(rec.rep,MEM_INT.length-1)]);
+      rec.ok=0;
+    }
+  }else{
+    rec.ok=0;
+    /* 默写漏点不退关：退回去等于用更简单的方式蒙混过关，缺口还在 */
+    if(stage<3&&rec.lv>stage)rec.lv=stage;
+  }
+  S.meta._mt=Date.now(); save();
+  return {rec:rec,all:all};
+}
+function memStageOf(it){
+  var r=S.memo&&S.memo[it.key];
+  if(!r||!r.n)return 1;
+  return Math.max(1,Math.min(3,r.lv||1));
+}
+function memStat(){
+  var pool=memPool(),today=todayStr(),due=0,new0=0,solid=0,leak=0,pts=0;
+  pool.forEach(function(it){
+    pts+=it.pts.length;
+    var r=S.memo&&S.memo[it.key];
+    if(!r||!r.n){ new0++; return; }
+    if(r.due&&r.due>today&&r.lv>=3)solid++;
+    else due++;
+    (r.pts||[]).forEach(function(p){ if((p.miss||0)>=2)leak++; });
+  });
+  return {total:pool.length,due:due,new0:new0,solid:solid,leak:leak,pts:pts};
+}
+/* 漏点从「用户记录」扫，不从池子扫：题库导入 / 答案订正会让池子重建，
+   池子里没有的条目一旦被重建就查不到，用户辛苦攒的漏点会凭空消失。 */
+function memLeaks(n){
+  var out=[], byKey={};
+  memPool().forEach(function(it){ byKey[it.key]=it; });
+  Object.keys(S.memo||{}).forEach(function(key){
+    var r=S.memo[key];
+    if(!r||!r.n)return;
+    (r.pts||[]).forEach(function(p){
+      if((p.miss||0)>=2)out.push({key:key,kind:key.split(':')[0],id:key.slice(2),
+        t:p.t,miss:p.miss,ok:p.ok||0,it:byKey[key]||null});
+    });
+  });
+  out.sort(function(a,b){ return b.miss-a.miss || a.t.length-b.t.length; });
+  return n?out.slice(0,n):out;
+}
+/* 排序：漏点 > 到期 > 没到默写关 > 未接触；权重按章节。加确定性抖动，避免每天同一批 */
+function memJit(key){
+  var h=0,i;
+  for(i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))|0;
+  return (Math.abs(h)%13)/13*4;
+}
+function memScore(it){
+  var r=S.memo&&S.memo[it.key],today=todayStr(),s=0;
+  if(r&&r.n){
+    (r.pts||[]).forEach(function(p){ s+=Math.min(p.miss||0,3)*5; });
+    if(r.due&&r.due<=today)s+=14;
+    if(r.last===today)s-=30;
+    s+=(r.lv<3)?8:2;
+  }else s+=10;
+  s+=(chapterWeight(it.subj,it.ch)||10)*0.5;
+  return s+memJit(it.key);
+}
+/* 选题：先按科目各取最高分一条，再按总分补齐。
+   不均衡的话科三 511 条主观题会把科一科二挤掉——三科都要考，不能只练一科。 */
+function memPick(n){
+  n=n||3;
+  var pool=memPool().slice();
+  pool.forEach(function(it){ it._s=memScore(it); });
+  pool.sort(function(a,b){ return b._s-a._s; });
+  var bySub={},out=[];
+  pool.forEach(function(it){ var k=it.subj||'?'; (bySub[k]=bySub[k]||[]).push(it); });
+  Object.keys(bySub).forEach(function(k){ if(out.length<n&&bySub[k][0])out.push(bySub[k][0]); });
+  var i;
+  for(i=0;i<pool.length&&out.length<n;i++){ if(out.indexOf(pool[i])<0)out.push(pool[i]); }
+  return out.slice(0,n);
+}
+/* 漏点专练：只取含漏点的条目，按漏点总数排。池子里已不存在的条目跳过 */
+function memLeakPick(n){
+  var map={};
+  memLeaks(0).forEach(function(x){
+    if(!x.it)return;
+    if(!map[x.key]){ map[x.key]={it:x.it,miss:0}; }
+    map[x.key].miss+=x.miss;
+  });
+  var arr=Object.keys(map).map(function(k){return map[k];});
+  arr.sort(function(a,b){ return b.miss-a.miss; });
+  return arr.slice(0,n||3).map(function(x){ return x.it; });
+}
+
 /* 改满分后重算每点分值并就地重绘：psShowAns 有 _answered 早退，先临时复位再恢复用时 */
 function essayFullApply(e){
   if(!e)return;
@@ -5618,6 +5950,205 @@ function kwCard(k){
     '</div></div>';
 }
 
+/* ============================ 视图：默写（V1.8.0） ============================
+   独立会话，不复用练习页的 PS 状态：默写不是刷题，混在同一套状态里
+   会出现「练到一半被练习锁拦下」这类串扰。 */
+var MEM={s:null};
+
+function memStart(items){
+  if(!items||!items.length)return;
+  MEM.s={items:items,i:0,phase:'ask',ans:{},marks:{},t0:Date.now(),res:null,all:false,tried:0};
+  go('memo');
+}
+function memAsk(){ if(!MEM.s)return; MEM.s.phase='reveal'; go('memo'); }
+function memMark(idx,on){
+  if(!MEM.s)return;
+  MEM.s.marks[+idx]=+on?1:0;
+  go('memo');
+}
+function memQuit(){ MEM.s=null; go('memo'); }
+/* 顺序性证据：光有字面覆盖可能是拼凑，要求要点开头三个字连起来也出现过。
+   取两个字太松——「面向全体」写成「全体面向」也能过，那就不叫默写了。 */
+function memSeq(text,pt){
+  var k='',i,c;
+  for(i=0;i<pt.length&&k.length<3;i++){ c=pt[i]; if(!MEM_JOIN.test(c)&&MEM_STOP.indexOf(c)<0)k+=c; }
+  return k.length<2?true:String(text).indexOf(k)>=0;
+}
+function memSubmit(){
+  var s=MEM.s; if(!s)return;
+  if(s.phase==='judge')return;
+  var it=s.items[s.i]; if(!it)return;
+  var stage=memStageOf(it), results=[];
+  /* 空提交多半是误点。真记下去就是一串漏点，第二天还会被当成「反复漏」推上来 */
+  if(stage===2||stage===3){
+    var has=false;
+    if(stage===2) has=$all('#memPts input[data-i]').some(function(x){ return String(x.value||'').trim(); });
+    else { var _ta=$('#memWrite'); has=!!(_ta&&String(_ta.value||'').trim()); }
+    if(!has){ toast('还没填内容。空着提交会把这条记成漏点，先写一点。','warn'); return; }
+  }
+  if(stage===1){
+    it.pts.forEach(function(t,i){ results.push({t:t,hit:s.marks[i]===1}); });
+  }else if(stage===2){
+    var ins=$all('#memPts input[data-i]');
+    it.pts.forEach(function(t,i){
+      var cz=memCloze(t);
+      /* 挖不出空的要点不参与判分：既不算对也不算错，免得「没题可做」被记成漏点 */
+      if(!cz)return;
+      var el=ins.filter(function(x){return x.getAttribute('data-i')===String(i);})[0];
+      var v=el?el.value:'';
+      results.push({t:t,hit:!!(v.trim()&&memRate(v,cz.ans)>=0.6),v:v,ans:cz.hole});
+    });
+  }else{
+    var ta=$('#memWrite'), v=ta?ta.value:'';
+    it.pts.forEach(function(t){
+      var r=memRate(v,t);
+      results.push({t:t,hit:(r>=0.6&&memSeq(v,t)),v:Math.round(r*100)});
+    });
+  }
+  var out=memCommit(it,stage,results);
+  s.res=results; s.phase='judge'; s.all=out.all;
+  go('memo');
+}
+function memNext(){
+  var s=MEM.s; if(!s)return;
+  s.i++;
+  if(s.i>=s.items.length){ s.phase='done'; go('memo'); return; }
+  s.phase='ask'; s.marks={}; s.res=null; s.all=false; s.t0=Date.now();
+  go('memo');
+}
+
+function memBoardHTML(){
+  var st=memStat(), leaks=memLeaks(6), pick=memPick(3), today=todayStr();
+  var left=evExamLeft();
+  var head=(left==null)?'':(left<0?'考试日已过':(left<=7?('考前 '+left+' 天'):('距考试 '+left+' 天')));
+  var quick=pick.map(function(it){
+    return '<div class="mem-row"><span class="pill">'+(['','认','填','默'][memStageOf(it)])+'</span>'+
+      '<span class="t">'+esc(it.kind==='q'?String(it.e.q||'').slice(0,26):String(it.e.title||''))+'</span>'+
+      '<span class="muted small">'+it.pts.length+' 点</span></div>';
+  }).join('');
+  var leakHTML=leaks.length?leaks.map(function(x){
+    return '<div class="mem-row"><span class="pill hot">漏 '+x.miss+'</span>'+
+      '<span class="t">'+esc(x.t)+'</span>'+
+      '<span class="muted small">'+esc(x.kind==='q'?'主观题':'知识卡')+'</span></div>';
+  }).join(''):'<div class="muted small">还没有漏点。练过两轮以上才会开始记——第一次答不出不算漏，算没学。</div>';
+  return ''+
+  '<div class="card mem-board"><div class="card-h"><span class="icon" data-i="target"></span><h2>今日默写</h2><div class="spacer"></div>'+
+    (head?('<span class="pill">'+esc(head)+'</span>'):'')+'</div>'+
+    '<div class="tip">默写练的是<b>提取</b>：这三四条要点，考场上是在空白纸上写出来的。看范文只能练到「认得」，练不到「想得起来」。</div>'+
+    '<div class="mem-nums">'+
+      '<div class="mem-num"><b>'+st.due+'</b><span>今天该练</span></div>'+
+      '<div class="mem-num"><b>'+st.new0+'</b><span>还没开始</span></div>'+
+      '<div class="mem-num"><b>'+st.solid+'</b><span>已经稳了</span></div>'+
+      '<div class="mem-num"><b>'+st.leak+'</b><span>漏点</span></div>'+
+    '</div>'+
+    '<div class="mem-acts"><button class="btn primary" data-act="memGo" data-p1="today" data-p2="3"><span class="icon" data-i="play"></span>开始一组 3 条</button>'+
+      (st.leak?('<button class="btn ghost" data-act="memGo" data-p1="leak" data-p2="5"><span class="icon" data-i="flag"></span>专攻漏点</button>'):'')+
+      '<button class="btn ghost" data-act="memGo" data-p1="today" data-p2="10"><span class="icon" data-i="target"></span>抽默 10 条</button></div>'+
+    '<div class="muted small" style="margin-top:10px">共 '+st.total+' 条可练（主观题要点 + 知识卡要点），合计 '+st.pts+' 个要点。</div>'+
+  '</div>'+
+  '<div class="card"><div class="card-h"><span class="icon" data-i="check"></span><h2>三关</h2><div class="spacer"></div><span class="muted small">一条要连续两次过关才升级</span></div>'+
+    '<div class="mem-lv">'+
+      '<div class="mem-lv-i"><b>认</b><span>遮住要点，先在心里回想；再逐条标「想起了 / 没想起」</span></div>'+
+      '<div class="mem-lv-i"><b>填</b><span>要点挖空，把关键词补回来</span></div>'+
+      '<div class="mem-lv-i last"><b>默</b><span>只给题目，空白纸上默写全部要点，按字面覆盖判</span></div>'+
+    '</div>'+
+    (pick.length?('<div class="muted small" style="margin:12px 0 6px">今天建议先练这几条</div>'+quick):'')+
+  '</div>'+
+  '<div class="card"><div class="card-h"><span class="icon" data-i="flag"></span><h2>漏点清单</h2><div class="spacer"></div>'+
+    (leaks.length?('<span class="pill hot">'+st.leak+' 个</span>'):'')+'</div>'+
+    '<div class="tip">同一个要点漏两次以上才进来。考前只刷这张单子——别再从第一章重新开始。</div>'+
+    leakHTML+
+    (leaks.length?('<div class="mem-acts"><button class="btn" data-act="memGo" data-p1="leak" data-p2="10">把这些全练一遍</button></div>'):'')+
+  '</div>';
+}
+function memResultHTML(s,it,stage){
+  var r=s.res||[], bad=r.filter(function(x){return !x.hit;});
+  var stageName=['','认','填','默'][stage];
+  var rows=r.map(function(x,i){
+    var show='';
+    if(stage===2)show=x.hit?('填对：'+x.ans):('正确：'+x.ans+'　你填：'+(x.v||'（空）'));
+    else if(stage===3)show='覆盖 '+x.v+'%'+(x.hit?'　命中':'　缺');
+    return '<div class="mem-pt'+(x.hit?' ok':' miss')+'"><span class="n">'+(i+1)+'</span>'+
+      '<span class="t">'+esc(x.t)+(show?('<span class="mem-cmp">'+esc(show)+'</span>'):'')+'</span></div>';
+  }).join('');
+  var tip=s.all
+    ? (stage===1?'两次认出全部要点就能进「填」关。':(stage===2?'两次填对全部要点就进「默」关，也是最难的一关。':'这条已排下次复习，'+MEM_INT[Math.min((S.memo[it.key]||{}).rep||1,MEM_INT.length-1)]+' 天后再默一次。'))
+    : (stage===1?'没想起的那几条已经记下来了，下次会优先抽它。':(stage===2?'补不回来的那几个词就是没背牢的地方。':'这几条已进漏点清单，考前只刷它们。'));
+  return '<div class="card mem-res'+(s.all?' ok':'')+'"><div class="card-h">'+
+    '<span class="icon" data-i="'+(s.all?'check':'flag')+'"></span><h2>'+(s.all?stageName+'过关':'这轮有漏')+'</h2>'+
+    '<div class="spacer"></div><span class="pill">'+(r.length-bad.length)+' / '+r.length+'</span></div>'+
+    '<div class="mem-pts">'+rows+'</div>'+
+    '<div class="tip">'+esc(tip)+'</div>'+
+    '<div class="mem-acts"><button class="btn primary" data-act="memNext">'+(s.i+1>=s.items.length?'看本组总结':'下一条')+'<span class="icon" data-i="play"></span></button></div></div>';
+}
+function memSessionHTML(){
+  var s=MEM.s;
+  if(!s)return memBoardHTML();
+  if(s.phase==='done')return memDoneHTML();
+  var it=s.items[s.i];
+  if(!it)return memDoneHTML();
+  var stage=memStageOf(it), isQ=it.kind==='q';
+  var title=isQ?String(it.e.q||''):String(it.e.title||'');
+  var sub=isQ?(subjLabel(it.e.subject,it.e.disc)+' · '+(it.e.chapter||'未归类')):
+    ((it.e.cat||'')+(it.e.subject?(' · '+it.e.subject):''));
+  var stages=[[1,'认'],[2,'填'],[3,'默']].map(function(x){
+    return '<span class="mem-st'+(stage===x[0]?' on':(stage>x[0]?' past':''))+'">'+x[1]+'</span>';
+  }).join('<span class="mem-st-ar"></span>');
+  var head='<div class="card mem-head"><div class="dflex wrap" style="gap:8px;align-items:center">'+
+    '<span class="pill acc">第 '+(s.i+1)+' / '+s.items.length+' 条</span>'+
+    '<span class="spacer"></span>'+
+    '<button class="mini" data-act="memQuit" aria-label="退出默写"><span class="icon" data-i="close"></span></button></div>'+
+    '<div class="mem-stages">'+stages+'</div>'+
+    '<div class="mem-q">'+esc(title)+'</div>'+
+    '<div class="muted small">'+esc(sub)+' · 共 '+it.pts.length+' 条要点</div></div>';
+  if(s.phase==='judge')return head+memResultHTML(s,it,stage);
+  var body='';
+  if(stage===1){
+    if(s.phase==='ask'){
+      body='<div class="card"><div class="card-h"><span class="icon" data-i="target"></span><h2>先回想，别看答案</h2></div>'+
+        '<div class="tip">这条有 <b>'+it.pts.length+'</b> 条要点。在脑子里把它们过一遍再点下面。直接看答案练的是识别，考场上要的是提取。</div>'+
+        '<div class="mem-acts"><button class="btn primary" data-act="memAsk"><span class="icon" data-i="play"></span>想好了，看要点</button></div></div>';
+    }else{
+      var marked=Object.keys(s.marks).length;
+      body='<div class="card"><div class="card-h"><span class="icon" data-i="check"></span><h2>逐条对</h2><div class="spacer"></div><span class="muted small">想起 / 没想起</span></div>'+
+        '<div class="mem-pts" id="memPts">'+it.pts.map(function(t,i){
+          var m=s.marks[i];
+          return '<div class="mem-pt'+(m===1?' ok':(m===0?' miss':''))+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(t)+'</span>'+
+            '<span class="mk">'+
+            '<button class="mini yes'+(m===1?' on':'')+'" data-act="memMark" data-p1="'+i+'" data-p2="1" aria-label="想起了"><span class="icon" data-i="check"></span></button>'+
+            '<button class="mini no'+(m===0?' on':'')+'" data-act="memMark" data-p1="'+i+'" data-p2="0" aria-label="没想起"><span class="icon" data-i="close"></span></button>'+
+            '</span></div>';
+        }).join('')+'</div>'+
+        '<div class="mem-acts"><button class="btn primary" data-act="memSubmit"'+(marked<it.pts.length?' disabled':'')+'>提交这条</button></div>'+
+        '<div class="muted small" style="margin-top:8px">现在想不起来的那几条，就是考场上会空着的几条。别给自己放水。</div></div>';
+    }
+  }else if(stage===2){
+    body='<div class="card"><div class="card-h"><span class="icon" data-i="edit"></span><h2>补回关键词</h2></div>'+
+      '<div class="tip">每空只填被遮住的那几个字。填不出就空着，空着比编一个更诚实。</div>'+
+      '<div class="mem-pts" id="memPts">'+it.pts.map(function(t,i){
+        var cz=memCloze(t);
+        var show=cz?(esc(cz.head)+'<input class="mem-in" data-i="'+i+'" type="text" autocomplete="off" placeholder="?" style="width:'+Math.max(56,cz.ans.length*20)+'px">'+esc(cz.tail)):('<b>'+esc(t)+'</b>');
+        return '<div class="mem-pt"><span class="n">'+(i+1)+'</span><span class="t">'+show+'</span></div>';
+      }).join('')+'</div>'+
+      '<div class="mem-acts"><button class="btn primary" data-act="memSubmit"><span class="icon" data-i="check"></span>核对</button></div></div>';
+  }else{
+    body='<div class="card"><div class="card-h"><span class="icon" data-i="target"></span><h2>空白默写</h2>'+
+      '<div class="spacer"></div><span class="muted small">一条一行，想不起就跳过</span></div>'+
+      '<div class="tip">只给题目。把 <b>'+it.pts.length+'</b> 条要点默出来，一条一行。按字面覆盖判，写错字不影响。</div>'+
+      '<textarea id="memWrite" class="mem-ta" rows="6" placeholder="1. \n2. \n3. "></textarea>'+
+      '<div class="mem-acts"><button class="btn primary" data-act="memSubmit"><span class="icon" data-i="check"></span>提交默写</button></div></div>';
+  }
+  return head+body;
+}
+function memDoneHTML(){
+  var s=MEM.s||{items:[]};
+  return '<div class="card"><div class="card-h"><span class="icon" data-i="check"></span><h2>这一组练完了</h2></div>'+
+    '<div class="tip">默写不是看完就涨分，是隔几天还能默出来才算。到期的条目会自动回到「今天该练」，漏点单列。</div>'+
+    '<div class="mem-acts"><button class="btn primary" data-act="memGo" data-p1="today" data-p2="3">再来一组</button>'+
+    '<button class="btn ghost" data-act="memQuit">回到默写首页</button></div></div>';
+}
+VIEW.memo=function(){ return MEM.s?memSessionHTML():memBoardHTML(); };
+
 /* ============================ 视图：章节健康 ============================ */
 function renameChapter(su,oldName,newName){
   newName=(newName||'').trim();if(!newName||newName===oldName)return;
@@ -6645,15 +7176,13 @@ function alertModal(title,body,okText){
 }
 function showChangelog(){
   var items=[
-    '数据主权：设置页新增「数据主权」卡——导出备份自带指纹，换设备导入后会自动比对，两项哈希对上就说明数据一模一样；不再只靠肉眼确认',
-    '合并要露账：导入不再只有「整份覆盖」一条路。改成合并时，两边按题目 id 与最后修改时间取较新；判不出新旧的（同一天两台设备都动过）逐条摊开，默认保留本机，点哪边用哪边，绝不静默覆盖',
-    '校订包：把「题目订正」单独导出成几 KB 的小文件，发给别人导入，对方判题立刻按订正答案算——纠错从只能看变成能改，题库从此可校订',
-    '复习调度不再丢：此前答对的题只改了复习档位与下次日期、没进错题本，存档时被当成「没动过的内置题」剔掉，刷新后到期清单当天空掉。现在这类题一律落盘',
+    '默写：把「看范文」换成「能不能默出来」。主观题占卷面七成分值，过去只给了参考答案——现在每条要点都能练：认（遮住回想）→ 填（挖空补关键词）→ 默（空白纸限时默写），一条连续两次过关才升级；默不出的要点自动进「漏点清单」，考前只刷这张单子。知识卡共用同一套内核',
+    '数据主权：导出备份自带指纹，换设备导入后可核对题库 / 作答 / 复习日期 / 订正四项是否一致；合并按 id 与修改时间取较新，判不出新旧的逐条摊开让你选，不静默覆盖；题目订正可单独导出，导入后判题按订正答案算',
     '掌握证据链：统计页按「独立做对 / 提示后做对 / 从未独立做对」三档记账，点数字能看每道题的每次作答轨迹，另附考前风险 Top 10 与可打印报告',
     '错题三跳：原题刚做过、认得题面就能选对不算会。要走完标错因 → 看同章知识卡 → 换一道同章的题做对，才移出错题本'
   ];
-  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.7.0</h3>'+
-    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.7.0 的主要变化：</p>'+
+  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.8.0</h3>'+
+    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.8.0 的主要变化：</p>'+
     '<ul class="cl-list">'+items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<div class="cl-repo"><div class="lbl">开源仓库</div>'+
       '<a href="https://github.com/BadCodeZ/jiaozi-android" target="_blank" rel="noopener">手机端 · 查看源码</a>'+
@@ -6735,6 +7264,17 @@ function handleClick(e){
     case 'tripStep': tripStep(p1);return;
     case 'tripKw': tripKw(p1);return;
     case 'tripPick': tripPick(p1);return;
+    /* 默写（V1.8.0）：独立会话，进出都走 memo 视图，不碰练习页状态 */
+    case 'memGo': {
+      var _mi=(p1==='leak')?memLeakPick(+p2||5):memPick(+p2||3);
+      if(!_mi.length){ toast(p1==='leak'?'还没有漏点，先练几组再来看':'没有可练的条目','warn'); return; }
+      memStart(_mi); return;
+    }
+    case 'memAsk': memAsk();return;
+    case 'memMark': memMark(p1,p2);return;
+    case 'memSubmit': memSubmit();return;
+    case 'memNext': memNext();return;
+    case 'memQuit': memQuit();return;
     case 'evOpen': evOpen(p1,p2||'all');return;
     case 'evList': evOpen('__all__',p1||'all');return;
     case 'evFilter': evFilter(p1);return;
@@ -6909,7 +7449,7 @@ function handleClick(e){
     }
     case 'openMore': openMoreSheet();return;
     case 'closeMore': closeMoreSheet();return;
-    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v170','1');}catch(e){} closeModal(); return; }
+    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v180','1');}catch(e){} closeModal(); return; }
     case 'clKnow': closeModal(); return;
     case 'psJump': psGoto(+p1);return;
     /* 主观题三模态（V1.4.2）：切换作答方式 / 增删采分点 */
@@ -7453,7 +7993,7 @@ function clearAll(){
    🔴 合并只在副本上做，用户点确认才落库（dmApplyMerge）。中途关弹层＝什么都没发生。
    🔴 dmCanon / dmHash / dmFingerprint / dmMergePlan / dmApplyMerge 均为纯函数
       （不读 DOM、不改 S），门禁可直接调用复算。 */
-var APP_VER='V1.7.0';
+var APP_VER='V1.8.0';
 var DM={doc:null,fileName:'',plan:null,fix:null,choice:{},writeBack:true};
 
 /* ① 确定性序列化：对象键排序。跨设备算同一份指纹，不能受键顺序影响。 */
@@ -8367,7 +8907,7 @@ function init(){
       e.preventDefault();e.returnValue='';
     });
   }
-  if(!localStorage.getItem('artwb_changelog_v170')){ setTimeout(showChangelog,500); }
+  if(!localStorage.getItem('artwb_changelog_v180')){ setTimeout(showChangelog,500); }
   document.addEventListener('input',function(e){
     var el=e.target.closest('[data-act]');if(!el)return;
     var act=el.getAttribute('data-act');

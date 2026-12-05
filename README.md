@@ -19,7 +19,7 @@
 - [概览](#概览)
 - [相关项目](#相关项目)
 - [版本对比](#版本对比)
-- [版本更新说明（V1.3 → V1.7.0）](#版本更新说明v13--v170)
+- [版本更新说明（V1.3 → V1.8.0）](#版本更新说明v13--v180)
 - [版本命名说明](#版本命名说明)
 - [功能特性](#功能特性)
 - [界面概览](#界面概览)
@@ -40,8 +40,8 @@
 
 | 项目 | 说明 |
 |------|------|
-| 版本 | **V1.7.0**（对外版本号；内部 meta 2.0） |
-| 主文件 | `综合教资备考工作台.html`（单文件，3.44 MB） |
+| 版本 | **V1.8.0**（对外版本号；内部 meta 2.0） |
+| 主文件 | `综合教资备考工作台.html`（单文件，3.47 MB） |
 | 内置题量 | 4,780 道（覆盖科一/科二全章节 + 科三 17 个学科） |
 | 运行环境 | 任意现代浏览器（Chrome / Edge 推荐）；支持「添加到主屏幕」变 PWA |
 | 网络依赖 | 核心功能全部离线可用，仅 AI 讲评、AI 出题与 WebDAV 同步需联网 |
@@ -56,33 +56,38 @@
 
 ### 版本对比
 
-| 项目 | V1.3 | V1.4.1 | V1.5.1 | V1.5.2 | V1.6.0 | V1.7.0（本版本） |
-|------|------|--------|--------|--------|--------|------------------|
+| 项目 | V1.4.1 | V1.5.1 | V1.5.2 | V1.6.0 | V1.7.0 | V1.8.0（本版本） |
+|------|--------|--------|--------|--------|--------|------------------|
 | 主文件 | `综合教资备考工作台.html` | 同左 | 同左 | 同左 | 同左 | 同左 |
-| 大小 | 2.49 MB | 3.35 MB | 3.37 MB | 3.39 MB | 3.41 MB | 3.44 MB |
-| MD5 | `5411997ffe283375a3780381d8c688da` | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` | `1e50bdc57d205e1f4035b62ca3c445a3` | `07cf5e433cebb71ffbb20e377c79ac66` | `869130855a42f0022fa6fd8fd3e85cbd` | `0041eb470cfb53e3242d6a49fc4f3446` |
-| 主要变化 | 今日可视化仪表盘 / 弱项专项 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 | 备考诊断 / 7 天路径 / 主观题采分点 / 五档条形配色修正 | 错题三跳 / 原题做对不算会 / 变式题复测 | 掌握证据链 / 考前风险清单 / 可打印掌握报告 | 数据主权 / 指纹核对 / 合并裁决 / 校订包 |
+| 大小 | 3.35 MB | 3.37 MB | 3.39 MB | 3.41 MB | 3.44 MB | 3.47 MB |
+| MD5 | `fc7cbf45b9c0a7130cb2a17c3eaf18a0` | `1e50bdc57d205e1f4035b62ca3c445a3` | `07cf5e433cebb71ffbb20e377c79ac66` | `869130855a42f0022fa6fd8fd3e85cbd` | `0041eb470cfb53e3242d6a49fc4f3446` | `c479a87d781fef8bf1d4ca68716f5714` |
+| 主要变化 | 练习结算重构 / 遗忘曲线复习闭环 / 沉浸式练习 | 备考诊断 / 7 天路径 / 主观题采分点 / 五档条形配色修正 | 错题三跳 / 原题做对不算会 / 变式题复测 | 掌握证据链 / 考前风险清单 / 可打印掌握报告 | 数据主权 / 指纹核对 / 合并裁决 / 校订包 | 默写提取训练 / 认填默三关 / 漏点清单 |
 
-本版本把「数据归你」从一句口号变成可验证的动作：**导出的备份自带指纹，导入后自动比对，对上了才叫同一份数据。** 导入不再只有整份覆盖一条路——按题目 id 与最后修改时间合并，判不出新旧的逐条摊开让你选，默认保留本机。校订包把「题目订正」单独成文件，别人导入后判题就按订正答案算。顺带修了一个静默丢数据的根因：答对的题只改复习档位、没进错题本，存档时被当成「没动过」剔掉，刷新后到期清单当天空掉。零联网、零注册、数据仍留在本地。
+本版本换了靶子。**卷面七成的分值在主观题上，而此前四轮一直在优化剩下三成的客观题。** 默写把主观题与知识卡的答案拆成「几条要点」，用三关逼你真把要点提出来：认（遮住回想）→ 填（挖空补词）→ 默（空白纸默写）。一条连续两次过关才升级；默不出的要点连续漏两次进「漏点清单」，考前只刷这张单子。零联网、零注册、数据仍留在本地。
 
 ---
 
-### 版本更新说明（V1.3 → V1.7.0）
+### 版本更新说明（V1.3 → V1.8.0）
 
-本版只做一件事：**把「数据归你」做实。** 此前导出只给一个 JSON，对不对全靠肉眼；导入只有整份覆盖一条路，本机独有数据会静默消失。
+本版把重心从"记账"挪到"提分"。此前四轮（诊断路径 / 错题三跳 / 采分点 / 证据链）几乎全部落在客观题上，而教资卷面的七成分值在主观题；主观题那一边只有「给参考答案 + 自己点对错」。
 
-- **备份带指纹**：导出时对四样东西各算一枚 16 位指纹——题库关键字段（答案 / 错题标记 / 错因 / 章节 / 复习档位）、作答记录、复习日期、校订。导入时重算一遍并逐项对照，四项全一致才显示「一致」。指纹用纯 JS 双路 FNV-1a，不依赖 WebCrypto，`file://` 打开也能算。
-- **导入前先摊开**：点「导入 / 合并」先出一个摘要弹层——文件里多少题 / 多少条作答 / 多少条校订，本机各是多少，四项指纹对得上还是不同，然后才让你选。覆盖前还有一道二次确认，明确写出「本机独有的作答与错题不会保留」。
-- **合并要露账**：合并按题目 id 与最后修改时间取较新的一方；两边都有但判不出新旧的（同一天两台设备都动过，或题库版本不同）一律进「待裁决」清单，逐条列出「差在哪」——是错题标记、三跳进度，还是作答次数 / 对题数 / 独立做对。默认保留本机，点哪边用哪边，不静默覆盖。
-- **校订包**：把「题目订正」单独导出成几 KB 的小文件（`gen: artwb-fix`），别人导入后可选「只登记修正」或「写回题库并登记」——写回会直接改题目答案与解析并打上 `_fixed` 标记，判题立刻按订正答案算，纠错从只能看变成能改。
-- **修复一个静默丢数据的根因**：此前答对的题只改复习档位与下次日期、没进错题本，存档时被当成「没动过的内置题」剔掉；刷新后 `dueCards()` 再也找不到它，当天到期复习清单会空掉。现在这类题一律落盘。
-- **边界写死**：AI Key、WebDAV 口令、同步配置永不进任何导出文件；试卷 / 收件箱 / 课本 / 课标 / AI 对话以本机为准，只补文件独有项，不整表覆盖。
+- **默写（提取训练）**：主观题答案与知识卡内容本身就是几条要点并列（前者分号分句，后者顿号列举）。这套内核把它们拆成可训练的最小单元，分三关递进——**认**（遮住要点，先在脑中回想，再逐条标「想起了 / 没想起」）→ **填**（要点挖空，补回关键词）→ **默**（只给题目，空白纸上默写全部要点，按字面覆盖判定）。一条要**连续两次过关**才升级。
+- **逐点记账与漏点清单**：每个要点单独记命中与漏掉次数；同一要点连续漏两次才进「漏点清单」。考前只刷这张单子，不用再从第一章重新开始。
+- **只补漏的那几条**：核对完直接把缺口标出来，不用整段重写——重写全文是最容易放弃的一步。
+- **知识卡共用同一套内核**：科一科二的背诵量同样按要点练，只是数据源从主观题答案换成知识卡片内容。
+- **为什么不先做「更准的自动评分」**：评分发生在「已经写出来之后」，解决不了「写不出来」。而看范文只练到「认得」，练不到「想得起来」——考场上要的是后者。
+
+---
+
+### 同名功能在历史版本的交付
+
+- **数据主权（V1.7.0）**：导出备份带四枚指纹（题库关键字段 / 作答记录 / 复习日期 / 校订），导入时重算对照；导入分「按文件覆盖」与「合并」两路，合并按题目 id 与最后修改时间取较新，判不出新旧的逐条摊开裁决，绝不静默覆盖；校订包可只登记或写回题库。详见下方版本历史。
 
 ---
 
 ### 版本命名说明
 
-**网页端沿用「V1.x」对外版本号（当前 V1.7.0，内部 meta 2.0）。**
+**网页端沿用「V1.x」对外版本号（当前 V1.8.0，内部 meta 2.0）。**
 
 - 网页端与安卓端版本号互不对齐属正常（安卓端内部版本号为 V2.x），二者仅数据互通，不共用版本线。
 - 历史文档中出现的「meta 1.0 / meta 2.0」为内部标记，对外以 V1.x 为主称呼。
@@ -157,7 +162,7 @@
 
 #### 下载
 
-- **单文件**：从 [Releases 页面](https://github.com/BadCodeZ/Jiaozi-Practice-Platform/releases) 下载 `综合教资备考工作台.html` 一个文件即可（约 3.44 MB）。
+- **单文件**：从 [Releases 页面](https://github.com/BadCodeZ/Jiaozi-Practice-Platform/releases) 下载 `综合教资备考工作台.html` 一个文件即可（约 3.47 MB）。
 - **在线使用**：直接访问 https://badcodez.github.io/Jiaozi-Practice-Platform/ （GitHub Pages 托管，无需下载）。
 
 #### 三种运行方式
@@ -196,7 +201,7 @@ python -m http.server 8080
 仓库内置 `gate.js` 二十八项门禁（语法 / 渲染 / 关键函数 / 数据一致性 / 各版本行为回归等）。修改源码后建议本地跑一遍：
 
 ```bash
-node gate.js   # 期望输出 29/29 全绿
+node gate.js   # 期望输出 30/30 全绿
 ```
 
 > 说明：题库与知识库内置在 html 内联数据中，不随 WebDAV 同步包导出；AI Key 存于独立键 `ai_key`，不进备份、不同步。
@@ -247,7 +252,7 @@ node gate.js   # 期望输出 29/29 全绿
 | 语言 | HTML5 / CSS3 / 原生 JavaScript（ES2020） |
 | 架构 | 单文件 SPA · 视图状态机 |
 | 数据持久化 | localStorage（`artwb_v2_data`）+ IndexedDB（原文） |
-| 离线 | PWA Service Worker（`artwb-v28`） |
+| 离线 | PWA Service Worker（`artwb-v29`） |
 | 同步 | WebDAV + AES-GCM（`SYNCPKG1`） |
 | AI | Fetch → DeepSeek / OpenAI / Moonshot |
 | 文档解析 | pdf.js / mammoth（按需加载） |
@@ -260,10 +265,10 @@ node gate.js   # 期望输出 29/29 全绿
 | 项目 | 值 |
 |------|------|
 | 主文件 | `综合教资备考工作台.html` |
-| 大小 | 3.44 MB（3441358 字节） |
-| MD5 | `0041eb470cfb53e3242d6a49fc4f3446` |
-| 对外版本 | V1.7.0（内部 meta 2.0） |
-| SW 版本 | `artwb-v28` |
+| 大小 | 3.47 MB（3472042 字节） |
+| MD5 | `c479a87d781fef8bf1d4ca68716f5714` |
+| 对外版本 | V1.8.0（内部 meta 2.0） |
+| SW 版本 | `artwb-v29` |
 | 内置题量 | 4,780 道 |
 | 科三学科 | 17 个 |
 | 数据键名 | `artwb_v2_data`（localStorage） |
@@ -306,6 +311,17 @@ node gate.js   # 期望输出 29/29 全绿
 ---
 
 ### 版本历史
+
+#### V1.8.0 — 默写（要点提取训练）
+
+- 一块内核两个数据源：主观题答案（597 道，分号分句，占卷面 72% 分值）+ 知识卡内容（顿号列举），合计 613 条 / 2433 个要点
+- 三关递进：认 → 填 → 默；一条连续两次过关才升级；默写漏点不降关（退回去等于放水，缺口还在）
+- 挖空取尾部实词（「组织者」「面向全体」），保留前缀线索；纯实词列举项留首字，不至于整条露出答案
+- 逐点记账：命中清零、连续漏两次进「漏点清单」，考前只刷缺口；漏点扫描走用户记录而非题库池，题库重导入不会失联
+- 选题：漏点 > 到期 > 未到默写关 > 未接触，按章节权重叠加确定性抖动；按科目均衡，不让科三 511 道主观题挤掉科一科二
+- 入口：底栏「题库」让位「默写」（题库仍在顶栏胶囊与更多抽屉），首页倒计时下加一条每日入口
+- 边界：空提交不记账（防手滑把一串要点记成漏点）；单字要点不挖空
+- 门禁扩至 30 项
 
 #### V1.7.0 — 数据主权（导出的东西能验、能合、能改）
 
@@ -383,7 +399,7 @@ node gate.js   # 期望输出 29/29 全绿
 
 1. 提交 Issue 前搜索是否已有类似问题
 2. 描述清晰，包含复现步骤（如适用）
-3. 代码提交前通过 `node gate.js` 质量门禁（29/29 全绿）
+3. 代码提交前通过 `node gate.js` 质量门禁（30/30 全绿）
 
 ---
 
@@ -415,9 +431,9 @@ limitations under the License.
 
 | Item | Value |
 |------|-------|
-| Release | V1.7.0 (meta 2.0) |
-| Main File | `综合教资备考工作台.html` (3.44 MB) |
-| File Integrity | MD5: `0041eb470cfb53e3242d6a49fc4f3446` |
+| Release | V1.8.0 (meta 2.0) |
+| Main File | `综合教资备考工作台.html` (3.47 MB) |
+| File Integrity | MD5: `c479a87d781fef8bf1d4ca68716f5714` |
 | Built-in Questions | 4,780 (covering Subject 1/2 all chapters + Subject 3 across 17 subjects) |
 | Platform | Any modern browser (Chrome/Edge recommended); installable as PWA |
 | Network | Core features are fully offline; only AI commentary, AI generation and WebDAV sync require internet |
@@ -440,6 +456,7 @@ limitations under the License.
 - **Answer-card review**: Post-practice summary shows each answer, correct key, explanation and time spent; wrong in red, right in green
 - **Keyboard flow**: `1–4` / `A–D` to answer, `Space` / `Enter` for next; "active recall" mode hides options until revealed
 - **Smart error tracking**: Auto-categorize mistakes with 5 error types, weighted review sessions
+- **Recall training (V1.8.0)**: Subjective answers and knowledge cards are already lists of key points (semicolon-separated for questions, enumeration-separated for cards). This release turns them into trainable units through three gates — **recall** (hide the points, think first, then mark each one remembered / forgotten), **fill** (cloze the key word), and **write** (blank sheet, write every point from memory, scored by character coverage). A unit must pass twice in a row to advance, and a write-stage miss never downgrades the gate: stepping back to an easier mode would let the gap survive. Points missed twice in a row land in a leak list that becomes the only thing to practise before the exam. Rationale: scoring only happens *after* something has been written and cannot fix "I can't even start", while reading a model answer only trains recognition, never retrieval — and the exam tests retrieval.
 - **Data sovereignty (V1.7.0)**: Exports carry a content fingerprint (question key fields / answer records / review dates / corrections) that is recomputed on import and shown side by side, so "same data" is verifiable instead of assumed. Import now offers merge as well as replace: newer wins by id + last-modified time, and anything that cannot be ordered (both devices touched it the same day) lands in a review list with the differing field spelled out — local is kept by default, never silently overwritten. A separate revision pack lets someone else import your corrected answers, optionally writing them back into the question bank so grading follows the fix.
 - **Evidence chain (V1.6.0)**: Every attempt is booked by independence — independent correct / correct after a hint / never independent. Only unaided first-try hits count as hard evidence; redoing the original wrong question and self-rated subjective answers do not. Click any tier to see the backing questions and their last 8 attempts, plus a top-10 pre-exam risk list and a printable mastery report.
 - **Knowledge cards**: Chapter-based review cards with bookmarking and spaced-repetition reminders
@@ -468,23 +485,36 @@ cd Jiaozi-Practice-Platform
 python -m http.server 8080
 ```
 
-Quality gate (after edits): `node gate.js` (expect 29/29 green).
+Quality gate (after edits): `node gate.js` (expect 30/30 green).
 
 ### Technical Spec
 
 | Item | Value |
 |------|-------|
 | Main file | `综合教资备考工作台.html` |
-| Size | 3.44 MB (3441358 bytes) |
-| MD5 | `0041eb470cfb53e3242d6a49fc4f3446` |
-| Release | V1.7.0 (meta 2.0) |
-| SW | `artwb-v28` |
+| Size | 3.47 MB (3472042 bytes) |
+| MD5 | `c479a87d781fef8bf1d4ca68716f5714` |
+| Release | V1.8.0 (meta 2.0) |
+| SW | `artwb-v29` |
 | Built-in questions | 4,780 |
 | Subject 3 tracks | 17 |
 | Data store | localStorage (`artwb_v2_data`) + IndexedDB |
 | Sync format | `SYNCPKG1` (AES-GCM) |
 
 ### Version History
+
+#### V1.8.0 — Recall training (pull the points out of your head)
+
+- One engine, two sources: 597 subjective answers (semicolon-separated points, 72% of the exam's marks) plus knowledge-card contents (enumeration-separated) — 613 items / 2,433 points in total
+- Three gates: recall → fill → write; a unit needs two consecutive passes to advance
+- A write-stage miss never downgrades the gate — falling back would let the gap survive
+- Cloze targets the trailing content word and keeps the head as a cue; pure enumeration items keep their first character
+- Per-point ledger: a hit clears the miss streak, two consecutive misses enter the leak list — the only thing to revise before the exam
+- Leak scan walks the user record rather than the question pool, so re-importing a bank never loses it
+- Selection: leak > due > not-yet-writing > untouched, weighted by chapter importance with a deterministic jitter, balanced across subjects so 511 科三 items cannot crowd out the other two
+- Entry: the bottom bar trades 题库 for 默写 (the bank stays in the top capsule and the more drawer), plus a daily strip on the home screen
+- Empty submits are not booked (a stray tap would otherwise log a chain of fake leaks)
+- Quality gate extended to 30 suites
 
 #### V1.7.0 — Data sovereignty (verify, merge, correct)
 
