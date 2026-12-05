@@ -1,4 +1,4 @@
-<!-- 综合教资备考工作台 · 正式版 V1.6.0  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
+<!-- 综合教资备考工作台 · 正式版 V1.7.0  |  作者 / Author：BadCodeZ  |  单文件离线应用，数据存于本机浏览器 localStorage，不上传服务器 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -1382,6 +1382,44 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
   .risk-m{white-space:normal;}
   .risk-score{font-size:calc(13px*var(--fs));}
 }
+/* P4 数据主权（V1.7.0）：三列小账 + 指纹对照 + 冲突双边选择 */
+.dm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px;}
+.dm-kv{display:flex;flex-direction:column;gap:2px;padding:9px 11px;
+  border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);min-width:0;}
+.dm-kv span{font-size:calc(11.5px*var(--fs));color:var(--text3);}
+.dm-kv b{font-size:calc(14px*var(--fs));font-weight:700;color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dm-fp{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;margin:8px 0 10px;}
+.dm-fp-row{display:grid;grid-template-columns:68px 48px 1fr;gap:8px;align-items:center;
+  padding:7px 11px;font-size:calc(12px*var(--fs));border-top:1px solid var(--border);}
+.dm-fp-row:first-child{border-top:0;}
+.dm-fp-row .k{color:var(--text2);}
+.dm-fp-row .v{font-weight:700;}
+.dm-fp-row .v.on{color:var(--state-ok);}
+.dm-fp-row .v.off{color:var(--state-warn);}
+.dm-fp-row .h{color:var(--text3);font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:calc(11px*var(--fs));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dm-cf{border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px;
+  margin-bottom:8px;background:var(--surface);}
+.dm-cf-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;}
+.dm-cf-h .t{font-size:calc(13px*var(--fs));font-weight:600;color:var(--text);min-width:0;}
+.dm-cf-h .s{font-size:calc(11.5px*var(--fs));color:var(--text3);}
+.dm-cf-diff{font-size:calc(11.5px*var(--fs));color:var(--state-warn);font-weight:600;
+  margin:-2px 0 7px;line-height:1.5;}
+.dm-cf-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.dm-side{display:flex;flex-direction:column;gap:3px;text-align:left;padding:8px 10px;
+  border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-2);
+  cursor:pointer;font:inherit;color:var(--text);}
+.dm-side b{font-size:calc(11.5px*var(--fs));color:var(--text3);font-weight:600;}
+.dm-side span{font-size:calc(12px*var(--fs));color:var(--text2);line-height:1.45;}
+.dm-side.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent);}
+.dm-side.on b{color:var(--accent);}
+.dm-side.on span{color:var(--text);}
+@media (max-width:560px){
+  .dm-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .dm-cf-b{grid-template-columns:1fr;}
+  .dm-fp-row{grid-template-columns:60px 44px 1fr;gap:6px;}
+}
 </style>
 </head>
 <body class="side-mini">
@@ -1392,7 +1430,7 @@ kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
       <div class="txt"><div class="t1">综合教资</div><div class="t2">备考工作台</div></div>
     </div>
     <div id="navBody"></div>
-    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.6.0<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
+    <div class="nav-foot">综合教资备考工作台 · 正式版 V1.7.0<br>离线单文件 · 数据存于本机浏览器<br>作者 BadCodeZ</div>
   </aside>
   <div class="scrim" id="scrim" data-act="closeSidebar"></div>
   <main>
@@ -2038,7 +2076,7 @@ function defaultState(){
     meta:{version:'2.0',seeded:false,builtinBankV3:false,knowHash:null,targetDay:null,subj3:'美术',subj3Stage:'初中',proofTab:null,
       milestones:[],font:{size:'md',family:'system'},theme:'system',accent:'jade',
       createdAt:todayStr(),updatedAt:todayStr(),history:[],days:{},log:[
-        {date:todayStr(),text:'综合教资备考工作台 正式版V1.6.0 初始化',need:false}
+        {date:todayStr(),text:'综合教资备考工作台 正式版V1.7.0 初始化',need:false}
       ]}
   };
 }
@@ -2089,6 +2127,11 @@ function leanExam(){
     if(e.wrongBook!==o.wrongBook) return true;           // 错题标记变更：保留（否则错题本静默丢失）
     if((e.wrongReason||'')!==(o.wrongReason||'')) return true; // 错因文字变更：保留
     if(JSON.stringify(e.cause||[]) !== JSON.stringify(o.cause||[])) return true; // 改过错因：保留
+    /* 🔴 复习调度必须落盘（V1.7.0 修）：此前只比对 wrongBook/cause，答对的题
+       fam/next 变了但 wrongBook 本来就不是 true ⇒ 被剔出存档，刷新后 dueCards()
+       再也找不到它，到期复习清单当天空掉。这是「数据主权」的前置：存下来都存不住，
+       导出指纹就无从谈起。只保留真正做过调度的题，体积有上限。 */
+    if((e.fam||0)!==(o.fam||0) || (e.next||'')!==(o.next||'')) return true;
     /* 三跳进度未完成：必须落盘。否则「今天走两跳、明天重开」会从头归因，
        跨会话断点续走才是三跳的设计前提。走完（done）的题已因 wrongBook 变化被上面拦下。 */
     if(e.trip&&e.trip.st&&e.trip.st!=='done') return true;
@@ -6475,13 +6518,22 @@ VIEW.settings=function(){
     '<div class="dflex wrap" style="gap:6px">'+
     ['初中','高中'].map(function(s){return '<button class="chip'+(subj3Stage()===s?' on':'')+'" data-act="subj3stage" data-p1="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+
     '</div></div>'+
-    '<div class="card"><div class="card-h"><span class="icon" data-i="download"></span><h2>数据与备份</h2></div>'+
-    '<div class="muted small" style="margin-bottom:12px">数据存于本机浏览器（单域名约 5MB）。换设备请导出再导入。</div>'+
-    '<div class="dflex wrap" style="gap:10px">'+
-      '<button class="btn" data-act="exportData"><span class="icon" data-i="download"></span>导出备份</button>'+
-      '<button class="btn" data-act="importData"><span class="icon" data-i="upload"></span>导入恢复</button>'+
+    '<div class="card" id="dmCard"><div class="card-h"><span class="icon" data-i="proof"></span><h2>数据主权</h2>'+
+    '<div class="spacer"></div>'+(dmLastFp()?'<span class="pill acc" title="'+esc((dmLastFp().atText||''))+' 导出的备份">作答指纹 '+esc(String(dmLastFp().qstat).slice(0,8))+'</span>':'<span class="pill">尚未导出</span>')+'</div>'+
+    '<div class="muted small" style="margin-bottom:10px">数据只在本机浏览器（单域名约 5MB），没有账号也没有服务器。导出与导入都看指纹：对上了，说明两份数据一模一样。</div>'+
+    '<div class="dm-grid">'+dmKv('题库',S.exam.length+' 题')+dmKv('作答记录',(S.qstat?Object.keys(S.qstat).length:0)+' 条')+dmKv('校订',(S.corrections?Object.keys(S.corrections).length:0)+' 条')+'</div>'+
+    '<div class="dflex wrap" style="gap:10px;margin-top:12px">'+
+      '<button class="btn primary" data-act="exportData"><span class="icon" data-i="download"></span>导出备份</button>'+
+      '<button class="btn" data-act="importData"><span class="icon" data-i="upload"></span>导入 / 合并</button>'+
+      '<button class="btn" data-act="exportFix"><span class="icon" data-i="proof"></span>导出校订包</button>'+
+      '<button class="btn" data-act="fixImport"><span class="icon" data-i="upload"></span>导入校订包</button>'+
+      '<button class="btn ghost" data-act="evPrint"><span class="icon" data-i="download"></span>打印掌握报告</button>'+
       '<button class="btn seal" data-act="clearAll"><span class="icon" data-i="trash"></span>清空重置</button>'+
-    '</div><input type="file" id="importFile" accept="application/json" style="display:none" data-act="importFile"></div>'+
+    '</div>'+
+    '<input type="file" id="importFile" accept="application/json" style="display:none" data-act="importFile">'+
+    '<input type="file" id="fixFile" accept="application/json" style="display:none" data-act="fixFile">'+
+    '<div class="muted small" style="margin-top:10px">校订包＝只含「题目订正」的小文件（几 KB），发给别人导入，对方判题就按订正答案算。<b>AI Key 与同步口令永不进任何导出文件。</b></div>'+
+    '</div>'+
     '<div class="card"><div class="card-h"><span class="icon" data-i="cloud"></span><h2>数据同步（多端 · WebDAV）</h2>'+(SYNC.enabled?'<span class="pill acc">已开启</span>':'<span class="pill">默认关闭</span>')+'</div>'+
     '<div class="muted small" style="margin-bottom:10px">通过 <b>WebDAV</b> 在多设备间同步：把 App 数据（题目/错题/知识）以文件存到你的 WebDAV 网盘，任意设备打开同一「空间名＋口令」即自动合并。典型实践：<b>OpenList 挂载阿里云盘</b> 后提供 WebDAV（默认如 http://服务器:5244/dav），App 与 WebDAV 同源或已开 CORS 即可。同步默认<b>明文</b>（依赖 WebDAV 账号密码保护）；如需零知识可开启“同步加密”（AES-GCM），但<b>每个设备都须用 https/localhost 打开</b>才能解密。<span class="pill acc" style="margin-top:6px;display:inline-block">开启后本机改动自动推送，同空间设备每 15 秒自动拉取合并。</span></div>'+
     '<label class="fld"><span class="lab">开启同步</span><span class="switch"><input type="checkbox" data-act="syncToggle" '+(SYNC.enabled?'checked':'')+'><span class="slider"></span></span></label>'+
@@ -6593,22 +6645,15 @@ function alertModal(title,body,okText){
 }
 function showChangelog(){
   var items=[
-    '掌握证据链：统计页新增「独立做对 / 提示后做对 / 从未独立做对」三档。只认一种硬证据——没提示、没看答案、不是蒙的，自己第一次就做对；错题复习里重做原题、主观题自评都归到第二档。点任一数字能看到每道题的每一次作答记录，另附考前风险 Top 10 与可打印的掌握报告',
-    '错题三跳：错题本里「再做一遍就消失」这套做法改了——原题刚做过、认得题面就能选对，那不算会。现在每道错题要走完三跳：标错因 → 看同章知识卡 → 换一道同章的题当场做对，才移出错题本并按间隔排下次；换题做错就退回补知识、明天再来。错题本列表每题标「三跳 x/3」，错题复习结算页单独列出「答对了，但还没算过」的题，点一下就接着走完',
-    '本轮修正：五档条形配色重做——「未接触」原来和空轨道几乎同色，18 个考点填满整条却看着像空的；首页「今日建议」题量与本周路径改成同一份配额，不再 20 / 21 并排；统计页只列 8 个考点时写明还有几个没列出',
-    '备考诊断：统计页第一屏不再是四个数字，而是把每个考点按「未接触 / 听过 / 会做 / 稳固 / 精通」五档摊开。掌握度看三项证据：练过多少、错多少、复习推到第几档。单看正确率会被「蒙对」骗过去，这套口径不会',
-    '本周路径：首页多一条 7 天计划，按考纲权重和缺口排好每天 2–3 章，点一下按当天配额组题；练过的章不再重复占位，某天排满就留作缓冲。不再需要自己决定今天刷什么',
-    '主观题采分点：对答案时每条参考要点都标出分值，命中得分、没写记 0，底部直接给「采分点得分 X / Y」。满分按题型推断（简答 10、材料分析 14/18、教学设计 40、作文 50），不对可一键改；丢分点按章节累计，统计页列出最常丢的那几条',
-    '练习与结算：限时模考倒计时自动交卷、题号导航与断点续练；策略 × 范围 × 题量三层设置、薄弱加权抽样、科目穿插；主观题分点 / 速记 / 成文三模态；结算页回显本次配置，一键「再来一组 / 专攻错题 / 三维专项组卷」，核心操作前置到成绩卡',
-    '作答手感：选错可撤回重答、答对可声明蒙对并改排到明天、← → 切题 / U 撤回 / G 标蒙对 / M 标待定；交卷前摊开未答与待定数量，超时也一并归档',
-    '错题本：按遗忘曲线生成复习队列，逾期 / 今天 / 未排期分档、按紧迫度排序、一键开练；页面标签与筛选项分层，科目与错因收进可折叠筛选，复习与导出都跟随当前筛选',
-    '知识库与首页：到期卡片一键翻卡自评，间隔按 3 / 7 / 15 / 30 天推进，未排期可铺到未来 7 天；首页待办把题目与知识卡合在一起报数，两类入口各自独立',
-    '联动复习：答错会拉来同章节知识卡（已到期的不动、每天最多 6 张）；AI 自测联动复习排期，全对才推进间隔、有错明天再来，同一天重复不刷分',
-    '沉浸式练习：开始答题后顶栏、侧栏、底部导航与搜索全部锁定，误点只提示不跳页；唯一出口是练习页右上角「退出」，可选保存或放弃，交卷后自动解锁',
-    '界面与提示：系统提示改底部非阻塞 toast，补齐四档语义状态色，导航收敛为顶栏胶囊 + 更多抽屉，首页先给动作再给数据'
+    '数据主权：设置页新增「数据主权」卡——导出备份自带指纹，换设备导入后会自动比对，两项哈希对上就说明数据一模一样；不再只靠肉眼确认',
+    '合并要露账：导入不再只有「整份覆盖」一条路。改成合并时，两边按题目 id 与最后修改时间取较新；判不出新旧的（同一天两台设备都动过）逐条摊开，默认保留本机，点哪边用哪边，绝不静默覆盖',
+    '校订包：把「题目订正」单独导出成几 KB 的小文件，发给别人导入，对方判题立刻按订正答案算——纠错从只能看变成能改，题库从此可校订',
+    '复习调度不再丢：此前答对的题只改了复习档位与下次日期、没进错题本，存档时被当成「没动过的内置题」剔掉，刷新后到期清单当天空掉。现在这类题一律落盘',
+    '掌握证据链：统计页按「独立做对 / 提示后做对 / 从未独立做对」三档记账，点数字能看每道题的每次作答轨迹，另附考前风险 Top 10 与可打印报告',
+    '错题三跳：原题刚做过、认得题面就能选对不算会。要走完标错因 → 看同章知识卡 → 换一道同章的题做对，才移出错题本'
   ];
-  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.6.0</h3>'+
-    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.6.0 的主要变化：</p>'+
+  var html='<h3><span class="icon" data-i="check"></span>更新成功，已升级到 V1.7.0</h3>'+
+    '<p class="muted small" style="margin:0 0 14px">本次更新已应用到本地，以下是 V1.7.0 的主要变化：</p>'+
     '<ul class="cl-list">'+items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
     '<div class="cl-repo"><div class="lbl">开源仓库</div>'+
       '<a href="https://github.com/BadCodeZ/jiaozi-android" target="_blank" rel="noopener">手机端 · 查看源码</a>'+
@@ -6835,6 +6880,17 @@ function handleClick(e){
     case 'exportData': exportData();return;
     case 'importData': $('#importFile').click();return;
     case 'importFile': handleImportFile(el);return;
+    /* —— 数据主权（V1.7.0）：覆盖要二次确认，合并要逐条裁决 —— */
+    case 'exportFix': exportFixPack();return;
+    case 'fixImport': { var _ff=document.getElementById('fixFile'); if(_ff)_ff.click(); return; }
+    case 'fixFile': handleFixImportFile(el);return;
+    case 'dmReplaceAsk': dmReplaceAsk();return;
+    case 'dmDoReplace': dmApplyReplace();return;
+    case 'dmBackConfirm': dmConfirm();return;
+    case 'dmMergePreview': dmMergePreview();return;
+    case 'dmDoMerge': dmApplyMerged();return;
+    case 'dmPick': dmPick(p1,p2);return;
+    case 'dmFixDo': DM.writeBack=(p1==='write'); dmApplyFix();return;
     case 'clearAll': {
       openModal('<h3><span class="icon" data-i="trash"></span>清空所有本地数据？</h3>'+
         '<div class="muted" style="line-height:1.65">此操作不可恢复。学习记录、错题本、试卷、知识库与设置都会被清除。<br>若已有备份，清空后可到「设置 → 导入备份」恢复。</div>'+
@@ -6853,7 +6909,7 @@ function handleClick(e){
     }
     case 'openMore': openMoreSheet();return;
     case 'closeMore': closeMoreSheet();return;
-    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v160','1');}catch(e){} closeModal(); return; }
+    case 'clDismiss': { try{localStorage.setItem('artwb_changelog_v170','1');}catch(e){} closeModal(); return; }
     case 'clKnow': closeModal(); return;
     case 'psJump': psGoto(+p1);return;
     /* 主观题三模态（V1.4.2）：切换作答方式 / 增删采分点 */
@@ -7384,17 +7440,465 @@ function clearAll(){
   _keep.forEach(function(e){S.exam.push(e);});
   save();go('today');
 }
+/* ============================ P4 · 数据主权（V1.7.0） ============================
+   三个出口，一条底线：数据是用户的，不许静默改动。
+
+   ① 备份带指纹：导出时算一份「数据身份证」（题库 / 作答记录 / 复习日期 / 校订），
+      导入后重算一遍比对。对不对不用信我说的——看两个哈希是否相等。
+   ② 合并要露账：按 id 与最后修改时间取较新；判不出新旧的（同一天两台设备都动过、
+      或两边题库版本不同）一律进「待裁决」清单，默认保留本机，绝不静默覆盖。
+   ③ 校订包：S.corrections 单独成小文件，别人导入即可拿到同一批修正，
+      并可一键写回题库（判题立刻生效，纠错从「展示」变成「能改」）。
+
+   🔴 合并只在副本上做，用户点确认才落库（dmApplyMerge）。中途关弹层＝什么都没发生。
+   🔴 dmCanon / dmHash / dmFingerprint / dmMergePlan / dmApplyMerge 均为纯函数
+      （不读 DOM、不改 S），门禁可直接调用复算。 */
+var APP_VER='V1.7.0';
+var DM={doc:null,fileName:'',plan:null,fix:null,choice:{},writeBack:true};
+
+/* ① 确定性序列化：对象键排序。跨设备算同一份指纹，不能受键顺序影响。 */
+function dmCanon(v){
+  if(v===null||v===undefined)return 'null';
+  var t=typeof v;
+  if(t!=='object')return JSON.stringify(v);
+  /* 🔴 用 Array.isArray 而不是 instanceof：跨 realm（iframe / jsdom / WebView 注入脚本）
+     的数组 instanceof 会失败，数组被当成普通对象序列化成 {"0":..,"1":..}，
+     同一份数据算出两个指纹——数据主权最不能出的错。 */
+  if(Array.isArray(v)){var a=[];for(var i=0;i<v.length;i++)a.push(dmCanon(v[i]));return '['+a.join(',')+']';}
+  var ks=Object.keys(v).sort(),o=[];
+  for(var j=0;j<ks.length;j++){var k=ks[j];if(v[k]===undefined)continue;o.push(JSON.stringify(k)+':'+dmCanon(v[k]));}
+  return '{'+o.join(',')+'}';
+}
+/* ② 双路 FNV-1a → 16 位十六进制。不依赖 WebCrypto，file:// 与 http 都能算。 */
+function dmHash(s){
+  s=String(s==null?'':s);
+  var a=0x811c9dc5,b=0x9e3779b9;
+  for(var i=0;i<s.length;i++){
+    var c=s.charCodeAt(i);
+    a=(a^c)>>>0;a=Math.imul(a,16777619)>>>0;
+    b=(b+c)>>>0;b=((b<<7)|(b>>>25))>>>0;b=Math.imul(b,2654435761)>>>0;b=(b^a)>>>0;
+  }
+  return ('00000000'+a.toString(16)).slice(-8)+('00000000'+b.toString(16)).slice(-8);
+}
+/* ③ 指纹只覆盖「丢了会真疼」的四样；exam 行取判题与调度相关字段，不哈希解析全文。 */
+function dmFpRows(st){
+  return (st.exam||[]).map(function(e){
+    return [String(e.id||''),e.answer||'',e.wrongBook?1:0,(e.cause||[]).join('|'),
+      e.chapter||'',e.section||'',e.next||'',e.fam==null?0:e.fam];
+  }).sort(function(x,y){return x[0]<y[0]?-1:(x[0]>y[0]?1:0);});
+}
+function dmFingerprint(st){
+  st=st||S;
+  var rows=dmFpRows(st);
+  return {
+    exam:dmHash(dmCanon(rows)),
+    qstat:dmHash(dmCanon(st.qstat||{})),
+    next:dmHash(dmCanon(rows.map(function(r){return [r[0],r[6],r[7]];}))),
+    corr:dmHash(dmCanon(st.corrections||{})),
+    counts:{exam:rows.length,qstat:Object.keys(st.qstat||{}).length,corr:Object.keys(st.corrections||{}).length}
+  };
+}
+function dmFpEqual(a,b){
+  if(!a||!b)return false;
+  return a.exam===b.exam&&a.qstat===b.qstat&&a.next===b.next&&a.corr===b.corr;
+}
+/* ④ 下载统一出口：挂 DOM 再点，异步回调里也不会被浏览器拦掉。 */
+function dmDownload(text,fn,mime){
+  var blob=new Blob([text],{type:mime||'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;
+  document.body.appendChild(a);
+  try{a.click();}finally{setTimeout(function(){try{URL.revokeObjectURL(a.href);}catch(e){}if(a.parentNode)a.parentNode.removeChild(a);},0);}
+}
+/* 最近一次导出记在本机：设置页拿它当「数据身份证」，不必每次渲染都重算哈希 */
+function dmLastFp(){
+  try{var raw=lsGet('artwb_last_fp');if(raw){var o=JSON.parse(raw);if(o&&o.qstat)return o;}}catch(e){}
+  return null;
+}
+function dmFpStamp(fp){
+  try{lsSet('artwb_last_fp',JSON.stringify({qstat:fp.qstat,exam:fp.exam,at:Date.now(),
+    atText:new Date().toLocaleString('zh-CN')}));}catch(e){}
+}
+function dmBuildBackup(){
+  var st=clone(S);
+  st.exam=(st.exam||[]).map(function(e){var c={};for(var k in e){if(PS_TMP.indexOf(k)>=0)continue;c[k]=e[k];}return c;});
+  var out={gen:'artwb-backup',bv:2,app:APP_VER,at:Date.now(),atText:new Date().toLocaleString('zh-CN'),
+    fp:dmFingerprint(st),state:st,prefs:{}};
+  /* 备份含 AI 提供商习惯；AI Key 与 sync_cfg 永不进文件 */
+  if(storageReady()){try{var ap=localStorage.getItem('ai_prov');if(ap)out.prefs.aiProv=ap;}catch(e){}}
+  return out;
+}
 function exportData(){
-  var out=JSON.parse(JSON.stringify(S));
-  if(storageReady()){ var ap=localStorage.getItem('ai_prov'); if(ap){ out.prefs=out.prefs||{}; out.prefs.aiProv=ap; } } // 备份含 AI 提供商习惯（同步包刻意不含，避免跨设备覆盖）
-  var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='综合教资备考工作台_备份_'+todayStr()+'.json';a.click();
-  toast('已导出备份（含设置习惯，不含 AI Key）。换设备后到「设置」导入即可。','ok',4000);
+  var doc=dmBuildBackup();
+  dmDownload(JSON.stringify(doc,null,2),'综合教资备考工作台_备份_'+todayStr()+'.json','application/json');
+  dmFpStamp(doc.fp);
+  toast('已导出备份：'+doc.fp.counts.exam+' 题 / '+doc.fp.counts.qstat+' 条作答记录，作答指纹 '+doc.fp.qstat.slice(0,8)+'。导入后可核对是否一致。','ok',5200);
+}
+/* ⑤ 解析：新格式 {state:...} 与旧格式（整个文件就是 state）都认。 */
+function dmParse(raw){
+  var d=null;try{d=JSON.parse(raw);}catch(e){return {err:'解析失败：'+e.message};}
+  if(!d||typeof d!=='object')return {err:'文件内容不是有效备份。'};
+  var st=d.state||d;
+  if(!st||typeof st!=='object')return {err:'备份里找不到数据主体。'};
+  var hasExam=st.exam instanceof Array,hasMeta=!!(st.meta&&typeof st.meta==='object');
+  if(!hasExam&&!hasMeta)return {err:'备份里既没有题库也没有学习状态，可能选错了文件。'};
+  return {doc:{gen:d.gen||'',app:d.app||'',at:+d.at||0,atText:d.atText||'',
+    fp:d.fp||null,st:st,raw:d,fixed:!!(d.gen==='artwb-fix')}};
 }
 function handleImportFile(el){
   var f=el.files&&el.files[0];if(!f)return;
-  var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d&&d.exam){S=d;if(d.meta&&d.meta.proofTab)PROOF_TAB=d.meta.proofTab;if(d.prefs&&d.prefs.aiProv&&storageReady()){try{localStorage.setItem('ai_prov',d.prefs.aiProv);}catch(e){}}mergeDefault();seedBuiltinBank();seedKnowledge();save();toast('导入成功！','ok');go('today');}else toast('文件格式不正确。','err');}catch(e){toast('解析失败：'+e.message,'err',5000);}};
+  var r=new FileReader();
+  r.onload=function(){var p=dmParse(String(r.result||''));if(p.err){toast(p.err,'err',5000);return;}DM.doc=p.doc;DM.fileName=f.name||'';DM.choice={};dmConfirm();};
+  r.onerror=function(){toast('文件读取失败。','err');};
   r.readAsText(f);
+  try{el.value='';}catch(e){}
+}
+/* ⑥ 合并计划：分列处理，冲突不猜。 */
+function dmSigExam(e){
+  return dmHash(dmCanon([e.chapter||'',e.section||'',e.point||'',e.q||'',e.opt||'',e.answer||'',
+    e.analysis||'',e.level||'',e.wrongBook?1:0,e.wrongReason||'',e.cause||[],e.trip||null,
+    e.next||'',e.fam==null?0:e.fam]));
+}
+function dmPlanList(Larr,Farr,sig,mtOf){
+  var out={addFile:[],addLocal:[],autoFile:[],autoLocal:[],conflict:[],same:0};
+  var lm={},fm={};
+  (Larr||[]).forEach(function(e){if(e&&e.id)lm[e.id]=e;});
+  (Farr||[]).forEach(function(e){if(e&&e.id)fm[e.id]=e;});
+  Object.keys(fm).forEach(function(id){
+    var a=lm[id],b=fm[id];
+    if(!a){out.addFile.push(b);return;}
+    if(sig(a)===sig(b)){out.same++;return;}
+    var ta=mtOf(a)||0,tb=mtOf(b)||0;
+    if(tb>ta)out.autoFile.push({id:id,local:a,file:b});
+    else if(ta>tb)out.autoLocal.push({id:id,local:a,file:b});
+    else out.conflict.push({id:id,local:a,file:b});
+  });
+  Object.keys(lm).forEach(function(id){if(!fm[id])out.addLocal.push(lm[id]);});
+  return out;
+}
+/* qstat 没有 _mt，用「最后作答日」判新旧；同一天两边都动过＝真冲突，交人判。 */
+function dmPlanQstat(Lq,Fq){
+  var out={addFile:[],addLocal:[],autoFile:[],autoLocal:[],conflict:[],same:0};
+  Lq=Lq||{};Fq=Fq||{};
+  Object.keys(Fq).forEach(function(id){
+    var a=Lq[id],b=Fq[id];
+    if(!a){out.addFile.push(id);return;}
+    if(dmCanon(a)===dmCanon(b)){out.same++;return;}
+    var da=String(a.ld||''),db=String(b.ld||'');
+    if(db>da)out.autoFile.push(id);
+    else if(da>db)out.autoLocal.push(id);
+    else out.conflict.push({id:id,local:a,file:b});
+  });
+  Object.keys(Lq).forEach(function(id){if(!Fq[id])out.addLocal.push(id);});
+  return out;
+}
+function dmMergePlan(L,F){
+  L=L||{};F=F||{};
+  var plan={exam:null,qstat:null,corr:null,kno:null,les:null,ext:{},at:F.atText||''};
+  plan.exam=dmPlanList(L.exam,F.exam,dmSigExam,function(e){return e._mt;});
+  plan.qstat=dmPlanQstat(L.qstat,F.qstat);
+  var lc=[],fc=[];
+  Object.keys(F.corrections||{}).forEach(function(k){var o=clone(F.corrections[k]);o.id=k;fc.push(o);});
+  Object.keys(L.corrections||{}).forEach(function(k){var o=clone(L.corrections[k]);o.id=k;lc.push(o);});
+  plan.corr=dmPlanList(lc,fc,function(e){return dmHash(dmCanon([e.answer||'',e.analysis||'',e.by||'']));},
+    function(e){return e._mt||e.at||0;});
+  plan.kno=dmPlanList(L.knowledge,F.knowledge,function(e){
+    return dmHash(dmCanon([e.title||'',e.body||'',e.tags||[],e.due||'']));},function(e){return e._mt;});
+  plan.les=dmPlanList(L.lesson,F.lesson,function(e){
+    return dmHash(dmCanon([e.title||'',e.body||'',e.updatedAt||'']));},function(e){return e._mt;});
+  /* 其余列（试卷 / 收件箱 / 课本 / 课标 / AI 对话 / 草稿）以本机为准，只补文件独有项。
+     这些是「可再生或本机上下文强相关」的数据，整表覆盖没有收益、只有风险。 */
+  ['papers','inbox','books','curric'].forEach(function(k){
+    var lid={},arr=[];
+    (L[k]||[]).forEach(function(x){if(x&&x.id)lid[x.id]=1;});
+    (F[k]||[]).forEach(function(x){if(x&&x.id&&!lid[x.id])arr.push(x);});
+    plan.ext[k]=arr;
+  });
+  return plan;
+}
+function dmConflicts(plan){
+  var out=[];
+  [['exam',plan.exam],['qstat',plan.qstat],['corr',plan.corr],['kno',plan.kno],['les',plan.les]].forEach(function(t){
+    (t[1].conflict||[]).forEach(function(c){out.push({col:t[0],id:String(c.id||''),local:c.local,file:c.file});});
+  });
+  return out;
+}
+function dmPlanStat(plan){
+  var st={addFile:0,autoFile:0,autoLocal:0,conflict:0,same:0,addLocal:0};
+  [plan.exam,plan.qstat,plan.corr,plan.kno,plan.les].forEach(function(p){
+    if(!p)return;
+    st.addFile+=p.addFile.length;st.autoFile+=p.autoFile.length;st.autoLocal+=p.autoLocal.length;
+    st.conflict+=p.conflict.length;st.same+=p.same;st.addLocal+=p.addLocal.length;
+  });
+  return st;
+}
+/* ⑦ 应用：在副本上写，返回新状态；调用方负责赋值与落库。 */
+function dmApplyList(cur,part,choice,prefix){
+  var arr=(cur||[]).slice(),idx={};
+  arr.forEach(function(e,i){if(e&&e.id)idx[e.id]=i;});
+  var put=function(e){if(!e||!e.id)return;if(e.id in idx)arr[idx[e.id]]=clone(e);else{idx[e.id]=arr.length;arr.push(clone(e));}};
+  (part.addFile||[]).forEach(put);
+  (part.autoFile||[]).forEach(function(x){put(x.file);});
+  (part.conflict||[]).forEach(function(x){if((choice[prefix+':'+x.id]||'local')==='file')put(x.file);});
+  return arr;
+}
+function dmApplyMerge(L,F,plan,choice){
+  var out=clone(L);
+  out.exam=dmApplyList(out.exam,plan.exam,choice,'exam');
+  out.knowledge=dmApplyList(out.knowledge,plan.kno,choice,'kno');
+  out.lesson=dmApplyList(out.lesson,plan.les,choice,'les');
+  out.qstat=out.qstat||{};
+  (plan.qstat.addFile||[]).forEach(function(id){out.qstat[id]=clone(F.qstat[id]);});
+  (plan.qstat.autoFile||[]).forEach(function(id){out.qstat[id]=clone(F.qstat[id]);});
+  (plan.qstat.conflict||[]).forEach(function(x){
+    if((choice['qstat:'+x.id]||'local')==='file')out.qstat[x.id]=clone(F.qstat[x.id]);
+  });
+  out.corrections=out.corrections||{};
+  (plan.corr.addFile||[]).forEach(function(e){var c=clone(e);delete c.id;out.corrections[e.id]=c;});
+  (plan.corr.autoFile||[]).forEach(function(x){var c=clone(x.file);delete c.id;out.corrections[x.id]=c;});
+  (plan.corr.conflict||[]).forEach(function(x){
+    if((choice['corr:'+x.id]||'local')==='file')out.corrections[x.id]=clone(F.corrections[x.id]);
+  });
+  Object.keys(plan.ext||{}).forEach(function(k){
+    var add=plan.ext[k]||[];
+    if(!add.length)return;
+    out[k]=(out[k]||[]).concat(clone(add));
+  });
+  return out;
+}
+/* ⑧ 落库两条路：覆盖（原样恢复）与合并（露账后应用）。 */
+function dmAfterRestore(msg){
+  if(DM.doc&&DM.doc.fp&&DM.doc.st&&DM.doc.st.meta&&DM.doc.st.meta.proofTab)PROOF_TAB=DM.doc.st.meta.proofTab;
+  if(DM.doc&&DM.doc.raw&&DM.doc.raw.prefs&&DM.doc.raw.prefs.aiProv&&storageReady()){
+    try{localStorage.setItem('ai_prov',DM.doc.raw.prefs.aiProv);}catch(e){}
+  }
+  save();
+  try{applyTheme();applyFs();applyFontFamily();}catch(e){}
+  go('settings');
+  toast(msg,'ok',5000);
+}
+function dmApplyReplace(){
+  var st=clone(DM.doc.st);
+  if(!st.meta||typeof st.meta!=='object')st.meta=defaultState().meta;
+  S=st;mergeDefault();
+  seedBuiltinBank();seedKnowledge();
+  if(S.meta&&S.meta.proofTab)PROOF_TAB=S.meta.proofTab;
+  var expect=DM.doc.fp,got=dmFingerprint(S);
+  var ok=expect?dmFpEqual(expect,got):null;
+  dmAfterRestore(ok===false?('已按文件覆盖，但指纹与文件不一致——这通常是题库版本不同（本机补入了新题）。作答记录指纹'+(expect.qstat===got.qstat?'一致':'不一致')):'已按文件覆盖，指纹核对一致。');
+  closeModal();
+}
+function dmApplyMerged(){
+  var st=dmApplyMerge(S,DM.doc.st,DM.plan,DM.choice);
+  S=st;mergeDefault();save();
+  var s=dmPlanStat(DM.plan),done=dmConflicts(DM.plan).filter(function(c){
+    return (DM.choice[c.col+':'+c.id]||'local')==='file';
+  }).length;
+  closeModal();
+  go('settings');
+  toast('合并完成：新增 '+s.addFile+' 项，取文件较新 '+s.autoFile+' 项，'+s.conflict+' 条冲突中 '+done+' 条改用文件。','ok',6000);
+}
+/* ⑨ 校订包：只带 S.corrections，别人导入即得同一批修正。 */
+function exportFixPack(){
+  var items={},n=0;
+  Object.keys(S.corrections||{}).forEach(function(id){items[id]=S.corrections[id];n++;});
+  if(!n){toast('当前没有校订记录，校订包会是空的。先在「校订」里改过题再来。','warn',4500);return;}
+  var doc={gen:'artwb-fix',fv:1,app:APP_VER,at:Date.now(),atText:new Date().toLocaleString('zh-CN'),n:n,items:items};
+  dmDownload(JSON.stringify(doc,null,2),'综合教资备考工作台_校订包_'+todayStr()+'.json','application/json');
+  toast('已导出校订包：'+n+' 条修正。别人导入后判题即按订正答案生效。','ok',4800);
+}
+function handleFixImportFile(el){
+  var f=el.files&&el.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var d=null;try{d=JSON.parse(String(r.result||''));}catch(e){toast('解析失败：'+e.message,'err',5000);return;}
+    if(!d||d.gen!=='artwb-fix'||!d.items||typeof d.items!=='object'){toast('这不是校订包（应是含 gen=artwb-fix 的文件）。','err',5000);return;}
+    DM.fix={doc:d,items:d.items,ids:Object.keys(d.items)};
+    dmFixConfirm();
+  };
+  r.onerror=function(){toast('文件读取失败。','err');};
+  r.readAsText(f);
+  try{el.value='';}catch(e){}
+}
+function dmFixPlan(){
+  var pf=DM.fix||{items:{}},out={apply:[],skip:[],conflict:[]};
+  (pf.ids||[]).forEach(function(id){
+    var f=pf.items[id],cur=(S.corrections||{})[id];
+    if(!cur){out.apply.push(id);return;}
+    var tf=f._mt||f.at||0,tc=cur._mt||cur.at||0;
+    if(tf>tc)out.apply.push(id);
+    else if(tc>tf)out.skip.push(id);
+    else if(dmCanon(f)===dmCanon(cur))out.skip.push(id);
+    else out.conflict.push(id);
+  });
+  return out;
+}
+function dmApplyFix(){
+  var p=dmFixPlan(),applied=0,touched=0;
+  S.corrections=S.corrections||{};
+  p.apply.forEach(function(id){
+    var c=clone(DM.fix.items[id]);c._mt=Date.now();
+    S.corrections[id]=c;applied++;
+    if(DM.writeBack) touched+=dmWriteFixBack(id,c);
+  });
+  save();closeModal();go('proof');
+  toast('校订已导入：'+applied+' 条生效'+(DM.writeBack?('，其中 '+touched+' 道题已写回题库（判题立刻按订正答案算）'):'')+
+    (p.skip.length?('；'+p.skip.length+' 条本机更新，已跳过'):'')+
+    (p.conflict.length?('；'+p.conflict.length+' 条无法判新旧，保留本机（可在「校订」页对照）'):''),'ok',6800);
+}
+/* 写回题库：改题面答案 / 解析，并 touch 让合并时它成为「较新」的一方 */
+function dmWriteFixBack(id,c){
+  var e=byId(id);if(!e||!c)return 0;
+  if(c.answer&&c.answer!==e.answer)e.answer=c.answer;
+  if(c.analysis&&c.analysis!==e.analysis)e.analysis=c.analysis;
+  e._fixed=1;touch(e);
+  return 1;
+}
+/* ⑩ 弹层：导入摘要 → 覆盖二次确认 / 合并差异裁决 */
+function dmColName(c){return ({exam:'题库',qstat:'作答',corr:'校订',kno:'知识卡',les:'教案'})[c]||c;}
+function dmTimeText(t){
+  if(!t)return '未知时间';
+  var d=new Date(+t);if(isNaN(d.getTime()))return '未知时间';
+  var p=function(n){return ('0'+n).slice(-2);};
+  return (d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function dmItemTitle(col,id){
+  if(col==='kno'){var k=byKid(id);return k?(k.title||'（无标题知识卡）'):('知识卡 '+id);}
+  if(col==='les'){var l=byLid(id);return l?(l.title||'（无标题教案）'):('教案 '+id);}
+  var e=byId(id);return e?(String(e.q||'').slice(0,42)):('题 '+id);
+}
+function dmItemSub(col,id){
+  if(col==='kno'||col==='les')return '';
+  var e=byId(id);if(!e)return '';
+  return subjLabel(e.subject,e.disc)+' · '+(e.chapter||'未归类');
+}
+/* 覆盖 dmSigExam 的全部字段：只要签名不同，这里必能说出差在哪，不会出现「两边看着一样却要你选」 */
+var DM_DIFF_KEYS=[['answer','答案'],['trip','三跳进度'],['wrongBook','错题标记'],['wrongReason','错因备注'],
+  ['cause','错因'],['next','下次复习'],['fam','复习档'],['chapter','章节'],['section','小节'],
+  ['point','考点'],['level','难度'],['q','题干'],['opt','选项'],['analysis','解析']];
+function dmDiffHint(col,a,b){
+  if(!a||!b)return '';
+  if(col==='qstat'){
+    var o=[];
+    if((a.n||0)!==(b.n||0))o.push('作答次数');
+    if((a.c||0)!==(b.c||0))o.push('对题数');
+    if((a.ia||0)!==(b.ia||0))o.push('独立做对');
+    if((a.hc||0)!==(b.hc||0))o.push('提示后做对');
+    if((a.gs||0)!==(b.gs||0))o.push('蒙对');
+    if(String(a.ld||'')!==String(b.ld||''))o.push('最后作答日');
+    return o.length?('差在：'+o.join(' / ')):'';
+  }
+  if(col!=='exam')return '';
+  var d=[];
+  DM_DIFF_KEYS.forEach(function(k){if(dmCanon(a[k[0]])!==dmCanon(b[k[0]]))d.push(k[1]);});
+  return d.length?('差在：'+d.join(' / ')):'';
+}
+function dmSideText(col,it){
+  if(!it)return '（无）';
+  if(col==='qstat')return '作答 '+(it.n||0)+' 次 / 对 '+(it.c||0)+'（独立 '+(it.ia||0)+'）· 最后 '+(it.ld||'—');
+  if(col==='exam'){
+    var tp=it.trip&&it.trip.st?(' · 三跳 '+(DM_TRIP_NAME[it.trip.st]||it.trip.st)):'';
+    return (it.wrongBook?'错题':'正常')+' · 档 '+(it.fam==null?0:it.fam)+' · 下次 '+(it.next||'—')+tp+' · 改于 '+dmTimeText(it._mt);
+  }
+  if(col==='corr')return '订正 '+(it.answer||'—')+(it.by?(' · 来自 '+it.by):'');
+  return (it.title||'')+' · 改于 '+dmTimeText(it._mt);
+}
+var DM_TRIP_NAME={cause:'待归因',card:'待看卡',retest:'待复测',done:'已走完'};
+function dmKv(k,v){return '<div class="dm-kv"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>';}
+function dmConfirm(){
+  var d=DM.doc,lf=dmFingerprint(S),ff=d.fp;
+  var fq=Object.keys(d.st.qstat||{}).length,fc=Object.keys(d.st.corrections||{}).length;
+  var fe=(d.st.exam instanceof Array)?d.st.exam.length:0;
+  var cmp='';
+  if(ff){
+    cmp='<div class="dm-fp">'+[['题库',ff.exam,lf.exam],['作答记录',ff.qstat,lf.qstat],['复习日期',ff.next,lf.next],['校订',ff.corr,lf.corr]]
+      .map(function(r){
+        var same=r[1]===r[2];
+        return '<div class="dm-fp-row"><span class="k">'+r[0]+'</span>'+
+          '<span class="v '+(same?'on':'off')+'">'+(same?'一致':'不同')+'</span>'+
+          '<span class="h">文件 '+String(r[1]).slice(0,8)+' · 本机 '+String(r[2]).slice(0,8)+'</span></div>';
+      }).join('')+'</div>'+
+      '<div class="tip">指纹由内容算出：四项全一致说明这份文件和本机是同一份数据。不同也不一定是坏事——可能你在这台设备上又练过。</div>';
+  }else{
+    cmp='<div class="tip tip-warn">这份文件没有指纹（旧版本导出的备份）。导入后无法自动核对内容，建议先点「导出备份」留一份当前状态。</div>';
+  }
+  openModal('<div class="card dm-card"><h3><span class="icon" data-i="proof"></span>导入备份</h3>'+
+    '<div class="muted small" style="margin-bottom:12px">'+esc(DM.fileName||'（未命名文件）')+
+      (d.atText?(' · 导出于 '+esc(d.atText)):'')+(d.app?(' · '+esc(d.app)+' 导出'):'')+'</div>'+
+    '<div class="dm-grid">'+
+      dmKv('文件 · 题库',fe+' 题')+dmKv('文件 · 作答',fq+' 条')+dmKv('文件 · 校订',fc+' 条')+
+      dmKv('本机 · 题库',lf.counts.exam+' 题')+dmKv('本机 · 作答',lf.counts.qstat+' 条')+dmKv('本机 · 校订',lf.counts.corr+' 条')+
+    '</div>'+cmp+
+    '<div class="acts"><button class="btn ghost" data-act="closeModal">取消</button>'+
+      '<button class="btn" data-act="dmReplaceAsk">按文件覆盖…</button>'+
+      '<button class="btn primary" data-act="dmMergePreview">合并（先看差异）</button></div></div>');
+}
+function dmReplaceAsk(){
+  var lf=dmFingerprint(S);
+  openModal('<div class="card"><h3><span class="icon" data-i="flag"></span>确认覆盖？</h3>'+
+    '<div class="warn" style="margin:0 0 12px"><b>这一步不可撤销。</b>本机现有 '+lf.counts.exam+' 题 / '+
+      lf.counts.qstat+' 条作答记录 / '+lf.counts.corr+' 条校订会全部被文件替换；本机独有、文件里没有的作答与错题不会保留。</div>'+
+    '<div class="tip">想两边都留住，就点取消，改用「合并」——合并会逐条列出判不出新旧的项让你选。</div>'+
+    '<div class="acts"><button class="btn ghost" data-act="dmBackConfirm">取消，回去看看</button>'+
+    '<button class="btn seal" data-act="dmDoReplace">我确认覆盖</button></div></div>');
+}
+function dmMergePreview(){
+  DM.plan=dmMergePlan(S,DM.doc.st);
+  DM.choice={};
+  dmReport();
+}
+function dmReport(){
+  var p=DM.plan,s=dmPlanStat(p),cf=dmConflicts(p),shown=cf.slice(0,40);
+  var extN=0;Object.keys(p.ext||{}).forEach(function(k){extN+=(p.ext[k]||[]).length;});
+  var rows=shown.map(function(c){
+    var key=c.col+':'+c.id,side=DM.choice[key]||'local',hint=dmDiffHint(c.col,c.local,c.file);
+    return '<div class="dm-cf"><div class="dm-cf-h"><span class="pill">'+dmColName(c.col)+'</span>'+
+      '<span class="t">'+esc(dmItemTitle(c.col,c.id))+'</span>'+
+      (dmItemSub(c.col,c.id)?('<span class="s">'+esc(dmItemSub(c.col,c.id))+'</span>'):'')+'</div>'+
+      (hint?('<div class="dm-cf-diff">'+esc(hint)+'</div>'):'')+
+      '<div class="dm-cf-b">'+
+        '<button class="dm-side'+(side==='local'?' on':'')+'" data-act="dmPick" data-p1="'+esc(key)+'" data-p2="local">'+
+          '<b>本机</b><span>'+esc(dmSideText(c.col,c.local))+'</span></button>'+
+        '<button class="dm-side'+(side==='file'?' on':'')+'" data-act="dmPick" data-p1="'+esc(key)+'" data-p2="file">'+
+          '<b>文件</b><span>'+esc(dmSideText(c.col,c.file))+'</span></button>'+
+      '</div></div>';
+  }).join('');
+  openModal('<div class="card dm-card"><h3><span class="icon" data-i="proof"></span>合并预览</h3>'+
+    '<div class="muted small" style="margin-bottom:10px">文件：'+esc(DM.fileName||'备份')+(DM.doc.atText?(' · '+esc(DM.doc.atText)):'')+'</div>'+
+    '<div class="dm-grid">'+
+      dmKv('只文件有 · 补入',s.addFile+' 项')+dmKv('两边都有 · 取文件较新',s.autoFile+' 项')+
+      dmKv('两边都有 · 保留本机较新',s.autoLocal+' 项')+dmKv('判不出新旧',s.conflict+' 条')+
+      dmKv('内容相同',s.same+' 项')+dmKv('只本机有 · 保留',s.addLocal+' 项')+
+    '</div>'+
+    (extN?('<div class="tip">另有 '+extN+' 项试卷 / 收件箱 / 课本 / 课标是文件独有，会补入；其余同类项以本机为准。</div>'):'')+
+    (rows?('<div class="dm-cf-h" style="margin-top:6px"><span class="pill acc">待裁决 '+s.conflict+' 条</span>'+
+      '<span class="s">默认保留本机，点哪边用哪边</span></div>'+rows):'<div class="tip">没有判不出新旧的项，直接确认即可。</div>')+
+    (cf.length>40?('<div class="tip tip-warn">只列出前 40 条，其余 '+(cf.length-40)+' 条按「保留本机」处理，不会被覆盖。</div>'):'')+
+    '<div class="acts"><button class="btn ghost" data-act="dmBackConfirm">返回</button>'+
+      '<button class="btn primary" data-act="dmDoMerge">确认合并</button></div></div>');
+}
+function dmPick(key,side){
+  DM.choice[key]=side;
+  dmReport();
+}
+/* ⑪ 校订包确认：把「会覆盖哪几条」摊开，再决定是否写回题库 */
+function dmFixConfirm(){
+  var p=dmFixPlan(),d=DM.fix.doc,n=(DM.fix.ids||[]).length;
+  var rows=p.apply.map(function(id){
+    var e=byId(id),c=DM.fix.items[id];
+    return '<div class="row"><div class="body"><div class="ti">'+esc(e?String(e.q||'').slice(0,50):('题 '+id))+'</div>'+
+      '<div class="me">原题答案 '+esc((e&&e.answer)||'—')+' → 订正 <b>'+esc(c.answer||'—')+'</b>'+
+      (c.by?(' · 来自 '+esc(c.by)):'')+'</div></div></div>';
+  }).join('');
+  openModal('<div class="card dm-card"><h3><span class="icon" data-i="proof"></span>导入校订包</h3>'+
+    '<div class="muted small" style="margin-bottom:10px">'+esc(d.atText||'')+(d.app?(' · '+esc(d.app)):'')+' · 共 '+n+' 条</div>'+
+    '<div class="dm-grid">'+dmKv('将生效',p.apply.length+' 条')+dmKv('本机更新，跳过',p.skip.length+' 条')+
+      dmKv('判不出新旧，保留本机',p.conflict.length+' 条')+'</div>'+
+    (rows?('<div style="margin:10px 0 4px">'+rows+'</div>'):'')+
+    (p.skip.length?('<div class="tip">本机已有 '+p.skip.length+' 条更新的校订，不覆盖。</div>'):'')+
+    (p.conflict.length?('<div class="tip tip-warn">'+p.conflict.length+' 条无法判断新旧（时间相同或缺失），保留本机记录；如需用文件里的版本，请先删除本机对应校订再导入。</div>'):'')+
+    '<div class="acts"><button class="btn ghost" data-act="closeModal">取消</button>'+
+      '<button class="btn" data-act="dmFixDo" data-p1="only">只登记修正</button>'+
+      '<button class="btn primary" data-act="dmFixDo" data-p1="write">写回题库并登记</button></div></div>');
 }
 
 /* ============================ 数据同步（可选模块，默认关闭；WebDAV 单通道） ============================
@@ -7863,7 +8367,7 @@ function init(){
       e.preventDefault();e.returnValue='';
     });
   }
-  if(!localStorage.getItem('artwb_changelog_v160')){ setTimeout(showChangelog,500); }
+  if(!localStorage.getItem('artwb_changelog_v170')){ setTimeout(showChangelog,500); }
   document.addEventListener('input',function(e){
     var el=e.target.closest('[data-act]');if(!el)return;
     var act=el.getAttribute('data-act');
@@ -7961,6 +8465,7 @@ function init(){
     else if(act==='setFont'){S.meta.font.size=el.value;save();applyFs();}
     else if(act==='setTargetDate'){S.meta.targetDay=el.value;S.meta._mt=Date.now();save();go('today');}
     else if(act==='importFile')handleImportFile(el);
+    else if(act==='fixFile')handleFixImportFile(el);
     else if(act==='aiGenChapter'){var _kv=el.value.split('||');AI_GEN.subj=_kv[0];AI_GEN.chapter=_kv[1];aiGenModal();}
     else if(act==='aiGenCount'){AI_GEN.count=+el.value;aiGenModal();}
     else if(act==='syncEndpoint'){SYNC.endpoint=el.value.trim();saveSyncCfg();}
